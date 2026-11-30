@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1795957502">
+<meta name="hp-build" content="1796051522">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -4736,6 +4736,10 @@ html .nfx-shadow{text-shadow:.11em .11em 0 #ff5e7e,.22em .22em 0 rgba(94,200,255
 .fbxven{margin:2px 0 6px;font-size:12.5px;color:var(--mute)}.fbxven b{color:#ff5f6d}
 .fbxv{font-style:normal;font-family:var(--f-mono,monospace);font-weight:700}
 @media (max-width:760px){.fbxs2{grid-template-columns:1fr}}
+.fbxbrk .fbxbrc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.fbxbrc>div{display:flex;flex-direction:column;gap:6px}.fbxbrc small{color:var(--mute);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px}
+.fbxbr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;background:var(--ink);border:1px solid var(--line);font-size:12.5px}.fbxbr span{display:flex;align-items:center;gap:5px;color:var(--mute)}.fbxbr span:last-child{justify-content:flex-end}.fbxbr span.w{color:var(--text);font-weight:800}.fbxbr i{font-style:normal;color:var(--mute);font-size:11px}
+.fbxch{font-family:var(--f-display);font-size:22px;color:var(--amber);margin:4px 0}
+@media (max-width:760px){.fbxbrk .fbxbrc{grid-template-columns:1fr}}
 
 /* ============ THEME DECORATIONS ============ */
 #thGar{position:absolute;left:0;right:0;top:100%;height:44px;pointer-events:none;overflow:hidden}
@@ -8336,6 +8340,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "14.4", "d": "2026-11-30", "t": "Football plays differently now", "b": "The game engine is reworked. Defenders take real pursuit angles, square up when they get in front of you and keep the edge. Tackling depends on the angle: head-on hits stop you cold, hits from behind let you fall forward, defenders can dive at your shoelaces, big hits can knock the ball loose and broken tackles can make you stumble. Corners now jam receivers at the line. When the other team has the ball, they play like a real team: every opponent has its own style (Air Raid, Ground and Pound, West Coast, Balanced or Spread Option), named players, situational calls, penalties, two-minute drills, spikes and gutsy fourth-down tries. The playoffs grow to six teams: the top two seeds get a bye, then the wild card round, the semifinals and the Hall Pass Bowl, with a live bracket on your team page."},
  {"v": "14.3", "d": "2026-11-29", "t": "New player cards and Football, deeper", "b": "Draft player cards are rebuilt like real trading cards: silver Starters, gold All-Stars, holographic Legends and prismatic Icons, with era art, a nameplate, stat tiles, offense and defense gauges, traits and a glare that follows your pointer. Football goes deeper: every city has its own stadium (open bowls, domes, retro parks and modern venues) with stands in the home colors, its name on the facade and a backdrop of mountains, palms, desert or skyline. Weather follows the city and the calendar (snow up north late in the year, never under a dome) and it matters: rain makes the ball slippery, snow slows everyone down, and the home crowd gives its team a lift. The field has both benches, coaches, the chain crew and down marker, pylons and turf wear. Seasons now have four divisions with rivals you play twice (13 games), scores from around the league every week, power rankings, team leaders and season awards."},
  {"v": "14.2", "d": "2026-11-28", "t": "A living home court, richer seasons and a new look for Football", "b": "The home court is alive: kids run pickup games with real jumpers and swishes, a dog dashes through, birds and planes cross the sky, and every season has its own moment, from Santa's sleigh to a strutting turkey. Hall Pass now follows your clock: cozy and glowing at night, bright and chill by day. Every season is far more detailed, with little visitors (squirrels, owls, bats, butterflies, fireflies, lanterns and more), a themed pattern behind every page, frosted or leafy cards, a seasonal headline and new scenes for every theme. Football is rebuilt around your team: a crest and helmet for every franchise, a live preview when you create your team, a new hub with your next game face-off, the full schedule, standings and franchise players, and crests on the scoreboard."},
  {"v": "14.1", "d": "2026-11-27", "t": "A brand new home page, fully decorated seasons and a Street winter pack", "b": "Every season now decorates all of Hall Pass: a garland under the top bar (string lights, icicles, bats, leaves, lanterns, hearts and more), a hat on the logo, illustrated scenes and snow, leaves or grass along the bottom. Game tiles wear the season too. The home page is rebuilt: the season's props stand on the court, every game is one tap away from the top, and Today, Play, League, Draft and Challenges are now tabs. Street gets a Winter Pack: the new Holiday Plaza court with a giant tree, string lights, snowmen and falling snow, plus five winter kits (Candy Cane, Evergreen, Frostbite, Gingerbread and Nutcracker)."},
@@ -9984,7 +9989,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1795957502';
+const BUILD='1796051522';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -14368,7 +14373,7 @@ function fbStep(g,dt){if(g.phase!=='live'&&g.phase!=='after')return;g.t+=dt;cons
   for(const d of on){if(d.team!=='op')continue;if(d.stun>0){fbMoveTo(d,d.x+d.vx*.1,d.y+d.vy*.1,dt,.3);continue}
     /* someone has the ball past the line, or it's a run: everybody pursues */
     if(g.carrier){const c=g.carrier;const eng=d.eng&&!d.free&&d.eng.team==='me'&&d.eng!==c&&Math.hypot(d.eng.x-d.x,d.eng.y-d.y)<1.6;if(eng){/* shed the block */d.beat+=dt*(.25+fbRt(d.p,'tkl')*.6-fbRt(d.eng.p,'blk')*.45+fbRn(-.1,.15)+(c.x>d.x+1.5?1.6:0));if(d.beat>1){d.free=true;d.eng.eng=null;d.eng=null}else{fbMoveTo(d,d.x+(c.x-d.x)*.05,d.y+(c.y-d.y)*.05,dt,.25);continue}}
-      const lead=Math.min(1.4,Math.hypot(c.x-d.x,c.y-d.y)/d.spd);const px=c.x+c.vx*lead*.9,py=c.y+c.vy*lead*.9;fbMoveTo(d,px,py,dt,1.04);fbTackleTry(g,d,c);continue}
+      if(typeof fbxPursue==='function'){fbxPursue(g,d,c,dt);continue}const lead=Math.min(1.4,Math.hypot(c.x-d.x,c.y-d.y)/d.spd);const px=c.x+c.vx*lead*.9,py=c.y+c.vy*lead*.9;fbMoveTo(d,px,py,dt,1.04);fbTackleTry(g,d,c);continue}
     if(b.st==='air'){/* ball in the air: break on it if you can see it */const react=d.rx==null?(d.rx=g.t+.5-fbRt(d.p,'cov')*.25+fbRn(0,.15)):d.rx;const sees=d.role[0]==='s'?13:9;if(g.t>react&&Math.hypot(b.lx-d.x,b.ly-d.y)<sees){fbMoveTo(d,b.lx,b.ly,dt,.98);continue}}
     if(d.job==='rush'){if(d.eng&&!d.free&&d.eng.team==='me'){d.beat+=dt*(.18+fbRt(d.p,'rsh')*.5-fbRt(d.eng.p,'blk')*.38+fbRn(-.08,.12)+(FB_DIFF[g.diff][1])+(g.side==='def'?.18:0));const ol=d.eng;if(d.beat>1.05){d.free=true;ol.eng=null;d.eng=null;ol.stun=.6}else{fbMoveTo(d,ol.x+.7,ol.y+(d.y-ol.y)*.6+Math.sin(g.t*5+d.ph)*.25,dt,.6);continue}}
       fbMoveTo(d,qb.x,qb.y,dt,1);if(b.by===qb&&!g.thrown&&Math.hypot(qb.x-d.x,qb.y-d.y)<1.15)fbSack(g,d);continue}
@@ -22222,6 +22227,102 @@ function fbxSeasonHTML(F){const D=fbxDivs(F);const tbl=fbStanding(F);const myDiv
   /* the next-game card names the venue and the forecast */const nx=document.getElementById('fbxNext');if(nx&&F.sched[F.week]&&!F.po){const s=F.sched[F.week],t=F.lg[s.opp];const host=s.home?F.team:t;const st=FB_STAD[host.city]||[host.city+' Stadium','open','mild'];nx.querySelector('.hint')?.insertAdjacentHTML('afterend',`<p class="fbxven">🏟 ${esc(st[0])} · ${st[1]==='dome'?'indoors':{cold:'cold weather',mild:'mild',coast:'sea breeze',tropic:'humid',desert:'desert heat'}[st[2]]}${s.rival?' · <b>Rivalry game</b>':''}</p>`)}}catch(e){console.error(e)}return r}}
 /* the game intro names the stadium */
 {const _g=fbGameScreen;fbGameScreen=function(g){const r=_g.apply(this,arguments);try{const[nm]=fbxStad(g);setTimeout(()=>{if(FG===g&&typeof fbSay==='function')fbSay(g,`${nm} · ${FB_WX[fbWxPick(g)].label}`)},400)}catch(e){}return r}}
+
+/* ============ FOOTBALL REWORK III: the engine ============
+   - pursuit: defenders solve for where they can actually meet the carrier, square up when in front,
+     and keep the sideline when they are the edge
+   - tackling: angles matter (head-on, from the side, from behind), diving tackles, fall-forward yards,
+     big hits that can jar the ball loose, stumbles on broken tackles
+   - press coverage: corners jam receivers at the line
+   - the other team's offense: every team has an identity and a playbook, real situational calls,
+     named players, penalties, two-minute drills and fourth-down decisions
+   - six-team playoffs: seeds 1 and 2 get a bye, wild card round, semifinals, Hall Pass Bowl */
+/* ---------- pursuit ---------- */
+function fbxPursue(g,d,c,dt){const L=FB_LOS(g.spot);let px=c.x,py=c.y;const vs=d.spd*1.04;
+  /* first time t at which the defender can reach where the carrier will be */
+  for(let t=.05;t<=2.4;t+=.05){const cx=c.x+c.vx*t,cy=fbClamp(c.y+c.vy*t,0,FBW);if(Math.hypot(cx-d.x,cy-d.y)<=vs*t+.6){px=cx;py=cy;break}if(t>=2.35){px=c.x+c.vx*1.2;py=c.y+c.vy*1.2}}
+  /* in front of him: come under control and square up */const ahead=d.x>c.x+1.2;const close=Math.hypot(c.x-d.x,c.y-d.y)<3;
+  if(ahead&&close){px=c.x+.6;py=c.y+(c.vy)*.25}
+  /* the edge keeps contain: don't let him get outside */if(d.role&&(d.role==='de'||d.role[0]==='c')&&c.x<L+4){const toward=c.y<FBW/2?-1:1;py=py+toward*.9}
+  fbMoveTo(d,px,py,dt,ahead&&close?.9:1.04);fbTackleTry(g,d,c)}
+/* ---------- tackling ---------- */
+fbTackleTry=function(g,d,c){if(g.phase!=='live'||d.stun>0)return;const dist=Math.hypot(c.x-d.x,c.y-d.y);if(dist>1.75)return;if((d.tcd||0)>g.t)return;if(g.catchT!=null&&g.t-g.catchT<.18)return;
+  const cs=Math.hypot(c.vx,c.vy)||.001;const nx=(c.x-d.x)/(dist||.001),ny=(c.y-d.y)/(dist||.001);const dot=(c.vx/cs)*nx+(c.vy/cs)*ny;/* dot<0: running at the tackler */
+  const dive=dist>1.05;if(dive&&!(dot>.2&&cs>4)&&dist>1.3)return;/* dives only when he is pulling away */
+  d.tcd=g.t+(dive?.9:.5);
+  const el=(fbRt(c.p,'spd')+fbRt(c.p,c.pos==='QB'?'spd':'hnd'))/2;let pT=.56+fbRt(d.p,'tkl')*.3-el*.22+FB_DIFF[g.diff][1];
+  if(dot<-.5)pT+=.12;else if(dot>.5)pT-=.14;
+  if(c.jk>0)pT-=.4;if(c.spin>0)pT-=.25;if(c.sa>0&&dot<.3)pT-=.28;
+  const near=g.on.filter(x=>x.team!==c.team&&x!==d&&Math.hypot(x.x-c.x,x.y-c.y)<1.6).length;pT+=near*.12;if(dive)pT*=.62;
+  const closing=Math.hypot(d.vx-c.vx,d.vy-c.vy);const big=!dive&&closing>9.5&&dot<.2;
+  if(fbR()<fbClamp(pT,.05,.97)){
+    if(fbR()<(.012+(1-fbRt(c.p,'hnd'))*.015)*(big?2.6:1)*(g.wx==='rain'?1.5:1)){fbFumble(g,c,d);return}
+    /* falls forward: more when hit from behind, almost none when stood up head-on */const fwd=(dot<-.5?.2:dot>.5?1.3:.7)*Math.min(1,cs/7)*(c.vx>0?1:0);c.x+=fwd;
+    if(big){fbShake(7);fbFx(g,c.x,c.y,'miss');fbSay(g,['BIG HIT!','Lit him up!','Boom!'][fbR()*3|0])}else if(dive)fbSay(g,'Shoestring tackle!');
+    fbDown(g,c,null,false,d)}
+  else{d.stun=dive?1.1:.55;d.vx*=.2;d.vy*=.2;c.vx*=.76;c.vy*=.76;if(!dive&&fbR()<.25){c.stun=.22;fbSay(g,'Stumbles, stays up!')}fbFx(g,c.x,c.y,'miss');if(fbR()<.5&&!c.stun)fbSay(g,dive?'Dives and misses!':['Broken tackle!','Shakes him!','Can\'t bring him down!'][fbR()*3|0])}};
+/* ---------- press coverage at the line ---------- */
+{const _m=fbMoveTo;fbMoveTo=function(o,tx,ty,dt,mul){const g=typeof FG!=='undefined'?FG:null;
+  if(g&&g.phase==='live'&&g.on&&o.job==='route'&&g.t<.75&&o.team==='me'){for(const d of g.on){if(d.team!=='me'&&d.man===o&&Math.hypot(d.x-o.x,d.y-o.y)<1.4){mul=(mul||1)*fbClamp(.5+fbRt(o.p,'rte')*.4-fbRt(d.p,'cov')*.15,.35,.95);if(!o.jammed){o.jammed=1;if(fbR()<.3)fbSay(g,'Jammed at the line')}break}}}
+  return _m.call(this,o,tx,ty,dt,mul)}}
+/* ---------- the other team's offense ---------- */
+const FB_STYLES=[['Air Raid',.68,1.25,.85],['Ground and Pound',.38,.85,1.25],['West Coast',.58,.95,1],['Balanced',.52,1,1],['Spread Option',.5,1.05,1.15]];
+function fbxStyle(T){return FB_STYLES[strHash(T.abbr+T.name)%FB_STYLES.length]}
+function fbxOppCast(T){if(T._cast)return T._cast;const r=mulberry32(strHash('cast'+T.abbr)>>>0);const n=()=>fbName(r).split(' ').pop();return T._cast={qb:n(),rb:n(),wr:[n(),n(),n()],te:n(),k:n()}}
+fbOppSim=function(g,spot,call){const T=g.oppT;const my=fbDefRatings();const lift=FB_DIFF[g.diff][1]*5;const off=T.o+lift;const pd=my.db*.6+my.lb*.4,rd=my.dl*.5+my.lb*.5,rush=my.dl;
+  const[styleName,passLean,passMul,runMul]=fbxStyle(T);const K=fbxOppCast(T);const pk=a=>a[(fbR()*a.length)|0];
+  const C={bal:{pass:0,cmp:0,big:0,sack:0,int:0,ry:0,py:0},agg:{pass:.05,cmp:-.07,big:.05,sack:.06,int:.018,ry:.6,py:0},run:{pass:.16,cmp:.07,big:.03,sack:0,int:0,ry:-2.2,py:.8},prev:{pass:-.12,cmp:.08,big:-.06,sack:-.02,int:-.006,ry:1.1,py:-2.2}}[call]||{pass:0,cmp:0,big:0,sack:0,int:0,ry:0,py:0};
+  const wx=g.wx||'day';const wet=wx==='rain',snow=wx==='snow';
+  const plays=[];let down=1,togo=10,res=null,clock=g.clock;const k=fbK(g);const dP=off-pd,dR=off-rd;let n=0;
+  while(!res&&n<26){n++;if(clock<=0){res={k:'clock'};break}const far=100-spot;const late=(g.q===2||g.q>=4)&&clock<=120*k;const behind=g.score.op<g.score.me,margin=g.score.me-g.score.op;const desperate=g.q>=4&&behind&&clock<240*k;
+    /* fourth down */if(down===4){const fgD=far+17;const range=snow?46:wet?50:53;
+      const goFor=desperate||(togo<=1&&far<=55)||(togo<=3&&far<=38&&fbR()<.5)||(togo<=2&&far<=60&&styleName==='Spread Option'&&fbR()<.4);
+      if(!goFor&&fgD<=range&&!(desperate&&margin>3)){const ok=fbR()<fbClamp(1.32-fgD/58+T.o*.03-(snow?.08:0),.2,.98);plays.push([`${K.k} lines up from ${fgD}... ${ok?'GOOD':'no good'}`,ok?'s':'b']);res={k:ok?'fg':'fgmiss',spot};clock-=5*k;break}
+      if(!goFor){const net=Math.round(fbRn(34,48)-(snow?4:0));plays.push([`Punt, ${net} yards`,'n']);res={k:'punt',spot:spot+net};clock-=6*k;break}
+      plays.push([`They go for it on 4th and ${togo}`,'n'])}
+    /* penalties now and then */if(fbR()<.055){const p=fbR();if(p<.35){plays.push(['False start, 5-yard penalty','g']);spot-=5;togo+=5;continue}if(p<.6){plays.push(['Holding on the offense, 10 yards','g']);spot-=10;togo+=10;continue}if(p<.82){const y=Math.min(15,Math.max(1,far-1));plays.push([`Pass interference on your defense, ${y} yards`,'b']);spot+=y;down=1;togo=Math.min(10,100-spot);continue}plays.push(['Offside on your defense, 5 yards','b']);spot+=5;togo=Math.max(1,togo-5);if(togo<=0){down=1;togo=10}continue}
+    /* the call */let pr=passLean+(togo>=8?.2:togo<=2?-.22:0)+(late?.22:0)+(desperate?.25:0)+(margin<0?-.04:margin>10?.08:0)+(wet?-.06:0)+(snow?-.1:0)+C.pass;if(g.q>=4&&!behind&&g.score.op-g.score.me>7)pr-=.25;pr=fbClamp(pr,.08,.95);
+    const red=far<=20;let yd=0,txt='',type='n',stop=false;
+    if(fbR()<pr){const deep=!red&&fbR()<(togo>=12||desperate?.38:.18)*passMul;const screen=!deep&&fbR()<.14;const sackP=fbClamp(.055+(rush-T.o)*.01+C.sack+(deep?.02:0),.01,.2);
+      const intP=fbClamp(.021-dP*.004+C.int+(deep?.012:0)+(desperate?.012:0)+(wet?.005:0),.004,.07);
+      if(fbR()<sackP){yd=-Math.round(fbRn(4,9));if(fbR()<.07){plays.push([`Strip sack! You recover`,'g']);res={k:'fum',spot:spot+yd};clock-=8*k;break}txt=`Sacked! ${K.qb} loses ${-yd}`;type='g'}
+      else if(fbR()<intP){plays.push([`${K.qb} throws... INTERCEPTED!`,'g']);res={k:'int',spot:spot+Math.round(deep?fbRn(18,32):fbRn(3,14))};clock-=8*k;break}
+      else{const cp=fbClamp((deep?.4:screen?.78:.66)+dP*.04+C.cmp-(wet?.06:0),.25,.86);const to=screen?K.rb:fbR()<.2?K.te:pk(K.wr);
+        if(fbR()<cp){if(deep)yd=Math.round(fbRn(20,45)+dP*2);else if(screen)yd=Math.round(fbRn(-2,12)+dP);else{const big=fbR()<fbClamp(.07+dP*.015+C.big,.01,.18);yd=big?Math.round(fbRn(18,34)):Math.max(1,Math.round(7+dP*.7+C.py+fbGauss()*4))}
+          yd=Math.min(yd,far);txt=`${K.qb} to ${to}${deep?' deep':screen?' on the screen':''} for ${yd}`;type=deep||yd>=18?'b':'n';if(late&&fbR()<.6){txt+=', out of bounds';stop=true}}
+        else{txt=deep?`${K.qb} shot downfield, incomplete`:`Incomplete, intended for ${to}`;stop=true}}}
+    else{const opt=styleName==='Spread Option'&&fbR()<.35;const out=!opt&&fbR()<.4;const who=opt?K.qb:K.rb;const big=fbR()<fbClamp((.04+dR*.012+(call==='run'?-.03:call==='agg'?.02:0))*runMul,.005,.13);
+      yd=big?Math.round(fbRn(14,38)):Math.round((opt?4.6:out?4:4.2)+dR*.45+C.ry+fbGauss()*(out?3.6:2.6)+(snow?.4:0));if(red)yd=Math.min(yd,far);
+      if(fbR()<(wet?.012:.007)){plays.push([`${who} fumbles! You recover`,'g']);res={k:'fum',spot:spot+Math.max(0,yd)};clock-=8*k;break}
+      txt=yd>=0?`${who} ${opt?'keeps it':out?'runs outside':'up the middle'} for ${yd}`:`${who} stuffed, loss of ${-yd}`;type=big?'b':yd<=0?'g':'n'}
+    spot+=yd;clock-=(stop?6:(late?14:30))*k;
+    if(spot>=100){plays.push([txt+' — TOUCHDOWN','b']);res={k:'td'};break}if(spot<=0){plays.push([txt+' — SAFETY!','g']);res={k:'safety'};break}
+    if(yd>=togo){down=1;togo=Math.min(10,100-spot);txt+=' · first down'}else{down++;togo-=yd;if(down>4){plays.push([txt+' · turnover on downs','g']);res={k:'downs',spot};break}}
+    if(late&&desperate&&down>1&&fbR()<.25){plays.push(['They spike it to stop the clock','n']);clock-=1*k;down++;if(down>4){res={k:'downs',spot};break}}
+    plays.push([txt,type])}
+  if(!res)res={k:'clock'};if(plays.length)plays.unshift([`${styleName} offense`,'n']);return{plays,res,clock,spot}};
+/* ---------- six-team playoffs ---------- */
+const FBX_POA_OLD=fbPoAfter;
+const FB_RND={1:'Wild card',2:'Semifinal',3:'Hall Pass Bowl'};
+fbPoSeed=function(F){const tbl=[{me:1,w:F.me.w,pd:F.me.pf-F.me.pa},...F.lg.map((t,i)=>({i,w:t.w,pd:t.pf-t.pa}))].sort((a,b)=>b.w-a.w||b.pd-a.pd);const k=tbl.findIndex(t=>t.me);return k<6?{seed:k+1,tbl}:null};
+function fbxPoGame(F,a,b){/* a and b are league indices: the better seed hosts and gets a small edge */const A=F.lg[a],B=F.lg[b];const[x,y]=fbSimScore(A,B);return x+1>=y?a:b}
+function fbxReseed(P,wcWinners){/* the 1 seed plays the lowest seed left, the 2 seed plays the other */const S=P.br.seeds;const w=wcWinners.slice().sort((a,b)=>S.indexOf(a)-S.indexOf(b));return[[S[0],w[1]],[S[1],w[0]]]}
+function fbxSemis(F,P,wcWinners){const semis=fbxReseed(P,wcWinners);const mine=semis.find(p=>p.includes('me'));const other=semis.find(p=>p!==mine);P.opp=mine[0]==='me'?mine[1]:mine[0];P.pend=other;P.br.r2=[[mine[0],mine[1],null],[other[0],other[1],null]];P.round=2}
+fbPoStart=function(){const F=FBS();const s=fbPoSeed(F);if(!s){F.po={done:1,champ:null};saveP();return fbHub('team')}
+  const seeds=s.tbl.slice(0,6).map(t=>t.me?'me':t.i);const P={seed:s.seed,br:{seeds,r1:[],r2:[]}};F.po=P;
+  if(s.seed<=2){const w1=fbxPoGame(F,seeds[2],seeds[5]),w2=fbxPoGame(F,seeds[3],seeds[4]);P.br.r1=[[seeds[2],seeds[5],w1],[seeds[3],seeds[4],w2]];P.bye=1;fbxSemis(F,P,[w1,w2])}
+  else{P.round=1;P.opp=s.seed===3?seeds[5]:s.seed===4?seeds[4]:s.seed===5?seeds[3]:seeds[2]}
+  saveP();fbHub('team')};
+fbPoAfter=function(F,won,res){const P=F.po;if(!P||!P.br)return FBX_POA_OLD.apply(this,arguments);const S=P.br.seeds;
+  if(P.round===1){const mine=[S[P.seed-1],P.opp];const pair=[S[2],S[3],S[4],S[5]].filter(x=>!mine.includes(x));const ow=fbxPoGame(F,pair[0],pair[1]);P.br.r1=[[mine[0],mine[1],won?'me':P.opp],[pair[0],pair[1],ow]];
+    if(!won){P.done=1;P.champ=null;P.out=FB_RND[1];F.owner=fbClamp(F.owner+3,0,100);return}fbxSemis(F,P,['me',ow]);return}
+  if(P.round===2){P.br.r2[0][2]=won?'me':P.opp;if(!won){P.done=1;P.champ=null;P.out=FB_RND[2];F.owner=fbClamp(F.owner+3,0,100);return}const fin=fbxPoGame(F,P.pend[0],P.pend[1]);P.br.r2[1][2]=fin;P.round=3;P.opp=fin;return}
+  if(!won){P.done=1;P.champ=null;P.out=FB_RND[3];F.owner=fbClamp(F.owner+3,0,100);return}
+  P.done=1;P.champ='me';F.titles=(F.titles||0)+1;F.fans=fbClamp(F.fans+10,0,100);F.owner=100;F.cc+=5;const u=unlocks();const t='Hall Pass Bowl Champion';if(!u.title.includes(t))u.title.push(t)};
+/* the hub's next-game label and a bracket card */
+function fbxBracketHTML(F){const P=F.po;if(!P||!P.br)return'';const nm=x=>x==='me'?F.team:F.lg[x];const row=(a,b,w)=>{const A=nm(a),B=nm(b);if(!A||!B)return'';return `<div class="fbxbr"><span class="${w===a?'w':''}">${fbCrest(A,18)}${esc(A.abbr)}</span><i>vs</i><span class="${w===b?'w':''}">${esc(B.abbr)}${fbCrest(B,18)}</span></div>`};
+  return `<div class="card fbxbrk"><span class="label">Playoff bracket · you are the ${P.seed} seed${P.bye?' · first-round bye':''}</span><div class="fbxbrc"><div><small>Wild card</small>${P.br.r1.map(r=>row(r[0],r[1],r[2])).join('')||'<p class="hint">Coming up</p>'}</div><div><small>Semifinals</small>${P.br.r2.map(r=>row(r[0],r[1],r[2])).join('')||'<p class="hint">Coming up</p>'}</div><div><small>Hall Pass Bowl</small>${P.done?(P.champ?'<p class="fbxch">🏆 Champions</p>':`<p class="hint">Out in the ${(P.out||'playoffs').toLowerCase()}</p>`):P.round===3?row('me',P.opp,null):'<p class="hint">Coming up</p>'}</div></div></div>`}
+{const _h=fbHub;fbHub=function(tab){const r=_h.apply(this,arguments);try{if(CURV!=='football'||FBH.tab!=='team')return r;const F=FBS();if(!F.po)return r;const nx=document.querySelector('#fbxNext .label');if(nx&&!F.po.done)nx.textContent=`Playoffs · ${FB_RND[F.po.round]||'Playoffs'}`;const fx=document.querySelector('.fbx .fbxgrid');if(fx&&!document.querySelector('.fbxbrk'))fx.insertAdjacentHTML('beforebegin',fbxBracketHTML(F))}catch(e){console.error(e)}return r}}
 
 /* ============ PLAYER CARDS, REBUILT ============
    Trading-card style: a tier frame (Starter silver, All-Star gold, Legend holo foil, Icon prismatic),
