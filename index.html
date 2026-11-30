@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796055647">
+<meta name="hp-build" content="1796056330">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -8340,6 +8340,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "14.6", "d": "2026-11-30", "t": "Smoother football", "b": "End zone names and field numbers stay flat on the turf from every camera angle, replays included. They no longer stretch across the screen. The game also stops slowing down when you near the goal line or make a deep catch, so runs stay full speed. Slow motion is saved for replays."},
  {"v": "14.5", "d": "2026-11-30", "t": "Football movement, rebuilt", "b": "Players now move like real athletes. They burst off the line and build up to top speed, fast players turn wider, and hard cuts mean planting a foot. Let go of Sprint to cut sharper, hold it to outrun people. Players turn their bodies smoothly instead of snapping around, and corners and safeties backpedal in coverage, then flip their hips when the receiver gets even. Tacklers take real angles to where you're heading and break down when they get close. Catching in stride keeps your speed. Comebacks and catches in traffic take a beat to secure. When your quarterback runs past the line of scrimmage, he becomes the runner and you take control right away. No more getting sacked 20 yards downfield."},
  {"v": "14.4", "d": "2026-11-30", "t": "Football plays differently now", "b": "The game engine is reworked. Defenders take real pursuit angles, square up when they get in front of you and keep the edge. Tackling depends on the angle: head-on hits stop you cold, hits from behind let you fall forward, defenders can dive at your shoelaces, big hits can knock the ball loose and broken tackles can make you stumble. Corners now jam receivers at the line. When the other team has the ball, they play like a real team: every opponent has its own style (Air Raid, Ground and Pound, West Coast, Balanced or Spread Option), named players, situational calls, penalties, two-minute drills, spikes and gutsy fourth-down tries. The playoffs grow to six teams: the top two seeds get a bye, then the wild card round, the semifinals and the Hall Pass Bowl, with a live bracket on your team page."},
  {"v": "14.3", "d": "2026-11-29", "t": "New player cards and Football, deeper", "b": "Draft player cards are rebuilt like real trading cards: silver Starters, gold All-Stars, holographic Legends and prismatic Icons, with era art, a nameplate, stat tiles, offense and defense gauges, traits and a glare that follows your pointer. Football goes deeper: every city has its own stadium (open bowls, domes, retro parks and modern venues) with stands in the home colors, its name on the facade and a backdrop of mountains, palms, desert or skyline. Weather follows the city and the calendar (snow up north late in the year, never under a dome) and it matters: rain makes the ball slippery, snow slows everyone down, and the home crowd gives its team a lift. The field has both benches, coaches, the chain crew and down marker, pylons and turf wear. Seasons now have four divisions with rivals you play twice (13 games), scores from around the league every week, power rankings, team leaders and season awards."},
@@ -9990,7 +9991,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796055647';
+const BUILD='1796056330';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -22365,6 +22366,24 @@ f4Pursue=function(g,d,c,dt,m){if(!c)return;if(d.bp){d.bp=0;d.flip=.1}const fwd=c
 /* the quarterback crosses the line with the ball: he's a runner now, and you're steering him */
 {const _q=f4QB;f4QB=function(g,qb,dt){_q(g,qb,dt);const F=g.f4,b=g.ball;if(g.phase!=='live'||!F||g.thrown||b.by!==qb||g.carrier===qb||!g.pl||g.pl.kind==='kneel')return;
   if(qb.x>F.L+.15){f4MakeCarrier(g,qb);F.qbx=1;for(const d of g.on)if(d.team==='op'&&(d.rr==null||d.rr>g.t+.12))d.rr=g.t+.12;fbSay(g,F.userQB?'Past the line: you\'re running!':'QB takes off!');if(F.userQB)fbS('ui')}}}
+/* no slow-motion during live play near the goal line or after deep catches: it read as lag. Replays keep their slo-mo. */
+fbLiveHype=function(g){const c=g.carrier;if(!c||g.phase!=='live')return;const L=FB_LOS(g.spot);const gain=c.x-L;if(gain>12)g.hype=Math.max(g.hype||0,Math.min(1,gain/40));
+  if(g.catchT!=null&&!g._slc&&g.passDepth>16&&g.t-g.catchT<.08){g._slc=1;if(g.side!=='def')fbBooth(g,`${fbLN(c.p)} hauls it in!`)}};
+/* text painted on the field: drawn glyph by glyph, in thin strips, each placed with its own perspective, so it never smears at low or close camera angles */
+const F5T={};
+function f5TxtLay(x,txt,font){const k=font+'|'+txt;if(F5T[k])return F5T[k];x.save();x.font=font.replace('{s}','100px');const W=x.measureText(txt).width;const out=[];let pre='';
+  for(const ch of txt){const w=x.measureText(ch).width;pre+=ch;const pw=x.measureText(pre).width;out.push({ch,c:pw-w/2-W/2,w})}x.restore();
+  const keys=Object.keys(F5T);if(keys.length>200)for(const kk of keys.slice(0,100))delete F5T[kk];return F5T[k]=out}
+fbPlaneText=function(x,txt,O,ex,ey,size,font,col,stroke){if(!txt)return;const sc=size/100;const oz=O[2]||0,exz=ex[2]||0,eyz=ey[2]||0;const lay=f5TxtLay(x,String(txt),font);const f100=font.replace('{s}','100px');
+  x.save();x.font=f100;x.textAlign='center';x.textBaseline='middle';x.fillStyle=col;if(stroke){x.lineWidth=stroke;x.strokeStyle='rgba(0,0,0,.35)'}
+  for(const G of lay){if(G.ch===' ')continue;const L=G.w*sc;const mid=[O[0]+ex[0]*G.c*sc,O[1]+ex[1]*G.c*sc,oz+exz*G.c*sc];
+    const q=fbCam3(mid[0],mid[1],mid[2]);if(q[2]<2.2)continue;const a=fbProj(mid[0],mid[1],mid[2]),b=fbProj(mid[0]+ex[0],mid[1]+ex[1],mid[2]+exz);const ppu=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const N=fbClamp(Math.ceil(L*ppu/34),1,8);const sw=G.w/N;
+    for(let j=0;j<N;j++){const u0=G.c-G.w/2+j*sw,uc=u0+sw/2;const A=[O[0]+ex[0]*uc*sc,O[1]+ex[1]*uc*sc,oz+exz*uc*sc];const qa=fbCam3(A[0],A[1],A[2]);if(qa[2]<2.2)continue;
+      const o=fbProj(A[0],A[1],A[2]),px=fbProj(A[0]+ex[0],A[1]+ex[1],A[2]+exz),py=fbProj(A[0]+ey[0],A[1]+ey[1],A[2]+eyz);
+      x.save();x.transform((px[0]-o[0])*sc,(px[1]-o[1])*sc,-(py[0]-o[0])*sc,-(py[1]-o[1])*sc,o[0],o[1]);if(N>1){x.beginPath();x.rect(-sw/2-.6,-90,sw+1.2,180);x.clip()}
+      const dx=G.c-uc;if(stroke)x.strokeText(G.ch,dx,0);x.fillText(G.ch,dx,0);x.restore()}}
+  x.restore()};
 
 /* ============ PLAYER CARDS, REBUILT ============
    Trading-card style: a tier frame (Starter silver, All-Star gold, Legend holo foil, Icon prismatic),
