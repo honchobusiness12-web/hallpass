@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796051522">
+<meta name="hp-build" content="1796055647">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -8340,6 +8340,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "14.5", "d": "2026-11-30", "t": "Football movement, rebuilt", "b": "Players now move like real athletes. They burst off the line and build up to top speed, fast players turn wider, and hard cuts mean planting a foot. Let go of Sprint to cut sharper, hold it to outrun people. Players turn their bodies smoothly instead of snapping around, and corners and safeties backpedal in coverage, then flip their hips when the receiver gets even. Tacklers take real angles to where you're heading and break down when they get close. Catching in stride keeps your speed. Comebacks and catches in traffic take a beat to secure. When your quarterback runs past the line of scrimmage, he becomes the runner and you take control right away. No more getting sacked 20 yards downfield."},
  {"v": "14.4", "d": "2026-11-30", "t": "Football plays differently now", "b": "The game engine is reworked. Defenders take real pursuit angles, square up when they get in front of you and keep the edge. Tackling depends on the angle: head-on hits stop you cold, hits from behind let you fall forward, defenders can dive at your shoelaces, big hits can knock the ball loose and broken tackles can make you stumble. Corners now jam receivers at the line. When the other team has the ball, they play like a real team: every opponent has its own style (Air Raid, Ground and Pound, West Coast, Balanced or Spread Option), named players, situational calls, penalties, two-minute drills, spikes and gutsy fourth-down tries. The playoffs grow to six teams: the top two seeds get a bye, then the wild card round, the semifinals and the Hall Pass Bowl, with a live bracket on your team page."},
  {"v": "14.3", "d": "2026-11-29", "t": "New player cards and Football, deeper", "b": "Draft player cards are rebuilt like real trading cards: silver Starters, gold All-Stars, holographic Legends and prismatic Icons, with era art, a nameplate, stat tiles, offense and defense gauges, traits and a glare that follows your pointer. Football goes deeper: every city has its own stadium (open bowls, domes, retro parks and modern venues) with stands in the home colors, its name on the facade and a backdrop of mountains, palms, desert or skyline. Weather follows the city and the calendar (snow up north late in the year, never under a dome) and it matters: rain makes the ball slippery, snow slows everyone down, and the home crowd gives its team a lift. The field has both benches, coaches, the chain crew and down marker, pylons and turf wear. Seasons now have four divisions with rivals you play twice (13 games), scores from around the league every week, power rankings, team leaders and season awards."},
  {"v": "14.2", "d": "2026-11-28", "t": "A living home court, richer seasons and a new look for Football", "b": "The home court is alive: kids run pickup games with real jumpers and swishes, a dog dashes through, birds and planes cross the sky, and every season has its own moment, from Santa's sleigh to a strutting turkey. Hall Pass now follows your clock: cozy and glowing at night, bright and chill by day. Every season is far more detailed, with little visitors (squirrels, owls, bats, butterflies, fireflies, lanterns and more), a themed pattern behind every page, frosted or leafy cards, a seasonal headline and new scenes for every theme. Football is rebuilt around your team: a crest and helmet for every franchise, a live preview when you create your team, a new hub with your next game face-off, the full schedule, standings and franchise players, and crests on the scoreboard."},
@@ -9989,7 +9990,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796051522';
+const BUILD='1796055647';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -22323,6 +22324,47 @@ fbPoAfter=function(F,won,res){const P=F.po;if(!P||!P.br)return FBX_POA_OLD.apply
 function fbxBracketHTML(F){const P=F.po;if(!P||!P.br)return'';const nm=x=>x==='me'?F.team:F.lg[x];const row=(a,b,w)=>{const A=nm(a),B=nm(b);if(!A||!B)return'';return `<div class="fbxbr"><span class="${w===a?'w':''}">${fbCrest(A,18)}${esc(A.abbr)}</span><i>vs</i><span class="${w===b?'w':''}">${esc(B.abbr)}${fbCrest(B,18)}</span></div>`};
   return `<div class="card fbxbrk"><span class="label">Playoff bracket · you are the ${P.seed} seed${P.bye?' · first-round bye':''}</span><div class="fbxbrc"><div><small>Wild card</small>${P.br.r1.map(r=>row(r[0],r[1],r[2])).join('')||'<p class="hint">Coming up</p>'}</div><div><small>Semifinals</small>${P.br.r2.map(r=>row(r[0],r[1],r[2])).join('')||'<p class="hint">Coming up</p>'}</div><div><small>Hall Pass Bowl</small>${P.done?(P.champ?'<p class="fbxch">🏆 Champions</p>':`<p class="hint">Out in the ${(P.out||'playoffs').toLowerCase()}</p>`):P.round===3?row('me',P.opp,null):'<p class="hint">Coming up</p>'}</div></div></div>`}
 {const _h=fbHub;fbHub=function(tab){const r=_h.apply(this,arguments);try{if(CURV!=='football'||FBH.tab!=='team')return r;const F=FBS();if(!F.po)return r;const nx=document.querySelector('#fbxNext .label');if(nx&&!F.po.done)nx.textContent=`Playoffs · ${FB_RND[F.po.round]||'Playoffs'}`;const fx=document.querySelector('.fbx .fbxgrid');if(fx&&!document.querySelector('.fbxbrk'))fx.insertAdjacentHTML('beforebegin',fbxBracketHTML(F))}catch(e){console.error(e)}return r}}
+
+/* ===== Football engine 5: Madden-style movement, pursuit, catching and QB runs ===== */
+/* Movement: speed builds in a curve, sideways momentum bleeds off by agility (so fast players turn wider),
+   reversing means planting a foot, sprinting trades agility for speed. */
+f4Mv=function(o,tx,ty,dt,m,thru){const dx=tx-o.x,dy=ty-o.y;const d=Math.hypot(dx,dy);
+  let ms=o.spd*(m==null?1:m);if(o.stun>0)ms*=.3;if(o.jam>0)ms*=.4;if(o.flip>0)ms*=.9;
+  const agi=o.A&&o.A.agi!=null?o.A.agi:.5;const acc=o.acc||13;const v=Math.hypot(o.vx,o.vy);
+  if(d<=.04){const br=acc*2.1*dt;if(v<=br){o.vx=0;o.vy=0}else{o.vx-=o.vx/v*br;o.vy-=o.vy/v*br}f4Int(o,dt);return}
+  const ux=dx/d,uy=dy/d;const want=thru?ms:Math.min(ms,d*3.4);
+  const par=o.vx*ux+o.vy*uy;let px=o.vx-par*ux,py=o.vy-par*uy;const perp=Math.hypot(px,py);const top=Math.max(ms,o.spd*.6,1);
+  let np;if(par<want){const r=fbClamp(par/top,0,1);/* burst off the mark, slower to reach top speed */const a=acc*(1.22-.82*r*r)*(par<0?1.9:1)*dt;np=Math.min(want,par+a)}else np=Math.max(want,par-acc*1.9*dt);
+  /* grip: how fast sideways momentum dies, i.e. how tight the turn is */
+  const sr=fbClamp(v/Math.max(o.spd,1),0,1.2);let grip=acc*(.85+agi*.95)*(1.65-sr*.8);if(o.uc)grip*=1.2;if(o.job==='carrier'||o.spr!=null&&o===(FG&&FG.carrier))grip*=o.spr?.78:1.12;
+  grip*=dt;if(perp>grip){px-=px/perp*grip;py-=py/perp*grip}else{px=0;py=0}
+  o.vx=ux*np+px;o.vy=uy*np+py;const nv=Math.hypot(o.vx,o.vy);const cap=Math.max(ms*1.02,v);if(nv>cap){o.vx*=cap/nv;o.vy*=cap/nv}
+  f4Int(o,dt)};
+/* bodies turn instead of snapping; backpedalling defenders keep their eyes on the quarterback */
+f4Int=function(o,dt){o.x+=o.vx*dt;o.y+=o.vy*dt;o.y=fbClamp(o.y,-4,FBW+4);o.x=fbClamp(o.x,-6,126);const sp=Math.hypot(o.vx,o.vy);o.ph+=sp*dt*1.6;if(o.flip>0)o.flip-=dt;
+  let w=null;if(o.bp&&sp>.3)w=Math.atan2(-o.vy,-o.vx);else if(sp>.5)w=Math.atan2(o.vy,o.vx);
+  if(w!=null){if(o.face==null||!isFinite(o.face)){o.face=w;return}const agi=o.A&&o.A.agi!=null?o.A.agi:.5;const turn=(9+agi*9)*(sp<3?1.7:1)*dt;const df=fbA(w-o.face);o.face=Math.abs(df)<=turn?w:o.face+Math.sign(df)*turn}};
+/* coverage: backpedal while the receiver is still in front, then flip the hips (costs a beat) */
+function f5BP(g,d,thr){const r=d.role;const cov=r[0]==='c'||r[0]==='s'||r==='nb'||r==='db6'||r[0]==='l';if(!cov||!thr||g.carrier||g.ball.st!=='held'){if(d.bp)d.flip=.12;d.bp=0;return}
+  const ahead=thr.x<d.x-1.3&&g.t<3.4&&d.vx>-1;if(d.bp&&!ahead)d.flip=.11-((d.A&&d.A.cov)||.5)*.07;d.bp=ahead?1:0}
+{const _m=f4Man;f4Man=function(g,d,dt){f5BP(g,d,d.man);return _m(g,d,dt)}}
+{const _z=f4ZoneCov;f4ZoneCov=function(g,d,dt){let t=null,bd=12;if(!g.carrier)for(const r of g.on){if(r.team!=='me'||!(r.job==='route'||r.job==='open'))continue;const q=f4Dst(r,d);if(q<bd){bd=q;t=r}}f5BP(g,d,t);return _z(g,d,dt)}}
+/* pursuit: aim at where the runner will be, not where he is; break down to make the tackle */
+f4Pursue=function(g,d,c,dt,m){if(!c)return;if(d.bp){d.bp=0;d.flip=.1}const fwd=c.team==='me'?1:-1;const rx=c.x-d.x,ry=c.y-d.y;const dist=Math.hypot(rx,ry);
+  const s=Math.max(2,d.spd*(m||1)*.97);const vx=c.vx,vy=c.vy;const a=vx*vx+vy*vy-s*s,b=2*(rx*vx+ry*vy),cc=rx*rx+ry*ry;let t=1.2;
+  if(Math.abs(a)<1e-6){if(b<0)t=-cc/b}else{const disc=b*b-4*a*cc;if(disc>=0){const q=Math.sqrt(disc);const t1=(-b-q)/(2*a),t2=(-b+q)/(2*a);const ok=[t1,t2].filter(x=>x>0);if(ok.length)t=Math.min(...ok)}}
+  const vis=d.A&&d.A.vis!=null?d.A.vis:.6;t=fbClamp(t,0,1.6)*(.72+vis*.32);let px=c.x+vx*t,py=c.y+vy*t;
+  if(dist<2.2){px=c.x+vx*.14;py=c.y+vy*.14}if((d.x-c.x)*fwd>1.5&&dist<6)px=Math.min(px*fwd,(c.x+fwd*1.2)*fwd)*fwd;py=fbClamp(py,-.6,FBW+.6);
+  const brk=dist<2.8&&dist>1.1&&!(d.dive>0)?.93:1;f4Mv(d,px,py,dt,(m||1)*(d.burst>0?1.1:1)*1.01*brk,true);
+  if(d!==g.ctl&&dist<2.1&&dist>1.15&&(d.x-c.x)*fwd<0&&Math.hypot(c.vx,c.vy)>d.spd*.85&&!(d.dive>0)&&fbR()<dt*2.4){d.dive=.45;d._low=1;fbS('dive')}};
+/* catching: in stride keeps your speed, a comeback or a fight for the ball kills it and takes a beat to secure */
+{const _c=f4CatchBy;f4CatchBy=function(g,R,dive,con){const b=g.ball;const bx=b.lx-b.sx,by=b.ly-b.sy;const bl=Math.hypot(bx,by)||1;const v=Math.hypot(R.vx,R.vy);const stride=v>2?(R.vx*bx+R.vy*by)/(v*bl):-1;
+  const r=_c(g,R,dive,con);if(g.carrier!==R||dive)return r;
+  if(stride>.55&&!con){if(fbR()<.3)fbSay(g,'Catches it in stride!')}else{const k=con?.4:stride<0?.35:.62;R.vx*=k;R.vy*=k;R.secT=g.t+(con?.24:.16)}R.ln=null;R.lnT=0;return r}}
+{const _d=f4Do;f4Do=function(g,o,k,dir){if(o&&o.secT&&g.t<o.secT)return false;return _d(g,o,k,dir)}}
+/* the quarterback crosses the line with the ball: he's a runner now, and you're steering him */
+{const _q=f4QB;f4QB=function(g,qb,dt){_q(g,qb,dt);const F=g.f4,b=g.ball;if(g.phase!=='live'||!F||g.thrown||b.by!==qb||g.carrier===qb||!g.pl||g.pl.kind==='kneel')return;
+  if(qb.x>F.L+.15){f4MakeCarrier(g,qb);F.qbx=1;for(const d of g.on)if(d.team==='op'&&(d.rr==null||d.rr>g.t+.12))d.rr=g.t+.12;fbSay(g,F.userQB?'Past the line: you\'re running!':'QB takes off!');if(F.userQB)fbS('ui')}}}
 
 /* ============ PLAYER CARDS, REBUILT ============
    Trading-card style: a tier frame (Starter silver, All-Star gold, Legend holo foil, Icon prismatic),
