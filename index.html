@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1795856771">
+<meta name="hp-build" content="1795957502">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -4656,6 +4656,43 @@ html .nfx-shadow{text-shadow:.11em .11em 0 #ff5e7e,.22em .22em 0 rgba(94,200,255
 /* form fields and tab bars never run wider than the pop-up on small phones */
 .field>input,.field>select,.field>textarea{max-width:100%;min-width:0}
 @media(max-width:380px){.otabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}.otabs.three button{padding:10px 4px;font-size:13px}}
+/* ============ PLAYER CARDS ============ */
+.pcard.lc{--fr1:#cfd6e4;--fr2:#7d8798;--glow:rgba(200,210,230,.25);position:relative;display:block;padding:5px!important;border-radius:18px;gap:0;border:0;text-align:left;color:#fff;cursor:pointer;background:linear-gradient(145deg,var(--fr1),var(--fr2) 45%,var(--fr1) 70%,var(--fr2));box-shadow:0 14px 30px -14px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.4);transform-style:preserve-3d;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s;overflow:hidden;min-height:0}
+.pcard.lc:hover{box-shadow:0 22px 40px -14px rgba(0,0,0,.85),0 0 30px -6px var(--glow)}
+.pcard.lc.lc-allstar{--fr1:#ffe9a3;--fr2:#b8861f;--glow:rgba(255,205,90,.45)}
+.pcard.lc.lc-legend{--fr1:#ffd6f5;--fr2:#7b5cff;--glow:rgba(170,130,255,.55)}
+.pcard.lc.lc-icon{--fr1:#fff;--fr2:#3ad0ff;--glow:rgba(120,230,255,.6)}
+.lc-in{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--c2) 70%,#0b1020),#0b1020 60%);padding-bottom:6px}
+.lc-art{position:relative;height:150px;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,color-mix(in srgb,var(--c1) 85%,#fff 15%),var(--c2) 70%)}
+.lc-court{position:absolute;inset:0;opacity:.22;background:radial-gradient(circle at 50% 120%,transparent 46px,rgba(255,255,255,.9) 47px,transparent 49px),linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.8) 50%,transparent calc(50% + 1px)),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 18px,transparent 18px 36px)}
+.lc-num{position:absolute;right:-6px;bottom:-26px;font:900 120px/1 var(--f-display);color:rgba(255,255,255,.14);letter-spacing:-4px}
+.lc-ovr{position:absolute;left:10px;top:8px;display:flex;flex-direction:column;align-items:center;line-height:.85;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.lc-ovr b{font:900 46px/.9 var(--f-display)}.lc-ovr small{font-size:10px;font-weight:800;letter-spacing:.14em;opacity:.85}
+.lc-pos{position:absolute;left:12px;top:66px;padding:2px 8px;border-radius:7px;background:rgba(0,0,0,.4);font:800 12px var(--f-display);letter-spacing:.06em}
+.lc-tier{position:absolute;right:8px;top:8px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.45);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--fr1)}
+.lc-pt{position:absolute!important;right:12px;bottom:0;width:104px!important;height:118px!important;border-radius:14px 14px 0 0!important;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 10px 30px -6px rgba(0,0,0,.6)}
+.lc-plate{position:relative;margin:-14px 8px 0;padding:6px 10px 7px;border-radius:10px;background:linear-gradient(90deg,rgba(10,14,32,.95),rgba(10,14,32,.75));border:1px solid color-mix(in srgb,var(--fr1) 50%,transparent);box-shadow:0 6px 14px -8px #000}
+.lc-plate small{display:block;font-size:11px;color:var(--mute);line-height:1.1}.lc-plate b{display:block;font:900 21px/1 var(--f-display);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 8px 0}
+.lct{padding:5px 6px;border-radius:9px;background:rgba(255,255,255,.06);text-align:center}.lct b{display:block;font:800 16px/1.05 var(--f-mono,monospace)}.lct small{font-size:9.5px;letter-spacing:.12em;color:var(--mute);font-weight:800}
+.lct i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:3px;overflow:hidden}.lct s{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--fr1));border-radius:3px}
+.lc-mid{display:flex;align-items:center;gap:6px;margin:7px 8px 0}
+.lcr{position:relative;width:46px;height:46px;flex:none}.lcr svg{width:100%;height:100%}.lcr b{position:absolute;inset:0;display:grid;place-items:center;font:800 13px var(--f-mono,monospace);padding-bottom:6px}.lcr small{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:7.5px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.lc-traits{display:flex;flex-wrap:wrap;gap:3px;min-width:0;flex:1}.lc-traits .trait{font-size:10px}.lc-none{font-size:11px;color:var(--mute)}
+.lc-foot{display:flex;justify-content:space-between;gap:6px;margin:7px 10px 0;font-size:10.5px;color:var(--mute);font-weight:700;letter-spacing:.04em}
+/* foil, glare and sparkles */
+.lc-glare{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:18px;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.35),transparent 45%);opacity:0;transition:opacity .25s}
+.pcard.lc:hover .lc-glare{opacity:1}
+.lc-foil{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:18px;opacity:0}
+.lc-legend .lc-foil,.lc-icon .lc-foil{opacity:.35;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 20%,rgba(255,120,220,.6) 35%,rgba(120,220,255,.6) 45%,rgba(255,240,120,.6) 55%,transparent 70%);background-size:250% 250%;animation:lcfoil 5s linear infinite}
+.lc-allstar .lc-foil{opacity:.25;mix-blend-mode:overlay;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.8) 50%,transparent 65%);background-size:250% 250%;animation:lcfoil 4s linear infinite}
+@keyframes lcfoil{from{background-position:120% 0}to{background-position:-120% 0}}
+.lc-spk i{position:absolute;width:6px;height:6px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:lcspk 2.4s ease-in-out infinite;z-index:1}
+.lc-spk i:nth-child(1){left:20%;top:30%}.lc-spk i:nth-child(2){left:52%;top:16%;animation-delay:.6s}.lc-spk i:nth-child(3){left:40%;top:70%;animation-delay:1.2s}.lc-spk i:nth-child(4){left:70%;top:46%;animation-delay:1.8s}
+@keyframes lcspk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+.pcard.lc.cant{filter:grayscale(.85) brightness(.6);cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.lc-foil,.lc-spk i{animation:none}}
+
 /* ============ FOOTBALL REWORK ============ */
 .fbnav.lk3nav{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}
 .fbnav.lk3nav button{flex:1 0 auto;white-space:nowrap}
@@ -4691,6 +4728,14 @@ html .nfx-shadow{text-shadow:.11em .11em 0 #ff5e7e,.22em .22em 0 rgba(94,200,255
 @media (max-width:760px){.fbxgrid{grid-template-columns:1fr}.fbxnext{grid-row:auto}.fbxhero{flex-direction:column;align-items:flex-start;padding:18px}.fbxhart{opacity:.12}}
 @media (prefers-reduced-motion:reduce){.fbcrest.anim,.fbxprog b.now{animation:none}}
 .fbbug .fbt .fbcrest{flex:none;margin:0 4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+/* seasons */
+.fbxs2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fbxdivs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.fbxdivs div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:10px;background:var(--ink);font-size:12px}.fbxdivs small{color:var(--mute);font-size:10.5px}.fbxdivs em{font-style:normal;color:var(--mute)}
+.fbxsc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:13px}.fbxsc span{display:flex;align-items:center;gap:6px;color:var(--mute)}.fbxsc span:last-child{justify-content:flex-end}.fbxsc span.w{color:var(--text)}.fbxsc span.w b{color:var(--amber)}.fbxsc i{font-style:normal;color:var(--mute)}
+.fbxsg.rv{position:relative}.fbxsg.rv::after{content:"RIVAL";position:absolute;top:-6px;right:-4px;padding:1px 5px;border-radius:6px;background:#ff5f6d;color:#fff;font-size:8.5px;font-weight:900;letter-spacing:.06em}
+.fbxven{margin:2px 0 6px;font-size:12.5px;color:var(--mute)}.fbxven b{color:#ff5f6d}
+.fbxv{font-style:normal;font-family:var(--f-mono,monospace);font-weight:700}
+@media (max-width:760px){.fbxs2{grid-template-columns:1fr}}
 
 /* ============ THEME DECORATIONS ============ */
 #thGar{position:absolute;left:0;right:0;top:100%;height:44px;pointer-events:none;overflow:hidden}
@@ -8291,6 +8336,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "14.3", "d": "2026-11-29", "t": "New player cards and Football, deeper", "b": "Draft player cards are rebuilt like real trading cards: silver Starters, gold All-Stars, holographic Legends and prismatic Icons, with era art, a nameplate, stat tiles, offense and defense gauges, traits and a glare that follows your pointer. Football goes deeper: every city has its own stadium (open bowls, domes, retro parks and modern venues) with stands in the home colors, its name on the facade and a backdrop of mountains, palms, desert or skyline. Weather follows the city and the calendar (snow up north late in the year, never under a dome) and it matters: rain makes the ball slippery, snow slows everyone down, and the home crowd gives its team a lift. The field has both benches, coaches, the chain crew and down marker, pylons and turf wear. Seasons now have four divisions with rivals you play twice (13 games), scores from around the league every week, power rankings, team leaders and season awards."},
  {"v": "14.2", "d": "2026-11-28", "t": "A living home court, richer seasons and a new look for Football", "b": "The home court is alive: kids run pickup games with real jumpers and swishes, a dog dashes through, birds and planes cross the sky, and every season has its own moment, from Santa's sleigh to a strutting turkey. Hall Pass now follows your clock: cozy and glowing at night, bright and chill by day. Every season is far more detailed, with little visitors (squirrels, owls, bats, butterflies, fireflies, lanterns and more), a themed pattern behind every page, frosted or leafy cards, a seasonal headline and new scenes for every theme. Football is rebuilt around your team: a crest and helmet for every franchise, a live preview when you create your team, a new hub with your next game face-off, the full schedule, standings and franchise players, and crests on the scoreboard."},
  {"v": "14.1", "d": "2026-11-27", "t": "A brand new home page, fully decorated seasons and a Street winter pack", "b": "Every season now decorates all of Hall Pass: a garland under the top bar (string lights, icicles, bats, leaves, lanterns, hearts and more), a hat on the logo, illustrated scenes and snow, leaves or grass along the bottom. Game tiles wear the season too. The home page is rebuilt: the season's props stand on the court, every game is one tap away from the top, and Today, Play, League, Draft and Challenges are now tabs. Street gets a Winter Pack: the new Holiday Plaza court with a giant tree, string lights, snowmen and falling snow, plus five winter kits (Candy Cane, Evergreen, Frostbite, Gingerbread and Nutcracker)."},
  {"v": "14.0", "d": "2026-11-27", "t": "Recess Rush has been retired", "b": "Recess Rush is no longer part of Hall Pass. Everything else, from Street and Football to the Stock Market, Day Trading, The Rise and the arcade, is right where you left it."},
@@ -9938,7 +9984,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1795856771';
+const BUILD='1795957502';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -16023,7 +16069,7 @@ fbTeamCol=function(g,team){const off=g.side==='def'?g.oppT:g.me,def=g.side==='de
 function fbDrawSky(x,g,W,H){const wx=FB_WX[fbWxPick(g)];const hy=FBV.H*FBCAM.hz-FBCAM.F*Math.tan(FBCAM.pitch)+FBCAM.oy;const gr=x.createLinearGradient(0,0,0,Math.max(40,hy));gr.addColorStop(0,wx.sky[0]);gr.addColorStop(1,wx.sky[1]);const cut=Math.max(0,Math.min(H+20,hy+40));x.fillStyle=gr;x.fillRect(-20,-20,W+40,cut+20);x.fillStyle=g.wx==='snow'?'#6f8a7c':'#1d5426';if(cut<H+20)x.fillRect(-20,cut,W+40,H+40-cut);
   if(g.wx==='night'){x.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<50;i++)x.fillRect((i*137.5)%W,(i*61.3)%Math.max(10,hy-30),1.4,1.4)}}
 function fbDrawStands(x,g){const st=fbStadium(g);const top=st.top;const wx=FB_WX[g.wx];
-  /* concrete bowl */const cc=g.wx==='day'?'#3a4152':'#1c2130',cc2=g.wx==='day'?'#2d3341':'#141824';
+  /* concrete bowl */const cc=typeof fbxStandCC==='function'?fbxStandCC(g,0):(g.wx==='day'?'#3a4152':'#1c2130'),cc2=typeof fbxStandCC==='function'?fbxStandCC(g,1):(g.wx==='day'?'#2d3341':'#141824');
   fbFillPoly(x,[[-10,-3.5,0],[130,-3.5,0],[130,-5.5-st.rows*1.7,top+1],[-10,-5.5-st.rows*1.7,top+1]],cc);fbFillPoly(x,[[-10,FBW+3.5,0],[130,FBW+3.5,0],[130,FBW+5.5+st.rows*1.7,top+1],[-10,FBW+5.5+st.rows*1.7,top+1]],cc);
   fbFillPoly(x,[[-10,-6,0],[-10,FBW+6,0],[-12-st.rows*1.7,FBW+6,top+1],[-12-st.rows*1.7,-6,top+1]],cc2);fbFillPoly(x,[[130,-6,0],[130,FBW+6,0],[132+st.rows*1.7,FBW+6,top+1],[132+st.rows*1.7,-6,top+1]],cc2);
   /* the crowd */const hype=g.hype||0;const t=performance.now()/1000;const F=FBCAM.F;const W=FBV.W,H=FBV.H;
@@ -22105,6 +22151,96 @@ function fbHubTeamHTML(F){const tbl=fbStanding(F),pos=tbl.findIndex(t=>t.me)+1,o
   /* the old header tag becomes the crest */const meta=document.querySelector('.fbv .draft-top .meta .tag');if(meta)meta.outerHTML=`<span class="fbxtag">${fbCrest(F.team,30)}</span>`}catch(e){console.error(e)}return r}}
 /* crests on the in-game scoreboard */
 {const _b=fbBug;fbBug=function(g){const r=_b.apply(this,arguments);try{const el=$('#fbBug');if(el&&!el.querySelector('.fbcrest')){const t=el.querySelectorAll('.fbt');if(t[0])t[0].insertAdjacentHTML('afterbegin',fbCrest(g.me,20));if(t[1])t[1].insertAdjacentHTML('beforeend',fbCrest(g.oppT,20))}}catch(e){}return r}}
+
+/* ============ FOOTBALL REWORK II: stadiums, weather, home field, seasons ============ */
+/* ---------- every city has a home: name, style and climate ---------- */
+const FB_STAD={Bayport:['Tidewater Stadium','open','coast'],'Iron Valley':['The Foundry Dome','dome','cold'],'Sun Mesa':['Mesa Sun Bowl','modern','desert'],Northgate:['Wolf Den Field','retro','cold'],'Coral Coast':['Reef Stadium','open','tropic'],'Granite City':['Granite Bowl','retro','cold'],
+ 'Silver Lake':['Lakeside Field','open','cold'],Redwood:['Timberline Park','retro','mild'],'Harbor Bay':['Harborfront Stadium','modern','coast'],'Crown Heights':['Crown Dome','dome','mild'],Delta:['Bayou Bowl','open','tropic'],Midtown:['Monarch Dome','dome','mild'],Prairie:['Prairie Field','open','mild'],Summit:['Summit Peak Stadium','open','cold']};
+function fbxHomeT(g){return g.home?g.me:g.oppT}
+function fbxStad(g){const h=fbxHomeT(g);return FB_STAD[h.city]||[h.city+' Stadium','open','mild']}
+/* weather follows the home city's climate and the time of year; domes never get weather */
+FB_WX.dome={sky:['#1a1f2e','#2a3146'],grass:'#2f8a3c',grass2:'#2a7d36',lights:1,amb:.95,label:'Under the dome'};
+{const _w=fbWxPick;fbWxPick=function(g){if(g.wx)return g.wx;try{const[,style,cl]=fbxStad(g);if(style==='dome')return g.wx='dome';const wk=g.week!=null?g.week:6,late=wk>=7,r=fbR();
+  const T={cold:late?[.18,.14,.28,.12,.28]:[.32,.2,.3,.12,.06],mild:[.32,.2,.3,.15,.03],coast:[.3,.22,.26,.2,.02],tropic:[.42,.24,.22,.12,0],desert:[.55,.3,.15,0,0]}[cl]||[.32,.2,.3,.15,.03];
+  const keys=['day','dusk','night','rain','snow'];let a=0;for(let i=0;i<5;i++){a+=T[i];if(r<a)return g.wx=keys[i]}return g.wx='day'}catch(e){return _w.apply(this,arguments)}}}
+/* ---------- gameplay: weather and home field change the game ---------- */
+let FBXR=null;/* the set of your own players for the current game */
+{const _r=fbRt;fbRt=function(p,k){let v=_r.apply(this,arguments);const g=typeof FG!=='undefined'?FG:null;if(!g||g.over)return v;
+  if(!FBXR||FBXR.g!==g){FBXR={g,set:new Set((FBS().roster||[]).map(x=>x.id))}}const mine=FBXR.set.has(p.id);
+  /* the home crowd lifts its team a little */if(mine===!!g.home)v+=.03;
+  /* a wet ball is hard to hold; snow slows everyone down */if(g.wx==='rain'&&(k==='hnd'||k==='acc'))v-=.08;if(g.wx==='snow'){if(k==='spd')v-=.06;if(k==='hnd'||k==='kp')v-=.05}
+  return Math.max(.12,Math.min(1,v))}}
+{const _m=fbMoveTo;fbMoveTo=function(o,tx,ty,dt,mul){const g=typeof FG!=='undefined'?FG:null;if(g&&g.wx==='snow')mul=(mul||1)*.94;else if(g&&g.wx==='rain')mul=(mul||1)*.97;return _m.call(this,o,tx,ty,dt,mul)}}
+/* ---------- the stadium: home colors, a backdrop, a roof for domes ---------- */
+function fbxStandCC(g,k){const h=fbxHomeT(g);const base=k?(g.wx==='day'?'#2d3341':'#141824'):(g.wx==='day'?'#3a4152':'#1c2130');const st=fbxStad(g)[1];const mixK=st==='retro'?.18:st==='modern'?.32:.26;
+  const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const A=p(base),B=p(st==='retro'?'#7a3a2a':h.c1);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*mixK)).join(',')+')'}
+{const _s=fbDrawSky;fbDrawSky=function(x,g,W,H){_s.apply(this,arguments);try{const[,style,cl]=fbxStad(g);const hy=FBV.H*FBCAM.hz-FBCAM.F*Math.tan(FBCAM.pitch)+FBCAM.oy;if(hy<10)return;const night=g.wx==='night'||g.wx==='dusk';
+   if(style==='dome'){/* a lattice roof with hanging lights */x.save();x.strokeStyle='rgba(160,175,210,.28)';x.lineWidth=2;for(let i=-6;i<=6;i++){x.beginPath();x.moveTo(W/2+i*W*.12,-10);x.quadraticCurveTo(W/2+i*W*.06,hy*.5,W/2+i*W*.02,hy+30);x.stroke()}for(let k=1;k<5;k++){x.beginPath();x.ellipse(W/2,-hy*.4,W*.9,hy*.4+k*hy*.25,0,0,Math.PI);x.stroke()}
+     for(let i=0;i<9;i++){const lx=W*(.1+i*.1),ly=hy*.35+Math.sin(i)*hy*.05;const gr=x.createRadialGradient(lx,ly,0,lx,ly,40);gr.addColorStop(0,'rgba(255,250,220,.55)');gr.addColorStop(1,'rgba(255,250,220,0)');x.fillStyle=gr;x.fillRect(lx-40,ly-40,80,80)}x.restore();return}
+   /* backdrops beyond the rim */x.save();const base=hy+38;
+   if(cl==='cold'){x.fillStyle=night?'#1a2238':'#7f91ad';x.beginPath();x.moveTo(-20,base);for(let i=0;i<=12;i++){x.lineTo(i*W/12,base-26-((i*37)%5)*10-(i%2)*18)}x.lineTo(W+20,base);x.fill();x.fillStyle='rgba(255,255,255,.8)';for(let i=1;i<12;i+=2){const px=i*W/12,py=base-26-((i*37)%5)*10-18;x.beginPath();x.moveTo(px-9,py+10);x.lineTo(px,py);x.lineTo(px+9,py+10);x.fill()}}
+   else if(cl==='tropic'||cl==='coast'){for(let i=0;i<8;i++){const px=(i*.13+.04)*W,ph=34+(i%3)*10;x.strokeStyle=night?'#1a1a22':'#4a3a26';x.lineWidth=3;x.beginPath();x.moveTo(px,base);x.quadraticCurveTo(px+6,base-ph*.5,px+3,base-ph);x.stroke();x.fillStyle=night?'#14281c':'#2f7a3a';for(let k=0;k<5;k++){x.save();x.translate(px+3,base-ph);x.rotate(-1.4+k*.7);x.beginPath();x.ellipse(10,0,12,3,0,0,7);x.fill();x.restore()}}}
+   else if(cl==='desert'){x.fillStyle=night?'#2a1a22':'#c9845a';x.beginPath();x.moveTo(-20,base);x.lineTo(W*.15,base-30);x.lineTo(W*.22,base-30);x.lineTo(W*.3,base);x.moveTo(W*.65,base);x.lineTo(W*.75,base-44);x.lineTo(W*.84,base-44);x.lineTo(W*.95,base);x.fill()}
+   else{for(let i=0;i<22;i++){const bw=W/22,bh=18+((i*53)%7)*9;x.fillStyle=night?'#0e1322':'#5a6a8a';x.fillRect(i*bw,base-bh,bw-2,bh);if(night){x.fillStyle='rgba(255,220,140,.55)';for(let wy=base-bh+4;wy<base-4;wy+=6)for(let wx=i*bw+3;wx<i*bw+bw-4;wx+=5)if(((wx*7+wy*3)|0)%3===0)x.fillRect(wx,wy,2,2)}}}
+   x.restore()}catch(e){}}}
+/* ---------- the field: sidelines, chains, pylons, wear, crests ---------- */
+{const _f=fbDrawField;fbDrawField=function(x,g){_f.apply(this,arguments);try{const H=fbxHomeT(g);
+  /* turf wear between the hashes */x.globalAlpha=g.wx==='snow'?.25:.14;for(const cx of[30,60,90])fbFillPoly(x,Array.from({length:16},(_,i)=>[cx+Math.cos(i/16*6.283)*7,FBW/2+Math.sin(i/16*6.283)*3.2]),g.wx==='snow'?'#ffffff':'#6b4a2a');x.globalAlpha=1;
+  /* crests at the 25s */for(const cx of[35,85]){x.globalAlpha=.32;fbFillPoly(x,Array.from({length:18},(_,i)=>[cx+Math.cos(i/18*6.283)*2.6,FBW/2+Math.sin(i/18*6.283)*2.6]),H.c2);x.globalAlpha=1}
+  /* pylons */x.lineCap='butt';for(const X of[0,10,110,120])for(const Y of[0,FBW]){const a=fbProj(X,Y,0),b=fbProj(X,Y,1.1);if(a[3]<2)continue;x.strokeStyle='#ff7a1a';x.lineWidth=Math.max(2,a[2]*.45);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+  /* the chain crew: down marker on the line, the first-down stick */if(g.spot!=null&&g.down){const L=FB_LOS(g.spot);const Y=FBW+2.2;const pole=(X,col,lab)=>{const a=fbProj(X,Y,0),b=fbProj(X,Y,3);if(a[3]<2)return;x.strokeStyle='#222';x.lineWidth=Math.max(1.5,a[2]*.12);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();const s=Math.max(7,a[2]*.9);x.fillStyle=col;x.fillRect(b[0]-s/2,b[1]-s,s,s);if(lab){x.fillStyle='#111';x.font=`900 ${s*.8}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(lab,b[0],b[1]-s/2)}};
+    pole(L,'#ff8a1a',String(g.down));if(g.togo&&g.spot+g.togo<100)pole(L+g.togo,'#ffd23f','')}
+  /* both benches: players in their colors, coaches in the middle */const me=g.me,op=g.oppT;for(const[Y,T]of[[-2.4,me],[FBW+2.6,op]]){for(let X=36;X<=84;X+=1.35){if(Math.abs(X-60)<2.2)continue;const a=fbProj(X,Y,0);if(a[3]<2)continue;const s=Math.max(1.4,a[2]*.55),bob=Math.sin(performance.now()/400+X)*s*.06;
+      x.fillStyle=T.c1;x.fillRect(a[0]-s*.45,a[1]-s*2.1+bob,s*.9,s*1.25);x.fillStyle=T.c2;x.fillRect(a[0]-s*.45,a[1]-s*1.4+bob,s*.9,s*.16);x.fillStyle='#e8e8e8';x.fillRect(a[0]-s*.4,a[1]-s*.85+bob,s*.8,s*.55);x.fillStyle=T.c1;x.beginPath();x.arc(a[0],a[1]-s*2.35+bob,s*.42,0,7);x.fill()}
+    const c=fbProj(60,Y,0);if(c[3]>=2){const s=Math.max(1.4,c[2]*.55);x.fillStyle='#20242e';x.fillRect(c[0]-s*.5,c[1]-s*2.1,s,s*2.1);x.fillStyle='#f1c7a1';x.beginPath();x.arc(c[0],c[1]-s*2.4,s*.38,0,7);x.fill();x.fillStyle='#111';x.fillRect(c[0]-s*.5,c[1]-s*2.55,s,s*.12)}}}catch(e){}}}
+/* the stand facade carries the stadium's name */
+{const _s=fbDrawStands;fbDrawStands=function(x,g){_s.apply(this,arguments);try{const H=fbxHomeT(g);const[nm]=fbxStad(g);fbFillPoly(x,[[-8,-3.6,.05],[128,-3.6,.05],[128,-3.6,1.1],[-8,-3.6,1.1]],H.c1);fbFillPoly(x,[[-8,-3.6,1.05],[128,-3.6,1.05],[128,-3.6,1.2],[-8,-3.6,1.2]],H.c2);
+  for(const X of[30,90])fbPlaneText(x,nm.toUpperCase(),[X,-3.62,.58],[1,0,0],[0,0,1],1.05,fbTxtF(),'rgba(255,255,255,.92)');
+  fbFillPoly(x,[[-8,FBW+3.6,.05],[128,FBW+3.6,.05],[128,FBW+3.6,1.1],[-8,FBW+3.6,1.1]],H.c2);}catch(e){}}}
+/* ---------- seasons: divisions, rivalries, around the league, rankings, awards ---------- */
+const FB_DIVS=['North','South','East','West'];
+function fbxDivs(F){if(F.div&&Object.keys(F.div).length===F.lg.length+1)return F.div;const all=[F.team.abbr,...F.lg.map(t=>t.abbr)];const r=mulberry32(strHash('div'+F.team.name)>>>0);const sh=all.slice(1).sort(()=>r()-.5);const order=[all[0],...sh];F.div={};order.forEach((a,i)=>F.div[a]=FB_DIVS[Math.floor(i/3)%4]);return F.div}
+{const _n=fbNewSeason;fbNewSeason=function(F){_n.apply(this,arguments);try{F.div=null;const D=fbxDivs(F);const myDiv=D[F.team.abbr];const rivals=F.lg.map((t,i)=>[t,i]).filter(([t])=>D[t.abbr]===myDiv).map(([,i])=>i);
+  /* rivals come back late in the year for the rematch */rivals.forEach((i,k)=>{const first=F.sched.find(s=>s.opp===i);F.sched.push({opp:i,home:first?!first.home:k%2===0,res:null,rival:1})});F.sched.forEach(s=>{if(rivals.includes(s.opp))s.rival=1});F.wkRes=[];F.awards=null}catch(e){console.error(e)}}}
+/* the rest of the league's games are recorded so you can follow them */
+fbSimOthers=function(F,skip){const idx=F.lg.map((_,i)=>i).filter(i=>i!==skip);const r=idx.sort(()=>Math.random()-.5);const out=[];for(let i=0;i+1<r.length;i+=2){const a=F.lg[r[i]],b=F.lg[r[i+1]];const[x,y]=fbSimScore(a,b);a.pf+=x;a.pa+=y;b.pf+=y;b.pa+=x;if(x>=y){a.w++;b.l++}else{b.w++;a.l++}out.push([a.abbr,x,b.abbr,y])}F.wkRes=F.wkRes||[];F.wkRes[F.week]=out};
+function fbxPower(F){const tbl=fbStanding(F).map(t=>({...t,sc:t.w*3-t.l*2+(t.pf-t.pa)/14+(t.me?0:(t.o||2.5))}));return tbl.sort((a,b)=>b.sc-a.sc)}
+function fbxLeaders(F){const R=F.roster.filter(p=>p.cs);const top=(k,lab,f)=>{const p=R.slice().sort((a,b)=>(b.cs[k]||0)-(a.cs[k]||0))[0];return p&&p.cs[k]?{lab,p,v:p.cs[k],f}:null};return[top('py','Passing yards'),top('ru','Rushing yards'),top('ry','Receiving yards'),top('ptd','Passing TDs'),top('rec','Catches')].filter(Boolean)}
+function fbxAwards(F){if(F.awards)return F.awards;const R=F.roster.filter(p=>p.cs);if(!R.length)return null;const sc=p=>(p.cs.py||0)/25+(p.cs.ptd||0)*4-(p.cs.int||0)*2+(p.cs.ru||0)/10+(p.cs.rutd||0)*6+(p.cs.ry||0)/10+(p.cs.rtd||0)*6;
+  const mvp=R.slice().sort((a,b)=>sc(b)-sc(a))[0];const opoy=R.filter(p=>p!==mvp).sort((a,b)=>sc(b)-sc(a))[0];const roy=R.filter(p=>p.age<=24).sort((a,b)=>sc(b)-sc(a))[0];return F.awards={mvp,opoy,roy}}
+function fbxSeasonHTML(F){const D=fbxDivs(F);const tbl=fbStanding(F);const myDiv=D[F.team.abbr];
+  const wk=F.week-1;const res=(F.wkRes||[])[wk]||[];const pw=fbxPower(F).slice(0,5);const ld=fbxLeaders(F);const over=F.week>=F.sched.length;const aw=over?fbxAwards(F):null;
+  const crest=a=>{const t=a===F.team.abbr?F.team:F.lg.find(x=>x.abbr===a);return t?fbCrest(t,20):''};
+  return `<div class="fbxs2">
+   <div class="card"><span class="label">${esc(myDiv)} division · rivals play you twice</span>${tbl.filter(t=>D[t.abbr]===myDiv).map((t,i)=>`<div class="fbxrow ${t.me?'me':''}"><span>${i+1}</span>${fbCrest(t,22)}<b>${esc(t.abbr)}</b><small>${esc(t.name)}</small><em>${t.w}–${t.l}</em></div>`).join('')}
+    <div class="fbxdivs">${FB_DIVS.filter(d=>d!==myDiv).map(d=>{const L=tbl.filter(t=>D[t.abbr]===d);const lead=L[0];return lead?`<div><small>${d} leader</small>${crest(lead.abbr)}<b>${esc(lead.abbr)}</b><em>${lead.w}–${lead.l}</em></div>`:''}).join('')}</div></div>
+   <div class="card"><span class="label">${wk>=0?`Around the league · week ${wk+1}`:'Around the league'}</span>${res.length?res.map(([a,x,b,y])=>`<div class="fbxsc"><span class="${x>=y?'w':''}">${crest(a)}${esc(a)} <b>${x}</b></span><i>–</i><span class="${y>x?'w':''}"><b>${y}</b> ${esc(b)}${crest(b)}</span></div>`).join(''):'<p class="hint">Scores from the rest of the league show up here after each week.</p>'}</div>
+   <div class="card"><span class="label">Power rankings</span>${pw.map((t,i)=>`<div class="fbxrow ${t.me?'me':''}"><span>${i+1}</span>${fbCrest(t,22)}<b>${esc(t.abbr)}</b><small>${esc(t.name)}</small><em>${t.w}–${t.l}</em></div>`).join('')}</div>
+   <div class="card"><span class="label">${aw?'Season awards':'Team leaders'}</span>${aw?[['MVP',aw.mvp],['Offensive player of the year',aw.opoy],['Rookie of the year',aw.roy]].filter(([,p])=>p).map(([l,p])=>`<div class="fbxp">${fbJersey(F.team,p.num,40)}<div><b>${esc(p.n)}</b><small>${l} · ${p.pos}</small></div><em>🏆</em></div>`).join(''):ld.length?ld.map(L=>`<div class="fbxp">${fbJersey(F.team,L.p.num,36)}<div><b>${esc(L.p.n)}</b><small>${L.lab}</small></div><em class="fbxv">${fmtN(L.v)}</em></div>`).join(''):'<p class="hint">Play a game to see your leaders.</p>'}</div></div>`}
+{const _h=fbHub;fbHub=function(tab){const r=_h.apply(this,arguments);try{if(CURV!=='football'||FBH.tab!=='team')return r;const F=FBS();if(!F.team||F.phase==='offseason')return r;const fx=document.querySelector('.fbx');if(fx&&!fx.querySelector('.fbxs2'))fx.insertAdjacentHTML('beforeend',fbxSeasonHTML(F));
+  /* schedule tiles mark the rivalry games */document.querySelectorAll('.fbxsg').forEach((el,i)=>{const s=F.sched[i];if(s&&s.rival)el.classList.add('rv')});
+  /* the next-game card names the venue and the forecast */const nx=document.getElementById('fbxNext');if(nx&&F.sched[F.week]&&!F.po){const s=F.sched[F.week],t=F.lg[s.opp];const host=s.home?F.team:t;const st=FB_STAD[host.city]||[host.city+' Stadium','open','mild'];nx.querySelector('.hint')?.insertAdjacentHTML('afterend',`<p class="fbxven">🏟 ${esc(st[0])} · ${st[1]==='dome'?'indoors':{cold:'cold weather',mild:'mild',coast:'sea breeze',tropic:'humid',desert:'desert heat'}[st[2]]}${s.rival?' · <b>Rivalry game</b>':''}</p>`)}}catch(e){console.error(e)}return r}}
+/* the game intro names the stadium */
+{const _g=fbGameScreen;fbGameScreen=function(g){const r=_g.apply(this,arguments);try{const[nm]=fbxStad(g);setTimeout(()=>{if(FG===g&&typeof fbSay==='function')fbSay(g,`${nm} · ${FB_WX[fbWxPick(g)].label}`)},400)}catch(e){}return r}}
+
+/* ============ PLAYER CARDS, REBUILT ============
+   Trading-card style: a tier frame (Starter silver, All-Star gold, Legend holo foil, Icon prismatic),
+   era art with court lines and a jersey-number watermark, a nameplate, real stat tiles with bars,
+   offense and defense gauges, traits and the era footer. Same clicks, same data. */
+function lcRing(v,lab,col){const k=Math.max(0,Math.min(1,(v-60)/40));const C=2*Math.PI*15;return `<div class="lcr"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(C*k).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/></svg><b>${v}</b><small>${lab}</small></div>`}
+cardHTML=function(p,{dis=false,delay=0}={}){const e=ERAS[p.era];const[tn,tc]=tier(p.ovr);const c=cost(p);const st=pstat(p);const num=(strHash(p.name)%54)+1;
+  const tile=(v,lab,mx)=>`<div class="lct"><b>${v}</b><small>${lab}</small><i><s style="width:${Math.min(100,v/mx*100).toFixed(0)}%"></s></i></div>`;
+  return `<button class="pcard lc lc-${tc||'starter'} ${tc} ${dis?'cant':''}" data-id="${esc(p.id)}" style="--c1:${e.c1};--c2:${e.c2};animation-delay:${delay}ms" ${dis?'aria-disabled="true"':''}>
+   <span class="shine"></span><span class="lc-foil" aria-hidden="true"></span><span class="lc-glare" aria-hidden="true"></span>
+   <div class="lc-in">
+    <div class="lc-art"><span class="lc-court" aria-hidden="true"></span><span class="lc-num" aria-hidden="true">${num}</span>
+     <div class="lc-ovr"><b>${p.ovr}</b><small>OVR</small></div><span class="lc-pos">${p.pos}</span><span class="lc-tier">${tn}</span>
+     ${portrait(p,'pc-pt lc-pt')}${tc==='legend'||tc==='icon'?'<span class="lc-spk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>':''}</div>
+    <div class="lc-plate"><small>${esc(first(p.name))}</small><b>${esc(last(p.name))}</b></div>
+    <div class="lc-stats">${tile(st[0],'PTS',32)}${tile(st[1],'REB',16)}${tile(st[2],'AST',11)}</div>
+    <div class="lc-mid">${lcRing(p.off,'OFF','#3ddc84')}${lcRing(p.def,'DEF','#4fb3ff')}<div class="lc-traits">${traitChips(p,1)||'<span class="lc-none">No traits</span>'}</div></div>
+    <div class="lc-foot"><span>${e.full}</span><span>${e.yrs||''}</span>${S.mode==='cap'?`<span class="pc-cost">$${c}M</span>`:''}</div>
+   </div></button>`};
 
 /* ============ ROUTING ============ */
 function go(v){SIM=null;RUN++;leaveOnline();CURV=v;if(v==='home')renderHome();window.scrollTo({top:0})}
