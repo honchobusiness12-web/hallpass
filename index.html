@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796056330">
+<meta name="hp-build" content="1796142124">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -4844,7 +4844,10 @@ body.thon{padding-bottom:0}:root.thon footer,:root.thon .foot{padding-bottom:34p
 @media (max-width:760px){.h5props{height:110px}.h5p{width:120px}.h5p.l{right:auto;left:6px}.h5p.r{right:6px}.h5quick{gap:6px}.h5q{font-size:12.5px;padding:6px 11px 6px 6px}}
 @media (prefers-reduced-motion:reduce){.h5p,.h5q{animation:none}:root[data-cap] .h4g::after,:root[data-cap] .mxcard::after{animation:none!important}}
 body:has(.h5props) .thcorner{display:none}
-.h5p{width:clamp(170px,20vw,300px)}.h5p.l{right:clamp(190px,26vw,380px)}
+@media (min-width:761px){.h5p{width:clamp(170px,20vw,300px)}.h5p.l{right:clamp(190px,26vw,380px)}}
+@media (max-width:760px){.h5props{display:none}}
+@media (min-width:761px) and (max-width:1180px){.h5p.l{display:none}.h5p.r{width:clamp(150px,17vw,210px)}}
+.h4 .wnbtn{background:rgba(10,14,28,.78);color:#fff;border-color:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
 /* Street winter pack card */
 .wpack{display:flex;gap:16px;align-items:stretch;overflow:hidden;position:relative;background:linear-gradient(135deg,#0d1640,#1c2a66 55%,#3b1d4f);border-color:#3a4f9a}
@@ -5292,6 +5295,130 @@ body.stplaying .h4nav,body:not(:has(.h4on)) .h4nav{display:none}
 .crbody{max-height:calc(100vh - 290px);overflow:auto;scrollbar-width:thin}
 @media (max-width:900px){.crbody{max-height:none}}
 .crsub{top:-18px;background:rgba(18,22,46,.95)}
+
+/* ===== Theme sharpening: decor never sits on controls or content ===== */
+/* buttons stay clean: caps belong on cards */
+:root[data-cap]:not([data-cap=""]) .btn-go::after{display:none!important}
+/* corner scenes only live in the empty side gutters */
+.thcorner{display:none}
+@media (min-width:1560px){.thcorner{display:block;opacity:1;width:clamp(120px,calc((100vw - 1240px)/2 - 16px),230px)}}
+/* the garland hugs the top bar instead of hanging into page titles */
+#thGar{height:30px}#thGar svg{height:30px}
+/* hero quick chips and cards always sit above any canvas decoration */
+.h4txt,.h5quick,.h4card{position:relative;z-index:2}
+.h4txt p{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+
+/* ===== the opening film ===== */
+#introOv{position:fixed;inset:0;z-index:2000;background:#04060d;color:#fff;overflow:hidden;animation:inIn .35s ease both}
+#introOv.bye{animation:inOut .5s ease both;pointer-events:none}
+@keyframes inIn{from{opacity:0}}@keyframes inOut{to{opacity:0;transform:scale(1.04)}}
+#inCv{position:absolute;inset:0;display:block}
+html.inlock,html.inlock body{overflow:hidden}
+.ingate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;transition:opacity .45s,transform .45s}
+.ingate.out{opacity:0;transform:scale(1.08)}
+.ingate svg{filter:drop-shadow(0 0 26px rgba(255,180,58,.6));animation:inBob 2.4s ease-in-out infinite}
+.ingate b{font:900 clamp(34px,7vw,64px)/1 Inter,system-ui,sans-serif;letter-spacing:.08em;margin-top:6px}
+.ingate span{font:700 clamp(12px,1.6vw,15px)/1 Inter,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#ffcf7a}
+.ingate small{color:rgba(255,255,255,.55);font-size:12.5px;margin-top:4px}
+.inglow{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.22),transparent 65%);animation:inPulse 3s ease-in-out infinite;pointer-events:none}
+@keyframes inBob{50%{transform:translateY(-6px)}}@keyframes inPulse{50%{transform:scale(1.12);opacity:.7}}
+.ingo{margin-top:18px;border:0;border-radius:999px;padding:15px 34px;font:800 17px/1 Inter,system-ui,sans-serif;color:#1a1000;background:linear-gradient(180deg,#ffd25a,#ff9f2e);box-shadow:0 10px 30px rgba(255,150,40,.45),inset 0 -3px 0 rgba(0,0,0,.18);cursor:pointer;display:inline-flex;align-items:center;gap:8px;animation:inGlow 1.8s ease-in-out infinite}
+.ingo:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes inGlow{50%{box-shadow:0 10px 44px rgba(255,170,60,.75),inset 0 -3px 0 rgba(0,0,0,.18)}}
+.inend{position:absolute;left:50%;bottom:max(13vh,64px);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+.inend.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.inskip{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:2;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:8px 14px;font:700 13px/1 Inter,system-ui,sans-serif;display:inline-flex;gap:6px;align-items:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.inskip:hover{background:rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:reduce){#introOv,.ingate svg,.inglow,.ingo{animation:none}}
+
+/* ===== Training Camp ===== */
+html.tclock,html.tclock body{overflow:hidden}
+.tcamp{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px 12px;background:rgba(4,7,16,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:tcIn .3s ease both}
+.tcamp.out{animation:tcOut .3s ease both}
+@keyframes tcIn{from{opacity:0}}@keyframes tcOut{to{opacity:0}}
+.tcbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tcbg i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(60px);opacity:.28;animation:tcFloat 14s ease-in-out infinite}
+.tcbg i:nth-child(1){background:#ff9f2e;left:-14vmax;top:-12vmax}.tcbg i:nth-child(2){background:#4f8cff;right:-16vmax;bottom:-18vmax;animation-delay:-5s}.tcbg i:nth-child(3){background:#ff5f9e;left:40%;top:60%;width:28vmax;height:28vmax;animation-delay:-9s}
+@keyframes tcFloat{50%{transform:translate(4vmax,-3vmax) scale(1.08)}}
+.tcbox{position:relative;width:min(860px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;border-radius:24px;background:linear-gradient(180deg,rgba(22,30,54,.97),rgba(12,17,33,.98));border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+.tchd{display:flex;align-items:center;gap:14px;padding:14px 16px 12px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.tclogo{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:#ffcf7a;white-space:nowrap}
+.tcprog{flex:1;display:flex;gap:6px;justify-content:center;min-width:0}
+.tcprog span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.45);white-space:nowrap}
+.tcprog span i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;background:rgba(255,255,255,.08)}
+.tcprog span.on{color:#fff}.tcprog span.on i{background:#ffb43a;color:#1a1000}.tcprog span.done i{background:#3ddc84;color:#04220f}
+.tcprog span+span::before{content:"";width:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.12);margin-right:2px}
+.tcx{border:0;background:rgba(255,255,255,.07);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}
+.tcx:hover{background:rgba(255,255,255,.14)}
+.tcbody{padding:22px 24px 20px;overflow:auto}
+.tcbody.in>*{animation:tcUp .38s cubic-bezier(.2,.9,.3,1) both}.tcbody.in>*:nth-child(2){animation-delay:.05s}.tcbody.in>*:nth-child(3){animation-delay:.1s}
+@keyframes tcUp{from{opacity:0;transform:translateY(12px)}}
+.tchero h2,.tchead h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:6px 0 8px;letter-spacing:-.01em}
+.tchero p,.tchead p{color:rgba(255,255,255,.72);max-width:620px;margin:0}
+.tcpills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.tcpills span{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);font-size:13px;color:rgba(255,255,255,.66)}
+.tcpills span svg{color:#ffb43a}.tcpills b{color:#fff;font-size:14.5px}
+.tcact{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.tcbig{padding:13px 22px;font-size:15.5px}
+.tcfav{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:16px}
+.tcg{position:relative;text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;border:2px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.tcg:hover{transform:translateY(-2px);background:rgba(255,255,255,.07)}
+.tcg.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent)}
+.tcgi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;margin-bottom:4px}
+.tcg b{font-size:15px}.tcg small{color:rgba(255,255,255,.6);font-size:12.5px;line-height:1.35}
+.tcg em{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:transparent;transition:.15s}
+.tcg.on em{background:var(--a);color:#fff}
+.tcdr{margin-top:14px}
+.tctabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tctabs span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.55)}
+.tctabs span.on{background:#ffb43a;color:#1a1000}.tctabs span.done{background:rgba(61,220,132,.16);color:#3ddc84}
+.tcstage{position:relative;height:clamp(240px,42vh,340px);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.tcstage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;outline:none}
+.tcstage canvas:focus-visible{box-shadow:inset 0 0 0 3px #ffb43a}
+.tchud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.tchud b{font-size:13.5px;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tchud b.shake{animation:tcShake .4s}@keyframes tcShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tchud span{display:flex;gap:5px}.tchud span i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18);transition:.2s}.tchud span i.on{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.tcok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,30,16,.55);pointer-events:none;animation:tcPop .4s cubic-bezier(.2,1.4,.4,1) both}
+.tcok[hidden]{display:none}.tcok b{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#3ddc84;color:#04220f}.tcok span{font-weight:900;font-size:20px}
+@keyframes tcPop{from{opacity:0;transform:scale(.8)}}
+.tckb{display:block;margin-top:8px;color:rgba(255,255,255,.5);font-size:12.5px}
+.tcctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.tcc{padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:6px}
+.tcc>b{font-size:15px;margin-bottom:2px}
+.tcc span{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}.tcc em{font-style:normal;color:rgba(255,255,255,.55)}
+.tcc kbd{font:600 12px/1.3 Inter,system-ui,sans-serif;color:#fff;text-align:right}
+.tcrew{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,180,58,.1);border:1px solid rgba(255,180,58,.3);color:#ffe0a8;font-size:13.5px}
+.tcrew svg{flex:none;color:#ffb43a}
+/* rookie goals card */
+.tccard{margin:0 0 18px;padding:18px 20px}
+.tcch{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.tcch>div:first-child{flex:1;min-width:200px}.tcch h3{margin:4px 0 0;font-size:20px}
+.tcbar{flex:1;min-width:140px;max-width:280px;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.tcbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#ffb43a,#3ddc84);transition:width .5s}
+.tccamp{display:inline-flex;gap:6px;align-items:center}
+.tcql{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:14px}
+.tcq{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.tcq>i{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.2);display:grid;place-items:center}
+.tcq.ok>i{background:#3ddc84;border-color:#3ddc84;color:#04220f}.tcq>span{flex:1}.tcq.cl{opacity:.6}.tcq.cl>span{text-decoration:line-through}
+.tcq small{color:#3ddc84;font-weight:700;font-size:12px}
+/* coach card */
+.tcco{position:fixed;inset:0;z-index:850;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(4,7,16,.5);animation:tcIn .25s ease both}
+.tcco.out{animation:tcOut .25s ease both}
+.tccobox{width:min(520px,100%);padding:20px 20px 16px;border-radius:22px;background:linear-gradient(180deg,#18223f,#0f1529);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:tcUp .35s cubic-bezier(.2,.9,.3,1) both;margin-bottom:max(8px,env(safe-area-inset-bottom))}
+.tccobox h3{margin:4px 0 4px;font-size:22px}.tccobox>p{margin:0 0 12px;color:rgba(255,255,255,.7)}
+.tccobox ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tccobox li{display:grid;grid-template-columns:28px 110px 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:13.5px}
+.tccobox li i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ffb43a;color:#1a1000;font-style:normal;font-weight:800}
+.tccobox li span{color:rgba(255,255,255,.75)}
+/* how to play hub */
+.tchub h2{margin:4px 0 6px}.tchub>p{color:var(--muted,rgba(255,255,255,.7));margin:0 0 14px}
+.tchg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tchg button{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}
+.tchg button:hover{background:rgba(255,255,255,.08)}.tchg b{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ffb43a,#ff7a3d);color:#1a1000}
+.tchg strong{display:block;font-size:14.5px}.tchg small{color:rgba(255,255,255,.6)}
+.tcgg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tcgg button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.tcint{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:rgba(255,255,255,.7)}
+@media (max-width:640px){.tcprog span b{display:none}.tcpills{grid-template-columns:1fr}.tcbody{padding:18px 16px 16px}.tcfav{grid-template-columns:repeat(2,1fr)}.tcg small{display:none}.tchg{grid-template-columns:1fr}.tccobox li{grid-template-columns:26px 1fr}.tccobox li span{grid-column:2}.tclogo{font-size:0;gap:0}}
+@media (prefers-reduced-motion:reduce){.tcamp,.tcbody.in>*,.tcbg i,.tcok,.tccobox{animation:none!important}}
 
 </style>
 
@@ -8340,6 +8467,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "15.0", "d": "2026-12-01", "t": "A new era of Hall Pass", "b": "Hall Pass now opens with an intro film: a cold open, the logo slam, a montage of every game and a new soundtrack. It plays once in full; after that you get a quick 3-second version each time you open the app, which you can turn off. The tutorial is rebuilt as Training Camp: pick the games you like (they move to the front of your home page), practice the three moves every game uses (tap, hold and release, drag to aim) in hands-on drills, then get a controls cheat sheet and 100 tickets. The home page has Rookie goals with ticket rewards, every game shows a 30-second guide the first time you open it, and How to play is now the Training Camp hub. Every theme got a cleanup: decorations no longer sit on top of buttons, cards or headlines on any screen size, nothing gets cut off at the edges, and \"What's new\" stays readable on bright themes."},
  {"v": "14.6", "d": "2026-11-30", "t": "Smoother football", "b": "End zone names and field numbers stay flat on the turf from every camera angle, replays included. They no longer stretch across the screen. The game also stops slowing down when you near the goal line or make a deep catch, so runs stay full speed. Slow motion is saved for replays."},
  {"v": "14.5", "d": "2026-11-30", "t": "Football movement, rebuilt", "b": "Players now move like real athletes. They burst off the line and build up to top speed, fast players turn wider, and hard cuts mean planting a foot. Let go of Sprint to cut sharper, hold it to outrun people. Players turn their bodies smoothly instead of snapping around, and corners and safeties backpedal in coverage, then flip their hips when the receiver gets even. Tacklers take real angles to where you're heading and break down when they get close. Catching in stride keeps your speed. Comebacks and catches in traffic take a beat to secure. When your quarterback runs past the line of scrimmage, he becomes the runner and you take control right away. No more getting sacked 20 yards downfield."},
  {"v": "14.4", "d": "2026-11-30", "t": "Football plays differently now", "b": "The game engine is reworked. Defenders take real pursuit angles, square up when they get in front of you and keep the edge. Tackling depends on the angle: head-on hits stop you cold, hits from behind let you fall forward, defenders can dive at your shoelaces, big hits can knock the ball loose and broken tackles can make you stumble. Corners now jam receivers at the line. When the other team has the ball, they play like a real team: every opponent has its own style (Air Raid, Ground and Pound, West Coast, Balanced or Spread Option), named players, situational calls, penalties, two-minute drills, spikes and gutsy fourth-down tries. The playoffs grow to six teams: the top two seeds get a bye, then the wild card round, the semifinals and the Hall Pass Bowl, with a live bracket on your team page."},
@@ -9991,7 +10119,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796056330';
+const BUILD='1796142124';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -20998,7 +21126,7 @@ function hDraw(cv,t,dt){const r=cv.getBoundingClientRect(),dpr=Math.min(2,device
   /* hoop on the right */const hx=W*(mob?.86:.83),hy=hz-H*.04;x.fillStyle='#3a3f5a';x.fillRect(hx+18,hy,7,cTop-hy+40);x.fillStyle='#fff';x.strokeStyle='#d33';x.lineWidth=3;x.fillRect(hx-26,hy-36,54,38);x.strokeRect(hx-12,hy-22,24,18);x.strokeStyle='#ff6a1a';x.lineWidth=3;x.beginPath();x.ellipse(hx,hy+4,16,5,0,0,7);x.stroke();
   x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1.2;const sw=Math.sin(t*2.2)*2;for(let i=0;i<6;i++){const a=-14+i*5.6;x.beginPath();x.moveTo(hx+a,hy+5);x.quadraticCurveTo(hx+a*.7+sw,hy+16,hx+a*.5+sw*1.4,hy+26);x.stroke()}
   /* string lights across the top */if(C.lights)hLights(x,W,t,C.lights);
-  /* props on both sides */const pp=C.props||[];const slots=mob?[[.06,1],[.95,1]]:[[.04,1],[.47,.8],[.97,1.1]];slots.forEach((s,i)=>{const k=pp[i%pp.length];if(k)hProp(x,k,W*s[0],cTop+(mob?14:22)+(i%2)*6,Math.min(W,H)*.0026*s[1]*(mob?1.1:1),t,i,C)});
+  /* props on both sides */const pp=C.props||[];const slots=[];/* side props now live in the foreground layer (h5props); drawing them here too clipped the edges and sat behind buttons */slots.forEach((s,i)=>{const k=pp[i%pp.length];if(k)hProp(x,k,W*s[0],cTop+(mob?14:22)+(i%2)*6,Math.min(W,H)*.0026*s[1]*(mob?1.1:1),t,i,C)});
   if(typeof hLife==='function')hLife(x,W,H,hz,cTop,t,dt,C,id,mob);
   /* particles */if(C.pt&&!still)hParts(x,W,H,t,dt,C.pt,id);
   /* soft vignette so the text reads */const vg=x.createLinearGradient(0,0,W*(mob?0:.62),0);vg.addColorStop(0,'rgba(6,8,22,.62)');vg.addColorStop(1,'rgba(6,8,22,0)');if(!mob){x.fillStyle=vg;x.fillRect(0,0,W,H)}else{const tg=x.createLinearGradient(0,0,0,H*.55);tg.addColorStop(0,'rgba(6,8,22,.55)');tg.addColorStop(1,'rgba(6,8,22,0)');x.fillStyle=tg;x.fillRect(0,0,W,H*.55)}const bg=x.createLinearGradient(0,H*.7,0,H);bg.addColorStop(0,'rgba(6,8,22,0)');bg.addColorStop(1,'rgba(6,8,22,.55)');x.fillStyle=bg;x.fillRect(0,H*.7,W,H*.3)}
@@ -22403,6 +22531,311 @@ cardHTML=function(p,{dis=false,delay=0}={}){const e=ERAS[p.era];const[tn,tc]=tie
     <div class="lc-mid">${lcRing(p.off,'OFF','#3ddc84')}${lcRing(p.def,'DEF','#4fb3ff')}<div class="lc-traits">${traitChips(p,1)||'<span class="lc-none">No traits</span>'}</div></div>
     <div class="lc-foot"><span>${e.full}</span><span>${e.yrs||''}</span>${S.mode==='cap'?`<span class="pc-cost">$${c}M</span>`:''}</div>
    </div></button>`};
+
+/* ===== Hall Pass: the opening film =====
+   A drawn, scored intro: cold open, logo slam, a montage of every game, "a new era", then press start.
+   First open after the update plays the full film; later opens get a 3-second sting (once per session). */
+const IN={on:0,raf:0,a:null,t0:0,full:1,cv:null,x:null,W:0,H:0,dpr:1,parts:[],done:null};
+const IN_LEN=15.2,IN_STING=3.1,IN_BPM=128,IN_B=60/IN_BPM;
+function inStore(){return +store.get('hp_intro',0)||0}
+function inShould(){try{if(/[?&]nointro/.test(location.search))return 0;if(/[?&]intro/.test(location.search))return 2;if(document.querySelector('#fbCanvas,#stCanvas'))return 0}catch(e){}
+  if(inStore()<1)return 2;if(store.get('hp_introoff',0))return 0;try{if(sessionStorage.getItem('hp_sting'))return 0}catch(e){}return 1}
+/* ---------- sound: everything synthesized ---------- */
+function inAud(){const a=typeof audioCtx==='function'?audioCtx():null;if(!a)return null;if(!IN.bus||IN.bus.context!==a){IN.bus=a.createGain();IN.bus.gain.value=.55;IN.bus.connect(a.destination)}return a}
+function inNoise(a){if(IN.nb&&IN.nb.sampleRate===a.sampleRate)return IN.nb;const n=a.sampleRate;const b=a.createBuffer(1,n,a.sampleRate);const c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;return IN.nb=b}
+function inOsc(a,t,f,d,o){o=o||{};const os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+(o.slide||d));
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.v||.5,t+(o.att||.005));g.gain.exponentialRampToValueAtTime(.0001,t+d);let n=os;if(o.lp){const f2=a.createBiquadFilter();f2.type='lowpass';f2.frequency.value=o.lp;os.connect(f2);n=f2}n.connect(g);g.connect(IN.bus);os.start(t);os.stop(t+d+.05)}
+function inNz(a,t,d,o){o=o||{};const s=a.createBufferSource();s.buffer=inNoise(a);const f=a.createBiquadFilter();f.type=o.type||'highpass';f.frequency.setValueAtTime(o.f||6000,t);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);const g=a.createGain();
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.v||.2,t+(o.att||.003));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(IN.bus);s.start(t);s.stop(t+d+.05)}
+const inKick=(a,t,v)=>inOsc(a,t,150,.42,{to:42,slide:.16,v:v||.9});
+const inSnare=(a,t)=>{inNz(a,t,.2,{f:1800,v:.32,type:'bandpass'});inOsc(a,t,210,.12,{v:.25,type:'triangle'})};
+const inHat=(a,t,v)=>inNz(a,t,.05,{f:8000,v:v||.07});
+const inImpact=(a,t)=>{inKick(a,t,1);inOsc(a,t,58,1.6,{to:30,slide:1.4,v:.7});inNz(a,t,1.2,{f:3000,to:200,v:.35,type:'lowpass'});inOsc(a,t,1046,.9,{v:.08,type:'triangle'})};
+const inWhoosh=(a,t,d)=>inNz(a,t,d||.5,{f:400,to:5000,v:.16,type:'bandpass',att:(d||.5)*.8});
+const inBounce=(a,t,v)=>{inOsc(a,t,120,.25,{to:55,slide:.1,v:v||.6});inNz(a,t,.06,{f:900,v:.12,type:'bandpass'})};
+function inChord(a,t,root,d,v){[0,7,12,16,19].forEach((s,i)=>inOsc(a,t,root*Math.pow(2,s/12),d,{type:i?'sawtooth':'triangle',v:(v||.05)*(i?.6:1.4),att:.25,lp:1400}))}
+function inScore(a,t0,full){const B=IN_B;
+  if(!full){inWhoosh(a,t0+.05,.45);inImpact(a,t0+.55);inChord(a,t0+.6,110,2.3,.045);return}
+  /* cold open: the ball bounces toward you */[.35,.95,1.42,1.8,2.08].forEach((s,i)=>inBounce(a,t0+s,.35+i*.12));inWhoosh(a,t0+1.75,.5);
+  /* logo slam */inImpact(a,t0+2.25);inChord(a,t0+2.3,110,2.2,.05);
+  /* groove: from 2.25 to the new-era drop */const g0=2.25+B*2;for(let k=0;g0+k*B<10.2;k++){const t=t0+g0+k*B;inKick(a,t,.75);if(k%2)inSnare(a,t);inHat(a,t+B/2,.06);inHat(a,t,.035);
+    const bassN=[55,55,65.4,49][Math.floor(k/4)%4];inOsc(a,t,bassN,B*.9,{type:'sawtooth',v:.11,lp:420})}
+  /* montage stabs on every shot */for(let i=0;i<5;i++){const t=t0+4.4+i*1.2;inOsc(a,t,[440,392,494,523,587][i],.35,{type:'square',v:.045,lp:2400});inWhoosh(a,t-.18,.22)}
+  /* riser into "a new era" */inNz(a,t0+9.2,1.3,{f:300,to:9000,v:.22,type:'bandpass',att:1.2});inOsc(a,t0+9.2,110,1.3,{to:880,slide:1.3,v:.06,type:'sawtooth',att:1.1,lp:3000});
+  inImpact(a,t0+10.45);inChord(a,t0+10.5,98,2.2,.05);
+  /* final: tagline hit and a warm pad */inKick(a,t0+12.45,.8);inChord(a,t0+12.5,130.8,3.2,.05);inOsc(a,t0+12.5,1568,1.8,{v:.04,type:'triangle'});inOsc(a,t0+12.8,2093,1.6,{v:.03,type:'triangle'})}
+/* ---------- drawing helpers ---------- */
+const inE={o:t=>1-Math.pow(1-t,3),io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,back:t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},el:t=>t===0||t===1?t:Math.pow(2,-10*t)*Math.sin((t*10-.75)*2.094)+1};
+const inCl=(v,a,b)=>Math.max(a,Math.min(b,v)),inK=(t,a,b)=>inCl((t-a)/(b-a),0,1);
+function inFont(px,w){return `${w||900} ${px}px "Inter","Segoe UI",system-ui,sans-serif`}
+function inLogo(x,cx,cy,s,glow){x.save();x.translate(cx,cy);x.scale(s,s);if(glow){x.shadowColor='rgba(255,200,80,.85)';x.shadowBlur=40}
+  const r=(X,Y,W,H,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()};
+  x.save();x.beginPath();x.rect(-200,-200,400,400);x.moveTo(-36,0);x.arc(-48,0,12,0,6.2832,true);x.moveTo(60,0);x.arc(48,0,12,0,6.2832,true);x.clip('evenodd');r(-48,-33,96,66,12);x.fillStyle='#ffb43a';x.fill();x.restore();x.shadowBlur=0;
+  x.strokeStyle='#1a1000';x.lineWidth=6;x.beginPath();x.arc(0,0,21,0,7);x.stroke();x.lineWidth=4.5;x.beginPath();x.moveTo(-21,0);x.lineTo(21,0);x.moveTo(0,-21);x.lineTo(0,21);x.stroke();
+  x.strokeStyle='rgba(26,16,0,.35)';x.setLineDash([4,5]);x.lineWidth=2;x.beginPath();x.moveTo(-30,-33);x.lineTo(-30,33);x.moveTo(30,-33);x.lineTo(30,33);x.stroke();x.setLineDash([]);x.restore()}
+function inBall(x,cx,cy,r,rot,col){x.save();x.translate(cx,cy);x.rotate(rot||0);const g=x.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r);g.addColorStop(0,col?col[0]:'#ffa04a');g.addColorStop(1,col?col[1]:'#c2410c');x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();
+  x.strokeStyle='rgba(30,10,0,.75)';x.lineWidth=Math.max(1,r*.07);x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(0,-r);x.lineTo(0,r);x.stroke();x.beginPath();x.arc(-r*1.15,0,r*.85,-1.05,1.05);x.stroke();x.beginPath();x.arc(r*1.15,0,r*.85,2.09,4.19);x.stroke();x.restore()}
+function inWord(x,txt,cx,cy,px,col,k,opt){opt=opt||{};x.save();x.font=inFont(px);x.textAlign=opt.al||'center';x.textBaseline='middle';const sp=opt.sp||0;
+  if(sp){const ch=[...txt];const w=ch.map(c=>x.measureText(c).width);const tot=w.reduce((a,b)=>a+b,0)+sp*(ch.length-1);let px0=cx-tot/2;ch.forEach((c,i)=>{const kk=inCl(k*ch.length*1.4-i*.9,0,1);x.globalAlpha=kk*(opt.a==null?1:opt.a);const dy=(1-inE.o(kk))*px*.6;
+      if(opt.stroke){x.lineWidth=opt.stroke;x.strokeStyle=col;x.strokeText(c,px0+w[i]/2,cy+dy)}else{x.fillStyle=col;x.fillText(c,px0+w[i]/2,cy+dy)}px0+=w[i]+sp});x.restore();return}
+  x.globalAlpha=k*(opt.a==null?1:opt.a);if(opt.stroke){x.lineWidth=opt.stroke;x.strokeStyle=col;x.strokeText(txt,cx,cy)}else{x.fillStyle=col;x.fillText(txt,cx,cy)}x.restore()}
+function inSpark(n,cx,cy,sp,cols){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=sp*(.3+Math.random()*.9);IN.parts.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:0,L:.6+Math.random()*.9,c:cols[i%cols.length],r:1.5+Math.random()*3})}}
+function inParts(x,dt){x.save();x.globalCompositeOperation='lighter';for(const p of IN.parts){p.l+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy=p.vy*.97+30*dt;x.globalAlpha=Math.max(0,1-p.l/p.L);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}x.restore();IN.parts=IN.parts.filter(p=>p.l<p.L)}
+/* ---------- the shots ---------- */
+const IN_SHOTS=[
+ {w:'HOOPS',c:['#ff7a1a','#7a1d00'],ink:'#ffd9b0',d:(x,W,H,k,S)=>{const hx=Math.min(W*.72,W-S*.9),hy=H*.42;x.fillStyle='rgba(255,255,255,.9)';x.fillRect(hx+S*.5,hy-S*1.3,S*.12,S*1.6);x.strokeStyle='#fff';x.lineWidth=S*.06;x.strokeRect(hx+S*.1,hy-S*1.25,S*.5,S*.6);
+   x.strokeStyle='#ff3b30';x.lineWidth=S*.08;x.beginPath();x.ellipse(hx,hy,S*.42,S*.1,0,0,7);x.stroke();const sw=inK(k,.55,.8);x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=S*.03;for(let i=-3;i<=3;i++){x.beginPath();x.moveTo(hx+i*S*.12,hy);x.lineTo(hx+i*S*.07+Math.sin(sw*9+i)*S*.04*sw,hy+S*.5);x.stroke()}
+   const t=inK(k,.05,.62);const bx=W*.18+(hx-W*.18)*t,by=H*.8-Math.sin(t*Math.PI)*H*.55+(hy-H*.8)*t*t*.9;inBall(x,bx,by+(k>.62?(k-.62)*S*2.4:0),S*.34,k*14)}},
+ {w:'FOOTBALL',c:['#22a447','#0b3d1b'],ink:'#d8ffe4',d:(x,W,H,k,S)=>{x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=S*.05;const off=(k*S*6)%(S*1.6);for(let i=-2;i<12;i++){const X=i*S*1.6-off;x.beginPath();x.moveTo(X+W*.1,H*.95);x.lineTo(X+W*.25,H*.25);x.stroke()}
+   const t=inK(k,0,.9);const bx=W*.12+W*.76*t,by=H*.75-Math.sin(t*Math.PI)*H*.48;x.save();x.translate(bx,by);x.rotate(-.6+t*1.2);x.globalAlpha=.25;for(let i=1;i<6;i++){x.fillStyle='#fff';x.beginPath();x.ellipse(-i*S*.32,i*S*.06,S*.36*(1-i*.12),S*.16*(1-i*.12),0,0,7);x.fill()}x.globalAlpha=1;
+   x.fillStyle='#8a4a1f';x.beginPath();x.ellipse(0,0,S*.42,S*.24,0,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=S*.03;x.beginPath();x.moveTo(-S*.16,0);x.lineTo(S*.16,0);x.stroke();for(let i=-2;i<=2;i++){x.beginPath();x.moveTo(i*S*.06,-S*.05);x.lineTo(i*S*.06,S*.05);x.stroke()}x.restore()}},
+ {w:'SOCCER',tag:'NEW',c:['#2f7bff','#0a1f5c'],ink:'#d6e6ff',d:(x,W,H,k,S)=>{const gw=S*2.2,gh=S*1.2,gx=Math.min(W*.74,W-gw-S*.35),gy=H*.32;const rip=inK(k,.66,.95);x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=1.2;for(let i=0;i<=12;i++){const X=gx+gw*i/12;x.beginPath();x.moveTo(X,gy);x.quadraticCurveTo(X+Math.sin(rip*9+i)*S*.12*(1-rip),gy+gh/2,X,gy+gh);x.stroke()}
+   for(let j=0;j<=6;j++){const Y=gy+gh*j/6;x.beginPath();x.moveTo(gx,Y);x.lineTo(gx+gw,Y+Math.sin(rip*8+j)*S*.08*(1-rip));x.stroke()}x.strokeStyle='#fff';x.lineWidth=S*.09;x.beginPath();x.moveTo(gx,gy+gh);x.lineTo(gx,gy);x.lineTo(gx+gw,gy);x.lineTo(gx+gw,gy+gh);x.stroke();
+   const t=inK(k,0,.68);const bx=W*.14+(gx+gw*.72-W*.14)*t,by=H*.82-Math.sin(t*Math.PI)*H*.32+(gy+gh*.35-H*.82)*t;const cx2=bx+Math.sin(t*Math.PI)*S*1.2;x.globalAlpha=.3;x.fillStyle='#fff';for(let i=1;i<6;i++){const tt=Math.max(0,t-i*.035);x.beginPath();x.arc(W*.14+(gx+gw*.72-W*.14)*tt+Math.sin(tt*Math.PI)*S*1.2,H*.82-Math.sin(tt*Math.PI)*H*.32+(gy+gh*.35-H*.82)*tt,S*.26*(1-i*.14),0,7);x.fill()}x.globalAlpha=1;
+   x.save();x.translate(cx2,by);x.rotate(k*16);x.fillStyle='#fff';x.beginPath();x.arc(0,0,S*.3,0,7);x.fill();x.fillStyle='#111';for(let i=0;i<5;i++){const a=i*1.2566;x.beginPath();x.arc(Math.cos(a)*S*.19,Math.sin(a)*S*.19,S*.07,0,7);x.fill()}x.beginPath();x.arc(0,0,S*.09,0,7);x.fill();x.restore()}},
+ {w:'GOLF',c:['#14b8a6','#053b37'],ink:'#d3fff9',d:(x,W,H,k,S)=>{const gy=H*.72;x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.ellipse(W*.62,gy,W*.36,S*.5,0,0,7);x.fill();const hx=W*.72;x.fillStyle='#062320';x.beginPath();x.ellipse(hx,gy,S*.22,S*.08,0,0,7);x.fill();
+   x.strokeStyle='#fff';x.lineWidth=S*.04;x.beginPath();x.moveTo(hx,gy);x.lineTo(hx,gy-S*1.6);x.stroke();const wv=Math.sin(k*20)*S*.06;x.fillStyle='#ff3b4e';x.beginPath();x.moveTo(hx,gy-S*1.6);x.lineTo(hx+S*.62,gy-S*1.42+wv);x.lineTo(hx,gy-S*1.22);x.fill();
+   const t=inE.o(inK(k,0,.75));const bx=W*.22+(hx-W*.22)*t;const drop=inK(k,.75,.85);x.fillStyle='#fff';x.beginPath();x.arc(bx,gy-S*.12+drop*S*.14,S*.12*(1-drop*.5),0,7);x.fill();if(drop>=1){x.globalAlpha=1-inK(k,.85,1);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.ellipse(hx,gy,S*.3*(1+inK(k,.85,1)),S*.1*(1+inK(k,.85,1)),0,0,7);x.stroke();x.globalAlpha=1}}},
+ {w:'STOCKS',c:['#8b5cf6','#2a0f63'],ink:'#ece3ff',d:(x,W,H,k,S)=>{const n=14;const base=H*.8;let px=null,py=null;const pts=[];for(let i=0;i<n;i++){const v=Math.sin(i*1.7)*.18+i/n;pts.push([W*.12+i*(W*.76/(n-1)),base-v*H*.55])}
+   const shown=inK(k,0,.85)*(n-1);for(let i=0;i<n;i++){if(i>shown+1)break;const [X,Y]=pts[i];const up=i===0||Y<pts[i-1][1];const h=S*(.25+Math.abs(Math.sin(i*2.3))*.35);x.fillStyle=up?'#3ddc84':'#ff5a6a';x.globalAlpha=.55;x.fillRect(X-S*.08,Y-h/2,S*.16,h);x.globalAlpha=1}
+   x.strokeStyle='#3ddc84';x.lineWidth=S*.07;x.lineJoin='round';x.shadowColor='#3ddc84';x.shadowBlur=18;x.beginPath();for(let i=0;i<=Math.floor(shown);i++){const [X,Y]=pts[i];i?x.lineTo(X,Y):x.moveTo(X,Y);px=X;py=Y}const f=shown%1,i0=Math.floor(shown);if(i0<n-1){const a=pts[i0],b=pts[i0+1];px=a[0]+(b[0]-a[0])*f;py=a[1]+(b[1]-a[1])*f;x.lineTo(px,py)}x.stroke();x.shadowBlur=0;
+   if(px!=null){x.fillStyle='#fff';x.beginPath();x.arc(px,py,S*.1,0,7);x.fill();x.font=inFont(Math.round(S*.42),800);x.textAlign='left';x.fillStyle='#3ddc84';x.fillText('+'+(Math.round(shown*4.7*10)/10).toFixed(1)+'%',Math.min(px+S*.25,W-S*2.4),py-S*.3)}}}];
+/* ---------- one frame ---------- */
+function inFrame(t,dt){const x=IN.x,W=IN.W,H=IN.H,S=Math.min(W,H)/7.2;x.setTransform(IN.dpr,0,0,IN.dpr,0,0);
+  if(!IN.full)return inSting(x,W,H,S,t,dt);
+  x.fillStyle='#04060d';x.fillRect(0,0,W,H);let shake=0;
+  if(t<2.25){/* cold open: dark gym, a ball bouncing toward the camera, lights flicker on with each bounce */
+    const B=[.35,.95,1.42,1.8,2.08];let flash=0;for(const b of B){const d=t-b;if(d>0&&d<.25)flash=Math.max(flash,1-d/.25)}const lite=inK(t,0,2.2)*.5+flash*.5;
+    const fg=x.createRadialGradient(W/2,H*.15,10,W/2,H*.6,Math.max(W,H)*.75);fg.addColorStop(0,`rgba(255,190,110,${.18+lite*.35})`);fg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=fg;x.fillRect(0,0,W,H);
+    x.fillStyle=`rgba(120,70,30,${.25+lite*.35})`;x.beginPath();x.moveTo(0,H);x.lineTo(W*.32,H*.62);x.lineTo(W*.68,H*.62);x.lineTo(W,H);x.fill();x.strokeStyle=`rgba(255,255,255,${.08+lite*.25})`;x.lineWidth=2;x.beginPath();x.ellipse(W/2,H*.8,W*.2,H*.06,0,0,7);x.stroke();
+    let prev=0,seg=0;for(let i=0;i<B.length;i++){if(t<B[i]){seg=i;break}prev=B[i];seg=i+1}const nxt=B[seg]||2.25;const u=inK(t,prev,nxt);const grow=.4+inK(t,0,2.25)*1.9;const hgt=(1-Math.pow(2*u-1,2))*H*.28/(1+seg*.4);
+    const by=H*.78-hgt-S*.34*grow;x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(W/2,H*.8,S*.4*grow*(1-hgt/H),S*.1*grow,0,0,7);x.fill();inBall(x,W/2,by,S*.34*grow,t*5);
+    if(t>1.75){x.fillStyle=`rgba(255,255,255,${inK(t,1.75,2.25)})`;x.fillRect(0,0,W,H)}}
+  else if(t<4.4){/* logo slam */const k=inK(t,2.25,2.75),hold=inK(t,2.25,4.4);if(t-2.25<.05&&!IN.sl){IN.sl=1;inSpark(90,W/2,H*.44,S*7,['#ffd25a','#ff8a3d','#fff'])}shake=Math.max(0,1-k*2.2)*S*.12;
+    const bg=x.createRadialGradient(W/2,H*.45,5,W/2,H*.45,Math.max(W,H)*.7);bg.addColorStop(0,'#3a1f05');bg.addColorStop(.5,'#120a06');bg.addColorStop(1,'#04060d');x.fillStyle=bg;x.fillRect(0,0,W,H);
+    x.save();x.translate(W/2,H*.44);x.rotate(t*.15);for(let i=0;i<14;i++){x.rotate(6.283/14);x.fillStyle=`rgba(255,190,90,${.05+.04*Math.sin(t*3+i)})`;x.beginPath();x.moveTo(0,0);x.lineTo(Math.max(W,H),-S*.6);x.lineTo(Math.max(W,H),S*.6);x.fill()}x.restore();
+    const ring=inK(t,2.25,3.1);x.strokeStyle=`rgba(255,210,120,${1-ring})`;x.lineWidth=S*.12*(1-ring)+1;x.beginPath();x.arc(W/2,H*.44,S*(.6+ring*5),0,7);x.stroke();
+    const sc=(3.2-2.2*inE.back(k))*S/40;inLogo(x,W/2+(Math.random()-.5)*shake,H*.4+(Math.random()-.5)*shake,sc,1);
+    inWord(x,'HALL PASS',W/2,H*.4+S*1.45,Math.round(Math.min(S*.95,W/8.6)),'#fff',inK(t,2.5,3.2),{sp:Math.min(S*.12,W*.012)});inWord(x,'EST. IN THE HALLWAY',W/2,H*.4+S*2.15,Math.round(Math.min(S*.22,W/30)),'rgba(255,210,140,.85)',inK(t,3.1,3.6),{sp:Math.min(S*.09,W*.008)});
+    if(t>4.15){x.fillStyle=`rgba(255,255,255,${inK(t,4.15,4.4)})`;x.fillRect(0,0,W,H)}}
+  else if(t<10.4){/* montage */const i=Math.min(4,Math.floor((t-4.4)/1.2)),k=((t-4.4)-i*1.2)/1.2,Sh=IN_SHOTS[i];const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,Sh.c[0]);g.addColorStop(1,Sh.c[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.save();x.globalAlpha=.08;x.fillStyle='#fff';for(let j=0;j<16;j++){const yy=((j*97+t*120)%(H+200))-100;x.fillRect(0,yy,W,2)}x.restore();
+    const slide=(1-inE.o(inK(k,0,.25)))*W*.6-inK(k,.85,1)*W*.4;inWord(x,Sh.w,W*.5+slide,H*.5,Math.round(Math.min(W/Sh.w.length*1.45,S*2.2)),'rgba(255,255,255,.12)',1,{stroke:0});
+    Sh.d(x,W,H,k,S);inWord(x,Sh.w,W*.08+Math.max(0,slide*.3)+S*.1,H*.16,Math.round(S*.8),Sh.ink,inK(k,.05,.25),{al:'left'});x.save();x.font=inFont(Math.round(S*.8));const ww=x.measureText(Sh.w).width;x.restore();
+    if(Sh.tag){const tx=W*.08+S*.1+ww+S*.25;const a=inK(k,.2,.35);x.globalAlpha=a;x.fillStyle='#ffd25a';x.beginPath();x.roundRect?x.roundRect(tx,H*.16-S*.22,S*1.1,S*.44,S*.22):x.rect(tx,H*.16-S*.22,S*1.1,S*.44);x.fill();x.fillStyle='#1a1000';x.font=inFont(Math.round(S*.26));x.textAlign='center';x.textBaseline='middle';x.fillText(Sh.tag,tx+S*.55,H*.16);x.globalAlpha=1}
+    x.fillStyle='rgba(255,255,255,.85)';x.font=inFont(Math.round(S*.2),700);x.textAlign='left';x.fillText(`0${i+1} / 05`,W*.08+S*.1,H*.16+S*.65);
+    if(k<.08){x.fillStyle=`rgba(255,255,255,${1-k/.08})`;x.fillRect(0,0,W,H)}
+    if(k>.9){x.fillStyle='#04060d';x.beginPath();const p=inK(k,.9,1);x.moveTo(W*(1-p*1.4),0);x.lineTo(W*(1-p*1.4)+W*.4,0);x.lineTo(W*(1-p*1.4),H);x.lineTo(W*(1-p*1.4)-W*.4,H);x.fill()}}
+  else if(t<12.45){/* a new era */const k=inK(t,10.4,12.45);if(!IN.ne){IN.ne=1;inSpark(140,W/2,H/2,S*9,['#ffd25a','#5ee0ff','#ff7ac8','#fff'])}shake=Math.max(0,1-inK(t,10.4,10.8))*S*.08;
+    const bg=x.createRadialGradient(W/2,H/2,5,W/2,H/2,Math.max(W,H)*.7);bg.addColorStop(0,'#1d1640');bg.addColorStop(1,'#04060d');x.fillStyle=bg;x.fillRect(0,0,W,H);
+    x.save();x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=1;const hz=H*.62;for(let i=-20;i<=20;i++){x.beginPath();x.moveTo(W/2+i*S*.25,hz);x.lineTo(W/2+i*S*2.2,H);x.stroke()}for(let j=0;j<10;j++){const yy=hz+Math.pow((j+(t*1.5)%1)/10,2)*(H-hz);x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}x.restore();
+    inWord(x,'A NEW ERA',W/2+(Math.random()-.5)*shake,H*.44,Math.round(Math.min(S*1.25,W/9.5)),'#fff',inK(k,0,.35),{sp:Math.min(S*.18,W*.014)*(1.6-inE.o(inK(k,0,.6))*.6)});
+    inWord(x,'OF HALL PASS',W/2,H*.44+S*1.05,Math.round(Math.min(S*.34,W/22)),'#ffd25a',inK(k,.3,.6),{sp:Math.min(S*.14,W*.012)});
+    const lw=inE.o(inK(k,.15,.6))*W*.36;x.fillStyle='#ffd25a';x.fillRect(W/2-lw,H*.44+S*.68,lw*2,Math.max(2,S*.04));
+    if(t>12.2){x.fillStyle=`rgba(255,255,255,${inK(t,12.2,12.45)})`;x.fillRect(0,0,W,H)}}
+  else{/* press start */const k=inK(t,12.45,13.4);const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a0f22');bg.addColorStop(1,'#04060d');x.fillStyle=bg;x.fillRect(0,0,W,H);
+    const fl=x.createRadialGradient(W/2,H*.3,5,W/2,H*.3,Math.max(W,H)*.6);fl.addColorStop(0,'rgba(255,180,58,.28)');fl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=fl;x.fillRect(0,0,W,H);
+    inLogo(x,W/2,H*.3,S/48*(.9+inE.back(k)*.25),1);inWord(x,'Play anything.',W/2,H*.3+S*1.45,Math.round(Math.min(S*.82,W/9)),'#fff',inK(t,12.5,12.9),{});inWord(x,'Win everything.',W/2,H*.3+S*2.35,Math.round(Math.min(S*.82,W/9)),'#ffb43a',inK(t,12.75,13.15),{});
+    const sw=inK(t,13.1,13.9);if(sw>0&&sw<1){x.save();x.globalCompositeOperation='lighter';const sx=W*(sw*1.4-.2);const gg=x.createLinearGradient(sx-S,0,sx+S,0);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.5,'rgba(255,255,255,.35)');gg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gg;x.fillRect(sx-S,H*.3+S*.9,S*2,S*1.9);x.restore()}
+    const go=document.getElementById('inGo');if(go&&!go.classList.contains('on')&&t>13.2)go.classList.add('on')}
+  if(shake){x.setTransform(IN.dpr,0,0,IN.dpr,(Math.random()-.5)*shake*IN.dpr,(Math.random()-.5)*shake*IN.dpr)}
+  inParts(x,dt);
+  /* letterbox and grain for the film look */const lb=t<12.45?Math.min(H*.07,40):Math.min(H*.07,40)*(1-inK(t,12.45,13));x.setTransform(IN.dpr,0,0,IN.dpr,0,0);x.fillStyle='#000';x.fillRect(0,0,W,lb);x.fillRect(0,H-lb,W,lb);
+  const vg=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=vg;x.fillRect(0,0,W,H)}
+function inSting(x,W,H,S,t,dt){x.fillStyle='#04060d';x.fillRect(0,0,W,H);const k=inK(t,.5,.95);if(t>.55&&!IN.sl){IN.sl=1;inSpark(60,W/2,H*.42,S*6,['#ffd25a','#ff8a3d','#fff'])}
+  const fl=x.createRadialGradient(W/2,H*.42,5,W/2,H*.42,Math.max(W,H)*.6);fl.addColorStop(0,`rgba(255,170,60,${.1+.25*k})`);fl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=fl;x.fillRect(0,0,W,H);
+  if(t>.45){const ring=inK(t,.55,1.3);x.strokeStyle=`rgba(255,210,120,${1-ring})`;x.lineWidth=S*.1*(1-ring)+1;x.beginPath();x.arc(W/2,H*.42,S*(.6+ring*4.5),0,7);x.stroke();inLogo(x,W/2,H*.4,(3-2*inE.back(k))*S/42,1)}
+  else{const u=inK(t,0,.5);x.fillStyle=`rgba(255,180,60,${u*.6})`;x.fillRect(W/2-u*W/2,H*.42-1,u*W,2)}
+  inWord(x,'HALL PASS',W/2,H*.4+S*1.4,Math.round(Math.min(S*.85,W/8.6)),'#fff',inK(t,.8,1.5),{sp:Math.min(S*.1,W*.012)});inWord(x,'Play anything. Win everything.',W/2,H*.4+S*2.1,Math.round(S*.3),'#ffb43a',inK(t,1.4,1.9),{});
+  inParts(x,dt);if(t>IN_STING-.45){x.fillStyle=`rgba(4,6,13,${inK(t,IN_STING-.45,IN_STING)})`;x.fillRect(0,0,W,H)}}
+/* ---------- running it ---------- */
+function inFit(){const cv=IN.cv;if(!cv)return;IN.dpr=Math.min(2,devicePixelRatio||1);IN.W=innerWidth;IN.H=innerHeight;cv.width=Math.round(IN.W*IN.dpr);cv.height=Math.round(IN.H*IN.dpr);cv.style.width=IN.W+'px';cv.style.height=IN.H+'px'}
+function inNow(){if(IN.a&&IN.a.state==='running')return IN.a.currentTime-IN.t0;return (performance.now()-IN.p0)/1000}
+function inLoop(){if(!IN.on)return;const now=inNow();const dt=Math.min(.05,Math.max(0,now-(IN.last||now)));IN.last=now;try{inFrame(now,dt)}catch(e){console.warn(e);return introEnd()}
+  const end=IN.full?IN_LEN+4:IN_STING;if(now>=end)return introEnd();IN.raf=requestAnimationFrame(inLoop)}
+function inRoll(full){IN.full=full?1:0;IN.parts=[];IN.sl=0;IN.ne=0;IN.last=0;const a=inAud();IN.a=a;IN.p0=performance.now();if(a){try{if(a.state!=='running')a.resume()}catch(e){}IN.t0=a.currentTime+.08;inScore(a,IN.t0,full)}
+  const ov=document.getElementById('introOv');if(ov)ov.classList.add('rolling');cancelAnimationFrame(IN.raf);IN.raf=requestAnimationFrame(inLoop)}
+function introPlay(full,done){if(IN.on)return;IN.on=1;IN.done=done||null;document.querySelectorAll('#introOv').forEach(e=>e.remove());const ov=document.createElement('div');ov.id='introOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Hall Pass intro');
+  ov.innerHTML=`<canvas id="inCv" aria-hidden="true"></canvas>${full?`<div class="ingate" id="inGate"><div class="inglow" aria-hidden="true"></div><svg width="92" height="64" viewBox="-50 -35 100 70" aria-hidden="true"><rect x="-48" y="-33" width="96" height="66" rx="12" fill="#ffb43a"/><circle cx="-48" cy="0" r="12" fill="#04060d"/><circle cx="48" cy="0" r="12" fill="#04060d"/><circle r="21" fill="none" stroke="#1a1000" stroke-width="6"/><path d="M-21 0h42M0-21v42" stroke="#1a1000" stroke-width="4.5"/></svg>
+    <b>HALL PASS</b><span>A new era starts now</span><button class="ingo" id="inStart">Tap to start</button><small>Sound on for the full experience</small></div>`:''}
+    <button class="inskip" id="inSkip">Skip ${icon('M5 4l10 8-10 8zM19 5v14',14)}</button>${full?`<button class="ingo inend" id="inGo">Press start ${icon('M5 12h14M13 6l6 6-6 6',16)}</button>`:''}`;
+  document.body.appendChild(ov);document.documentElement.classList.add('inlock');IN.cv=ov.querySelector('#inCv');IN.x=IN.cv.getContext('2d');inFit();addEventListener('resize',inFit);
+  ov.querySelector('#inSkip').onclick=()=>introEnd();const go=ov.querySelector('#inGo');if(go)go.onclick=()=>introEnd();
+  addEventListener('keydown',inKey,true);
+  if(full){const st=ov.querySelector('#inStart');st.onclick=()=>{const g=ov.querySelector('#inGate');g.classList.add('out');setTimeout(()=>g.remove(),450);if(RM){IN.full=1;inRM();return}inRoll(1)};setTimeout(()=>{try{st.focus()}catch(e){}},50);
+    /* quiet idle shimmer behind the gate */const idle=()=>{if(!IN.on||ov.classList.contains('rolling'))return;const x=IN.x,W=IN.W,H=IN.H;x.setTransform(IN.dpr,0,0,IN.dpr,0,0);const t=performance.now()/1000;x.fillStyle='#04060d';x.fillRect(0,0,W,H);const g=x.createRadialGradient(W/2,H*.45,5,W/2,H*.45,Math.max(W,H)*.6);g.addColorStop(0,`rgba(255,170,60,${.12+.05*Math.sin(t*1.6)})`);g.addColorStop(1,'rgba(4,6,13,0)');x.fillStyle=g;x.fillRect(0,0,W,H);IN.raf=requestAnimationFrame(idle)};idle()}
+  else{if(RM){setTimeout(introEnd,700);return}inRoll(0)}}
+function inRM(){/* reduced motion: a still title card instead of the film */const x=IN.x,W=IN.W,H=IN.H,S=Math.min(W,H)/7.2;x.setTransform(IN.dpr,0,0,IN.dpr,0,0);x.fillStyle='#04060d';x.fillRect(0,0,W,H);inLogo(x,W/2,H*.3,S/48,1);inWord(x,'Play anything.',W/2,H*.3+S*1.45,Math.round(Math.min(S*.82,W/9)),'#fff',1,{});inWord(x,'Win everything.',W/2,H*.3+S*2.35,Math.round(Math.min(S*.82,W/9)),'#ffb43a',1,{});const go=document.getElementById('inGo');if(go)go.classList.add('on')}
+function inKey(e){if(!IN.on)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();introEnd();return}if(e.key==='Enter'||e.key===' '){const st=document.getElementById('inStart');const go=document.getElementById('inGo');if(st){e.preventDefault();e.stopPropagation();st.click()}else if(go&&go.classList.contains('on')){e.preventDefault();e.stopPropagation();introEnd()}}}
+function introEnd(){if(!IN.on)return;IN.on=0;cancelAnimationFrame(IN.raf);removeEventListener('resize',inFit);removeEventListener('keydown',inKey,true);if(IN.bus&&IN.a){try{IN.bus.gain.setTargetAtTime(0,IN.a.currentTime,.08);const b=IN.bus;IN.bus=null;setTimeout(()=>{try{b.disconnect()}catch(e){}},600)}catch(e){}}
+  if(IN.full)store.set('hp_intro',Math.max(1,inStore()));try{sessionStorage.setItem('hp_sting','1')}catch(e){}
+  const ov=document.getElementById('introOv');if(ov){ov.classList.add('bye');setTimeout(()=>ov.remove(),520)}document.documentElement.classList.remove('inlock');const d=IN.done;IN.done=null;setTimeout(()=>{try{d&&d()}catch(e){}try{if(typeof tutAfterIntro==='function')tutAfterIntro()}catch(e){}},380)}
+function introBoot(){const m=inShould();if(!m)return;if(typeof termsOK==='function'&&!termsOK()||document.getElementById('termsGate'))return;introPlay(m===2)}
+/* brand-new visitors accept the terms first, then the film plays */
+if(typeof termsAfter==='function'){const _ta=termsAfter;termsAfter=function(){const m=inShould();if(m&&!IN.on){const a=arguments,self=this;introPlay(m===2,()=>{try{_ta.apply(self,a)}catch(e){}});return}return _ta.apply(this,arguments)}}
+/* other first-visit popups wait until the intro is done */
+{const _t=startTour;startTour=function(k,dir){if(IN.on||document.getElementById('introOv'))return;return _t.apply(this,arguments)}}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(introBoot,60));else setTimeout(introBoot,60);
+
+/* ===== Training Camp: the new tutorial =====
+   welcome -> pick your games -> three hands-on control drills -> controls cheat sheet -> home tour,
+   then Rookie goals on the home page and a coach card the first time you open each game. */
+const TC={step:0,drill:0,raf:0,d:null,favs:null};
+function tcS(){if(!P.tc||typeof P.tc!=='object')P.tc={c:{},seen:{},favs:[]};const R=P.tc;R.c=R.c||{};R.seen=R.seen||{};R.favs=R.favs||[];return R}
+function tcOpen(at){document.querySelectorAll('.tcamp').forEach(e=>e.remove());const el=document.createElement('div');el.className='tcamp';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Training Camp');
+  el.innerHTML=`<div class="tcbg" aria-hidden="true"><i></i><i></i><i></i></div><div class="tcbox"><div class="tchd"><span class="tclogo">${icon('M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z',16)} Training Camp</span><div class="tcprog" id="tcProg"></div><button class="tcx" id="tcX" aria-label="Close">${icon('M18 6L6 18M6 6l12 12',18)}</button></div><div class="tcbody" id="tcBody"></div></div>`;
+  document.body.appendChild(el);document.documentElement.classList.add('tclock');el.querySelector('#tcX').onclick=()=>tcClose(true);addEventListener('keydown',tcKey);tcGo(at||0)}
+function tcKey(e){if(!document.querySelector('.tcamp'))return;if(e.key==='Escape'){e.preventDefault();tcClose(true)}}
+function tcClose(skip){cancelAnimationFrame(TC.raf);TC.d=null;const el=document.querySelector('.tcamp');if(el){el.classList.add('out');setTimeout(()=>el.remove(),300)}document.documentElement.classList.remove('tclock');removeEventListener('keydown',tcKey);
+  if(skip&&store.get('hp_tut',0)<1)store.set('hp_tut',1);try{if(document.getElementById('hs-games'))renderHome()}catch(e){}}
+const TC_STEPS=['Welcome','Your games','Drills','Controls'];
+function tcGo(n){TC.step=n;cancelAnimationFrame(TC.raf);TC.d=null;const pr=document.getElementById('tcProg');if(pr)pr.innerHTML=TC_STEPS.map((s,i)=>`<span class="${i===n?'on':i<n?'done':''}"><i>${i<n?'✓':i+1}</i><b>${s}</b></span>`).join('');
+  const B=document.getElementById('tcBody');if(!B)return;B.classList.remove('in');void B.offsetWidth;B.classList.add('in');[tcWelcome,tcFavs,tcDrills,tcCheat][n](B)}
+/* 1. welcome */
+function tcWelcome(B){const nm=P.signed&&P.name?esc(P.name):'rookie';
+  B.innerHTML=`<div class="tchero"><span class="label">A new era of Hall Pass</span><h2>Welcome, ${nm}.</h2><p>Two minutes of Training Camp and you'll know exactly how to play everything here: how to move, shoot, throw and aim, and where to find it all.</p>
+   <div class="tcpills"><span>${icon('M5 3l14 9-14 9z',15)}<b>Hands-on drills</b> Practice the 3 moves every game uses</span><span>${icon('M4 6h16M4 12h16M4 18h10',15)}<b>Cheat sheet</b> Controls for every game, in one place</span><span>${icon('M20 12v10H4V12M2 7h20v5H2zM12 22V7',15)}<b>+100 tickets</b> For finishing camp</span></div></div>
+   <div class="tcact"><button class="btn btn-ghost" id="tcSkip">Skip for now</button><span style="flex:1"></span><button class="btn btn-go tcbig" id="tcNext">Start Training Camp ${icon('M5 12h14M13 6l6 6-6 6',16)}</button></div>`;
+  B.querySelector('#tcSkip').onclick=()=>tcClose(true);B.querySelector('#tcNext').onclick=()=>{sfx('click');tcGo(1)};setTimeout(()=>{const b=B.querySelector('#tcNext');b&&b.focus()},60)}
+/* 2. favourite games */
+function tcFavs(B){const R=tcS();const sel=new Set(R.favs);const games=HG.filter(g=>!g.show||g.show());
+  B.innerHTML=`<div class="tchead"><span class="label">Step 2</span><h2>What do you want to play first?</h2><p>Pick as many as you like. We'll put them at the front of your home page.</p></div>
+   <div class="tcfav">${games.map(g=>`<button class="tcg${sel.has(g.k)?' on':''}" data-k="${g.k}" style="--a:${g.a};--b:${g.b}" aria-pressed="${sel.has(g.k)}"><span class="tcgi">${icon(g.ic,24)}</span><b>${esc(g.n)}</b><small>${esc(g.d)}</small><em>${icon('M5 12l5 5L20 7',14)}</em></button>`).join('')}</div>
+   <div class="tcact"><button class="btn btn-ghost" id="tcBack">Back</button><span style="flex:1"></span><button class="btn btn-go" id="tcNext">Continue ${icon('M5 12h14M13 6l6 6-6 6',16)}</button></div>`;
+  B.querySelectorAll('.tcg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sel.has(k))sel.delete(k);else sel.add(k);b.classList.toggle('on',sel.has(k));b.setAttribute('aria-pressed',sel.has(k));sfx('click')});
+  B.querySelector('#tcBack').onclick=()=>tcGo(0);B.querySelector('#tcNext').onclick=()=>{R.favs=[...sel];tcFavOrder();saveP();tcGo(2)}}
+function tcFavOrder(){const f=(P.tc&&P.tc.favs)||[];if(!f.length||typeof HG==='undefined')return;HG.sort((a,b)=>{const ia=f.indexOf(a.k),ib=f.indexOf(b.k);return(ia<0?99:ia)-(ib<0?99:ib)})}
+/* 3. drills: tap, hold and release, drag to aim */
+const TC_DR=[
+ {k:'tap',t:'Tap',h:'Tap the glowing targets',d:'Tapping is how you shoot in Street, snap the ball in Football, and pass or shoot in Soccer.',kb:'Mouse: click · Keyboard: Space hits the newest target',need:5},
+ {k:'hold',t:'Hold & release',h:'Hold, then let go in the green',d:'Holding fills a meter. Let go in the green for a perfect jump shot, kick or golf swing.',kb:'Hold the mouse, your finger or Space, then release',need:3},
+ {k:'drag',t:'Drag to aim',h:'Drag back from the ball and let go',d:'Dragging aims. Pull back like a slingshot to throw a pass, putt in golf or curl a shot in Soccer.',kb:'Drag with mouse or finger · Keyboard: arrows aim, Space throws',need:3}];
+function tcDrills(B){TC.drill=TC.drill||0;const D=TC_DR[TC.drill];
+  B.innerHTML=`<div class="tchead"><span class="label">Step 3 · Drill ${TC.drill+1} of 3</span><h2>${D.t}</h2><p>${D.d}</p></div>
+   <div class="tcdr"><div class="tctabs">${TC_DR.map((x,i)=>`<span class="${i===TC.drill?'on':i<TC.drill?'done':''}">${i<TC.drill?'✓ ':''}${x.t}</span>`).join('')}</div>
+   <div class="tcstage"><canvas id="tcCv" aria-label="${esc(D.h)}" tabindex="0"></canvas><div class="tchud"><b id="tcHint">${D.h}</b><span id="tcCount"></span></div><div class="tcok" id="tcOk" hidden><b>${icon('M5 12l5 5L20 7',28)}</b><span>Nailed it</span></div></div><small class="tckb">${D.kb}</small></div>
+   <div class="tcact"><button class="btn btn-ghost" id="tcBack">Back</button><button class="btn btn-ghost" id="tcSkipD">Skip drill</button><span style="flex:1"></span><button class="btn btn-go" id="tcNext" disabled>${TC.drill<2?'Next drill':'Continue'} ${icon('M5 12h14M13 6l6 6-6 6',16)}</button></div>`;
+  const next=()=>{if(TC.drill<2){TC.drill++;tcGo(2)}else{TC.drill=0;tcGo(3)}};
+  B.querySelector('#tcBack').onclick=()=>{if(TC.drill>0){TC.drill--;tcGo(2)}else tcGo(1)};B.querySelector('#tcSkipD').onclick=next;B.querySelector('#tcNext').onclick=next;tcDrillStart(D)}
+function tcDrillStart(D){const cv=document.getElementById('tcCv');if(!cv)return;const dpr=Math.min(2,devicePixelRatio||1);const fit=()=>{const r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);S.W=r.width;S.H=r.height};
+  const S={k:D.k,n:0,need:D.need,W:0,H:0,t:0,tg:[],fx:[],hold:null,meter:0,dir:1,zone:[.68,.84],drag:null,ball:null,goal:null,aim:[0,-1],aimP:.7,done:0};TC.d=S;fit();
+  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  const win=()=>{S.n++;sfx('chime');tcBurst(S,S.lastX||S.W/2,S.lastY||S.H/2,'#3ddc84');tcCount(S);if(S.n>=S.need&&!S.done){S.done=1;sfx('win');const ok=document.getElementById('tcOk');if(ok)ok.hidden=false;const nb=document.getElementById('tcNext');if(nb){nb.disabled=false;nb.focus()}}};
+  const miss=(t)=>{sfx('click');const h=document.getElementById('tcHint');if(h){h.textContent=t;h.classList.remove('shake');void h.offsetWidth;h.classList.add('shake')}};
+  S.win=win;S.miss=miss;tcCount(S);
+  if(D.k==='tap'){S.spawn=()=>{const m=34;S.tg.push({x:m+Math.random()*(S.W-m*2),y:m+30+Math.random()*(S.H-m*2-40),r:0,t:0,id:Math.random()})};S.spawn();S.spawn()}
+  if(D.k==='drag'){S.ball=[S.W*.5,S.H*.8];S.newGoal=()=>{S.goal=[S.W*(.2+Math.random()*.6),S.H*(.16+Math.random()*.22)]};S.newGoal()}
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);const [x,y]=pos(e);S.lastX=x;S.lastY=y;
+    if(S.k==='tap'){let hit=null;for(const t of S.tg){if(Math.hypot(t.x-x,t.y-y)<t.r+12){hit=t;break}}if(hit){S.tg=S.tg.filter(t=>t!==hit);S.lastX=hit.x;S.lastY=hit.y;win();if(!S.done)S.spawn()}else miss('Tap right on a target')}
+    if(S.k==='hold'){S.hold=performance.now();S.meter=0}
+    if(S.k==='drag'&&!S.fly){if(Math.hypot(x-S.ball[0],y-S.ball[1])<60)S.drag=[x,y];else miss('Start the drag on the ball')}};
+  cv.onpointermove=e=>{if(S.k==='drag'&&S.drag){S.drag=pos(e)}};
+  const up=e=>{if(S.k==='hold'&&S.hold){S.hold=null;tcRelease(S)}if(S.k==='drag'&&S.drag){const [x,y]=S.drag;S.drag=null;const dx=S.ball[0]-x,dy=S.ball[1]-y;const p=Math.hypot(dx,dy);if(p<20){miss('Pull back further');return}tcThrow(S,dx/p,dy/p,Math.min(1,p/(S.H*.45)))}};
+  cv.onpointerup=up;cv.onpointercancel=()=>{S.hold=null;S.drag=null};
+  cv.onkeydown=e=>{if(e.repeat&&e.key===' ')return e.preventDefault();if(S.k==='tap'&&(e.key===' '||e.key==='Enter')){e.preventDefault();const t=S.tg[S.tg.length-1];if(t){S.tg.pop();S.lastX=t.x;S.lastY=t.y;win();if(!S.done)S.spawn()}}
+    if(S.k==='hold'&&e.key===' '){e.preventDefault();if(!S.hold){S.hold=performance.now();S.meter=0}}
+    if(S.k==='drag'&&!S.fly){const a=Math.atan2(S.aim[1],S.aim[0]);if(e.key==='ArrowLeft'){e.preventDefault();const b=a-.08;S.aim=[Math.cos(b),Math.sin(b)]}if(e.key==='ArrowRight'){e.preventDefault();const b=a+.08;S.aim=[Math.cos(b),Math.sin(b)]}if(e.key==='ArrowUp'){e.preventDefault();S.aimP=Math.min(1,S.aimP+.05)}if(e.key==='ArrowDown'){e.preventDefault();S.aimP=Math.max(.2,S.aimP-.05)}if(e.key===' '){e.preventDefault();tcThrow(S,S.aim[0],S.aim[1],S.aimP)}}};
+  cv.onkeyup=e=>{if(S.k==='hold'&&e.key===' '&&S.hold){S.hold=null;tcRelease(S)}};
+  setTimeout(()=>{try{cv.focus({preventScroll:true})}catch(e){}},80);
+  let last=performance.now();const loop=now=>{if(TC.d!==S||!document.getElementById('tcCv'))return;const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);S.t+=dt;if(cv.width!==Math.round(cv.getBoundingClientRect().width*dpr))fit();tcDraw(cv,S,dt,dpr);TC.raf=requestAnimationFrame(loop)};TC.raf=requestAnimationFrame(loop)}
+function tcCount(S){const c=document.getElementById('tcCount');if(c)c.innerHTML=Array.from({length:S.need},(_,i)=>`<i class="${i<S.n?'on':''}"></i>`).join('')}
+function tcRelease(S){const m=S.meter;if(m>=S.zone[0]&&m<=S.zone[1]){S.lastX=S.W/2;S.lastY=S.H*.45;S.win();S.zone=[.55+Math.random()*.25,0];S.zone[1]=S.zone[0]+.13+Math.random()*.05}else S.miss(m<S.zone[0]?'Too early: hold a little longer':'Too late: let go sooner')}
+function tcThrow(S,ux,uy,p){if(S.fly)return;const sp=(280+p*520);S.fly={x:S.ball[0],y:S.ball[1],vx:ux*sp,vy:uy*sp,t:0}}
+function tcBurst(S,x,y,c){for(let i=0;i<22;i++){const a=Math.random()*6.283,s=60+Math.random()*180;S.fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:0,c})}}
+function tcDraw(cv,S,dt,dpr){const x=cv.getContext('2d');const W=S.W,H=S.H;x.setTransform(dpr,0,0,dpr,0,0);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101a33');g.addColorStop(1,'#0a1022');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=1;for(let i=0;i<W;i+=28){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=28){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+  if(S.k==='tap'){for(const t of S.tg){t.t+=dt;t.r=Math.max(0,Math.min(26,t.r+dt*160));const p=1+Math.sin(t.t*6)*.06;x.fillStyle='rgba(255,180,58,.18)';x.beginPath();x.arc(t.x,t.y,t.r*1.8*p,0,7);x.fill();x.fillStyle='#ffb43a';x.beginPath();x.arc(t.x,t.y,t.r*p,0,7);x.fill();x.strokeStyle='#1a1000';x.lineWidth=3;x.beginPath();x.arc(t.x,t.y,t.r*.55,0,7);x.stroke();x.beginPath();x.moveTo(t.x-t.r*.55,t.y);x.lineTo(t.x+t.r*.55,t.y);x.moveTo(t.x,t.y-t.r*.55);x.lineTo(t.x,t.y+t.r*.55);x.stroke()}}
+  if(S.k==='hold'){if(S.hold){S.meter=Math.min(1,(performance.now()-S.hold)/1100)}else S.meter=Math.max(0,S.meter-dt*.6);const mw=Math.min(W*.7,420),mh=26,mx=(W-mw)/2,my=H*.62;
+    x.fillStyle='rgba(255,255,255,.08)';x.fillRect(mx,my,mw,mh);x.fillStyle='rgba(61,220,132,.35)';x.fillRect(mx+mw*S.zone[0],my,mw*(S.zone[1]-S.zone[0]),mh);x.strokeStyle='#3ddc84';x.lineWidth=2;x.strokeRect(mx+mw*S.zone[0],my,mw*(S.zone[1]-S.zone[0]),mh);
+    const inz=S.meter>=S.zone[0]&&S.meter<=S.zone[1];x.fillStyle=inz?'#3ddc84':'#ffb43a';x.fillRect(mx,my+mh*.25,mw*S.meter,mh*.5);x.fillStyle='#fff';x.fillRect(mx+mw*S.meter-2,my-6,4,mh+12);
+    const bx=W/2,by=H*.36-S.meter*14;x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(bx,H*.5,30,7,0,0,7);x.fill();if(typeof inBall==='function')inBall(x,bx,by,26,S.t*(S.hold?6:1));
+    x.font='800 13px Inter,system-ui,sans-serif';x.textAlign='center';x.fillStyle='rgba(255,255,255,.7)';x.fillText(S.hold?(inz?'NOW!':'hold…'):'press and hold',W/2,my+mh+24)}
+  if(S.k==='drag'){const [gx,gy]=S.goal;const hit=26;x.strokeStyle='#3ddc84';x.lineWidth=3;x.setLineDash([6,6]);x.beginPath();x.arc(gx,gy,hit+8+Math.sin(S.t*4)*3,0,7);x.stroke();x.setLineDash([]);x.fillStyle='rgba(61,220,132,.18)';x.beginPath();x.arc(gx,gy,hit,0,7);x.fill();
+    x.fillStyle='#3ddc84';x.font='800 11px Inter,system-ui,sans-serif';x.textAlign='center';x.fillText('TARGET',gx,gy+4);
+    const b=S.ball;if(S.fly){const f=S.fly;f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.995;f.vy*=.995;if(Math.hypot(f.x-gx,f.y-gy)<hit+10){S.lastX=gx;S.lastY=gy;S.fly=null;S.win();if(!S.done)S.newGoal()}else if(f.x<-30||f.x>W+30||f.y<-30||f.y>H+30||f.t>2.2){S.fly=null;S.miss('Missed: aim at the green ring')}}
+    if(S.drag){const [dx,dy]=S.drag;x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=3;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(dx,dy);x.stroke();const ux=b[0]-dx,uy=b[1]-dy;x.strokeStyle='rgba(255,210,90,.8)';x.setLineDash([4,8]);x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(b[0]+ux*2.4,b[1]+uy*2.4);x.stroke();x.setLineDash([])}
+    else if(!S.fly){x.strokeStyle='rgba(255,210,90,.35)';x.setLineDash([4,8]);x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(b[0]+S.aim[0]*S.aimP*160,b[1]+S.aim[1]*S.aimP*160);x.stroke();x.setLineDash([])}
+    const p=S.fly?[S.fly.x,S.fly.y]:b;if(typeof inBall==='function')inBall(x,p[0],p[1],16,S.t*(S.fly?12:0));if(!S.fly&&!S.drag){x.strokeStyle=`rgba(255,255,255,${.4+.3*Math.sin(S.t*5)})`;x.lineWidth=2;x.beginPath();x.arc(b[0],b[1],26,0,7);x.stroke()}}
+  for(const p of S.fx){p.l+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.95;p.vy=p.vy*.95+200*dt;x.globalAlpha=Math.max(0,1-p.l/.7);x.fillStyle=p.c;x.fillRect(p.x-2,p.y-2,4,4)}x.globalAlpha=1;S.fx=S.fx.filter(p=>p.l<.7)}
+/* 4. controls cheat sheet */
+const TC_CTL=[
+ {k:'street',n:'Street',rows:[['Move','Left stick · WASD'],['Shoot','Hold & release in the green'],['Pass','Tap a teammate'],['Cross / steal','Swipe · E']]},
+ {k:'fb',n:'Football',rows:[['Snap','Tap the field · Space'],['Throw','Tap a receiver · 1–5'],['Run','Steer with ← → · ↑ sprints'],['Moves','Juke J · Spin K · Stiff arm F']]},
+ {k:'soc',n:'Soccer',rows:[['Move','Stick · WASD'],['Pass','Tap · J'],['Shoot','Hold & release · K'],['Tackle / switch','L · Q']]},
+ {k:'mini',n:'Golf & minis',rows:[['Aim','Drag back from the ball'],['Power','How far you pull'],['Pool','Drag the cue, release to shoot'],['Quick games','Tap fast, 60 seconds']]},
+ {k:'market',n:'Stocks',rows:[['Buy / sell','Open a player, choose shares'],['Watch','Prices move every hour'],['Learn','Lessons pay bonus cash'],['Climb','Net worth leaderboard']]}];
+function tcCheat(B){const first=store.get('hp_tut',0)<2;
+  B.innerHTML=`<div class="tchead"><span class="label">Step 4</span><h2>You're ready. Here's your cheat sheet.</h2><p>Every game uses the moves you just practiced. Open <b>How to play</b> any time to see this again.</p></div>
+   <div class="tcctl">${TC_CTL.filter(c=>c.k!=='soc'||typeof socHub==='function').map(c=>`<div class="tcc"><b>${c.n}</b>${c.rows.map(r=>`<span><em>${r[0]}</em><kbd>${r[1]}</kbd></span>`).join('')}</div>`).join('')}</div>
+   ${first?`<div class="tcrew">${icon('M20 12v10H4V12M2 7h20v5H2zM12 22V7',18)}<span><b>+100 tickets</b> for finishing Training Camp. Your Rookie goals are on the home page, with more rewards.</span></div>`:''}
+   <div class="tcact"><button class="btn btn-ghost" id="tcBack">Back</button><span style="flex:1"></span><button class="btn btn-go tcbig" id="tcDone">Let's play ${icon('M5 12h14M13 6l6 6-6 6',16)}</button></div>`;
+  B.querySelector('#tcBack').onclick=()=>{TC.drill=2;tcGo(2)};B.querySelector('#tcDone').onclick=()=>{const was=store.get('hp_tut',0)<2;store.set('hp_tut',2);const R=tcS();R.camp=1;if(was&&!R.paid){R.paid=1;addTix(100,'Training Camp complete');try{confetti()}catch(e){}}saveP();tcClose(false);
+    if(was){store.set('hp_tour',0);setTimeout(()=>{if(!document.getElementById('hs-games'))goTo('home');setTimeout(()=>startTour(0),500)},350)}}}
+/* ---------- the home tour, pointed at the current home page ---------- */
+TOUR.length=0;TOUR.push(
+ ['.h4h','Welcome home','This is your home base. Everything in Hall Pass starts here. Quick look around? You can skip any time.'],
+ ['#h4Play','Start playing','The fastest way in. It drops you straight into the games.'],
+ ['.h5quick','Quick jump','One tap to any game. Your favorites from Training Camp come first.'],
+ ['#tcCard','Rookie goals','Your first goals, each with a ticket reward. Finish them all for a bonus.'],
+ ['#hs-games','Pick a game','Every game with your progress on the tile. Soccer is new.'],
+ ['#h5tabs','More to do','Today\'s events, quick modes, the League, Classic Draft and Challenges live in these tabs.'],
+ ['#passBar','Season pass','Every game you play earns XP toward this month\'s pass tiers.'],
+ ['[data-open="howto"]','How to play','Training Camp lives here: drills, the cheat sheet, game guides and the intro film.'],
+ ['#chatBtn','Chat','Talk with everyone or message friends. AutoMod keeps it kind.'],
+ ['#acctBtn','Your profile','Your level, tickets, cards and the Locker. Make a profile so progress saves to the cloud.']);
+/* ---------- Rookie goals on the home page ---------- */
+const TC_Q=[
+ {k:'camp',n:'Finish Training Camp',r:50,ok:()=>store.get('hp_tut',0)>=2,go:()=>tcOpen(0)},
+ {k:'fav',n:'Pick your favorite games',r:25,ok:()=>tcS().favs.length>0,go:()=>tcOpen(1)},
+ {k:'street',n:'Play a game of Street',r:50,ok:()=>{const s=P.street||{};return(s.w||0)+(s.l||0)>0},go:()=>stHub()},
+ {k:'fb',n:'Play a football game',r:50,ok:()=>{const F=P.fb||{};return!!(F.me&&(F.me.w+F.me.l)>0)||(F.titles||0)>0||(F.yr||1)>1},go:()=>fbHub()},
+ {k:'soc',n:'Play a soccer match',r:50,ok:()=>{const S=P.soc||{};return(S.gp||0)>0},go:()=>typeof socHub==='function'&&socHub(),show:()=>typeof socHub==='function'},
+ {k:'mkt',n:'Buy your first stock',r:50,ok:()=>!!(P.mkt&&Object.keys(P.mkt.hold||{}).length),go:()=>mkOpen()},
+ {k:'mini',n:'Play a mini-game',r:30,ok:()=>{const M=P.mini||{};return Object.keys(M).some(k=>(M[k]||0)>0)},go:()=>renderMini()}];
+function tcQs(){return TC_Q.filter(q=>!q.show||q.show())}
+function tcCardHTML(){const R=tcS();if(R.grad)return'';const Q=tcQs();const done=Q.filter(q=>q.ok()).length;const claimed=Q.filter(q=>R.c[q.k]).length;const pct=Math.round(done/Q.length*100);
+  return `<div class="card tccard" id="tcCard"><div class="tcch"><div><span class="label">Rookie goals · ${done}/${Q.length}</span><h3>${done===Q.length?'Rookie season complete':'Your first goals'}</h3></div><div class="tcbar"><i style="width:${pct}%"></i></div>
+     ${done===Q.length&&claimed===Q.length?`<button class="btn btn-go" data-tcgrad>Graduate · +250 🎟</button>`:`<button class="btn btn-ghost tccamp" data-tccamp>${icon('M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z',15)} Training Camp</button>`}</div>
+   <div class="tcql">${Q.map(q=>{const ok=q.ok(),cl=R.c[q.k];return `<div class="tcq${ok?' ok':''}${cl?' cl':''}"><i>${ok?icon('M5 12l5 5L20 7',14):''}</i><span>${q.n}</span>${cl?'<small>Claimed</small>':ok?`<button class="mini go" data-tcclaim="${q.k}">Claim +${q.r} 🎟</button>`:`<button class="mini" data-tcgo="${q.k}">Go</button>`}</div>`}).join('')}</div></div>`}
+function tcCardMount(){if(!document.getElementById('hs-games'))return;const old=document.getElementById('tcCard');const html=tcCardHTML();if(old){if(!html){old.remove();return}old.outerHTML=html}else{if(!html)return;const s=document.getElementById('hs-games');if(!s)return;s.insertAdjacentHTML('beforebegin',html)}tcCardBind()}
+function tcCardBind(){const c=document.getElementById('tcCard');if(!c)return;const R=tcS();
+  c.querySelectorAll('[data-tcclaim]').forEach(b=>b.onclick=()=>{const q=TC_Q.find(x=>x.k===b.dataset.tcclaim);if(!q||R.c[q.k]||!q.ok())return;R.c[q.k]=1;addTix(q.r,q.n);sfx('chime');saveP();tcCardMount()});
+  c.querySelectorAll('[data-tcgo]').forEach(b=>b.onclick=()=>{const q=TC_Q.find(x=>x.k===b.dataset.tcgo);if(q){sfx('click');q.go()}});
+  const cp=c.querySelector('[data-tccamp]');if(cp)cp.onclick=()=>tcOpen(store.get('hp_tut',0)>=2?2:0);
+  const gr=c.querySelector('[data-tcgrad]');if(gr)gr.onclick=()=>{if(R.grad)return;R.grad=1;addTix(250,'Rookie graduate');try{confetti()}catch(e){}sfx('win');saveP();tcCardMount()}}
+{const _r=renderHome;renderHome=function(){const r=_r.apply(this,arguments);try{tcFavOrder();tcCardMount()}catch(e){}return r}}
+/* ---------- a coach card the first time you open each game ---------- */
+const TC_COACH={
+ street:{n:'Street',tip:'Real-time hoops. You control the player with the ball.',s:[['Move','Stick or WASD'],['Shoot','Hold, release in the green'],['Defend','Swipe or E to steal, jump to block']]},
+ fb:{n:'Football',tip:'Call a play, snap, then make it happen.',s:[['Call','Pick a play (Coach\'s pick is a safe bet)'],['Throw','Tap a receiver: quick tap = bullet, hold = lob'],['Run','Cross the line and you\'re the runner: ← → steer, ↑ sprint']]},
+ soc:{n:'Soccer',tip:'11 v 11 in 3D. You control the player nearest the ball.',s:[['Move','Stick or WASD, hold Shift to sprint'],['Pass & shoot','Tap J to pass, hold K and release to shoot'],['Defend','L to tackle, Q to switch player']]},
+ mini:{n:'Mini-games',tip:'Ten 60-second games. One is worth 2× XP each day.',s:[['Pick one','Today\'s 2× game is marked'],['Beat your best','Your high scores are saved'],['Golf & pool','Drag back to aim, release to hit']]},
+ market:{n:'Stock market',tip:'Practice money. Player stocks move every hour.',s:[['Start','You get $10K practice cash'],['Buy','Open a player and pick how many shares'],['Learn','Lessons pay bonus cash']]}};
+function tcCoach(k,force){const C=TC_COACH[k];if(!C)return;const R=tcS();if(R.seen[k]&&!force)return;R.seen[k]=1;try{saveP()}catch(e){}
+  setTimeout(()=>{document.querySelectorAll('.tcco').forEach(e=>e.remove());const el=document.createElement('div');el.className='tcco';el.setAttribute('role','dialog');el.setAttribute('aria-label',`${C.n}: how it works`);
+    el.innerHTML=`<div class="tccobox"><span class="label">First time? 30-second guide</span><h3>${C.n}</h3><p>${C.tip}</p><ol>${C.s.map((s,i)=>`<li><i>${i+1}</i><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
+      <div class="tcact"><button class="btn btn-ghost" data-tcp>Practice controls</button><span style="flex:1"></span><button class="btn btn-go" data-tcok>Got it</button></div></div>`;
+    document.body.appendChild(el);const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),250)};el.querySelector('[data-tcok]').onclick=close;el.querySelector('[data-tcp]').onclick=()=>{close();TC.drill=0;tcOpen(2)};el.onclick=e=>{if(e.target===el)close()};setTimeout(()=>{const b=el.querySelector('[data-tcok]');b&&b.focus()},60)},450)}
+for(const [fn,k] of [['stHub','street'],['fbHub','fb'],['renderMini','mini'],['mkOpen','market']]){if(typeof window[fn]!=='function')continue;const _f=window[fn];window[fn]=function(){const r=_f.apply(this,arguments);try{if(!document.querySelector('.tcamp,#introOv'))tcCoach(k)}catch(e){}return r}}
+/* ---------- How to play becomes the Training Camp hub ---------- */
+{const _h=openHowTo;window.tcRules=_h;openHowTo=function(){const done=store.get('hp_tut',0)>=2;const box=$('#modalBox');if(!box)return _h();
+  box.innerHTML=`<button class="x" id="mx" aria-label="Close" style="top:14px;right:14px">${icon('M18 6L6 18M6 6l12 12')}</button><div class="tchub"><span class="label">How to play</span><h2>Training Camp</h2><p>Practice the controls, check any game's guide, or rewatch the intro.</p>
+    <div class="tchg"><button data-h="camp"><b>${icon('M5 3l14 9-14 9z',20)}</b><span><strong>${done?'Redo the drills':'Start Training Camp'}</strong><small>Tap, hold & release, drag to aim</small></span></button>
+     <button data-h="cheat"><b>${icon('M4 6h16M4 12h16M4 18h10',20)}</b><span><strong>Controls cheat sheet</strong><small>Every game on one page</small></span></button>
+     <button data-h="tour"><b>${icon('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',20)}</b><span><strong>Home tour</strong><small>Where everything is</small></span></button>
+     <button data-h="intro"><b>${icon('M23 7l-7 5 7 5V7zM1 5h15v14H1z',20)}</b><span><strong>Watch the intro</strong><small>The new-era opening film</small></span></button></div>
+    <span class="label" style="margin-top:14px;display:block">Game guides</span><div class="tcgg">${Object.entries(TC_COACH).filter(([k])=>k!=='soc'||typeof socHub==='function').map(([k,c])=>`<button data-g="${k}">${esc(c.n)}</button>`).join('')}<button data-h="rules">Full rules</button></div>
+    <label class="tcint"><input type="checkbox" id="tcIntroOff" ${store.get('hp_introoff',0)?'':'checked'}> Play a short intro when I open Hall Pass</label></div>`;
+  $('#modal').classList.add('on');$('#scrim').classList.add('on');$('#mx').onclick=closeAll;
+  box.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const h=b.dataset.h;if(h==='rules')return _h();closeAll();if(h==='camp'){TC.drill=0;tcOpen(store.get('hp_tut',0)>=2?2:0)}if(h==='cheat')tcOpen(3);if(h==='tour'){if(!document.getElementById('hs-games'))goTo('home');store.set('hp_tour',0);setTimeout(()=>startTour(0),400)}if(h==='intro')introPlay(true)});
+  box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeAll();tcCoach(b.dataset.g,true)});
+  const io=box.querySelector('#tcIntroOff');if(io)io.onchange=()=>store.set('hp_introoff',io.checked?0:1)}}
+$$('[data-open="howto"]').forEach(b=>b.onclick=()=>openHowTo());
+/* after the intro: new players go straight into camp */
+function tutAfterIntro(){if(store.get('hp_tut',0)>=1)return;if(document.querySelector('.tcamp'))return;if(typeof termsOK==='function'&&!termsOK())return;setTimeout(()=>{if(!document.querySelector('#introOv,.tcamp,#modal.on'))tcOpen(0)},250)}
+{const _t=startTour;startTour=function(k,dir){if(document.querySelector('.tcamp'))return;if(store.get('hp_tut',0)<1&&(k||0)===0){tutAfterIntro();return}return _t.apply(this,arguments)}}
+/* no intro (returning player, sting off): still offer camp once */
+setTimeout(()=>{if(!document.getElementById('introOv'))tutAfterIntro()},1500);
 
 /* ============ ROUTING ============ */
 function go(v){SIM=null;RUN++;leaveOnline();CURV=v;if(v==='home')renderHome();window.scrollTo({top:0})}
