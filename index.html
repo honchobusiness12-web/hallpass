@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796153769">
+<meta name="hp-build" content="1796157264">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -8563,6 +8563,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "15.4", "d": "2026-12-01", "t": "Fixes for soccer and golf", "b": "Soccer: fixed a bug where players and the ball could disappear in some matches, like Riverside against Ironvale, leaving only their shadows. Players also show their real names again instead of blanks. Golf: windmill and blade hitboxes now match how they look, so the ball bounces off the whole blade instead of sliding into it. A spinning blade or sliding gate that sweeps into a ball at rest now knocks it along instead of passing through it, and that never costs you a stroke."},
  {"v": "15.3", "d": "2026-12-01", "t": "Soccer: 3D players and sharper controls", "b": "Soccer players now have real 3D bodies. Their knees and elbows bend, they lean into runs, their shoulders twist with each stride, and kits show numbers on the back, shorts, socks and boots. There are proper poses for kicks, slide tackles, keeper dives, headers, throw-ins and goal celebrations. Controls are sharper too: the player you control turns and accelerates faster, and your first touch takes the ball in the direction you're holding. Passes are now hit with the right weight to arrive at your teammate's feet. Tap J for a normal pass or hold it for a driven ball. The player you pass to runs to meet the ball, and passes go to the teammate you're aiming at who has the most open lane, not just whoever is closest to that direction."},
  {"v": "15.2", "d": "2026-12-01", "t": "Golf: 30 maps and online play", "b": "Golf is now its own game, with 30 hand-built maps across five worlds. Greenway Park has windmills and ponds, Dune Canyon has sand traps, cactus bumpers, conveyors and stone gates, Frostbite Peaks has ice that barely stops your ball, Magma Works has lava, conveyors, crushers and spinning blades, and Neon Arcade has warp portals, gravity slopes, laser gates and pinball bumpers. Each world is a 6-hole round, and finishing one opens the next. Earn up to three stars on every map, practice any map you've opened, and take on the 30-hole Championship once all five worlds are open. You can also play online: Quick match finds another golfer, or make a room and share the code with up to three friends. Everyone plays the same holes at once, you watch each other's balls roll live, the live leaderboard updates hole by hole, and the lowest score wins. Aim by pulling back like a slingshot, or use the keyboard (left and right arrows to aim, up and down for power, Space to putt)."},
  {"v": "15.1", "d": "2026-12-01", "t": "Soccer is here, in 3D", "b": "A brand-new game: 11-a-side soccer in 3D, filmed like a TV broadcast. Pick one of eight clubs and play a 14-matchday league season, with a full table, other results around the league and a title to win, or play a quick friendly against anyone. You control the player nearest the ball. Move with WASD or the on-screen stick, sprint with Shift, pass with J, hold K and release to shoot (the longer you hold, the harder you hit it), play through balls with L and lob or cross with I. On defense, press L to tackle, K to slide and Q to switch player. The ball has real physics: it curls, bounces, rolls and can hit the post or crossbar. Keepers read shots, dive, catch or parry. The computer plays as a real team: its formation shifts with the ball, it presses and marks, makes runs in behind, and picks passes by weighing risk against reward. There are throw-ins, corners, goal kicks, free kicks, penalties, offside, fouls and yellow cards. Choose half length, difficulty, formation and day or night games, and earn XP and tickets every match."},
@@ -10218,7 +10219,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796153769';
+const BUILD='1796157264';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -22957,7 +22958,7 @@ function scTeam(club,side,opt){const r=club.r/100;const F=SC_FORM[club.f||'433']
   const pl=F.map(([u,v,role],i)=>{const h=scHash(club.id+i);const vr=k=>scCl(r+((scHash(club.id+i+k)%21)-10)/100,.35,.98);
     const A={pac:vr('p'),pas:vr('a'),sho:vr('s'),tac:vr('t'),dri:vr('d'),gk:role==='GK'?scCl(r+.04,.4,.97):.2,phy:vr('y')};
     if(role==='GK'){A.pac=A.pac*.75}else if(/CB|DM/.test(role)){A.tac=scCl(A.tac+.08,.3,.99);A.sho*=.8}else if(/ST|W/.test(role)){A.sho=scCl(A.sho+.07,.3,.99);A.pac=scCl(A.pac+.04,.3,.99);A.tac*=.75}
-    return{t:null,i,role,u,v,n:SC_FN[h%SC_FN.length]+' '+SC_LN[(h>>7)%SC_LN.length],num:role==='GK'?1:[0,3,4,5,2,8,6,10,11,9,7][i]||i+1,skin:SC_SKIN[(h>>3)%SC_SKIN.length],hair:['#1d130c','#3a2414','#6b4423','#c9a063','#0d0d0d'][(h>>5)%5],
+    return{t:null,i,role,u,v,n:SC_FN[h%SC_FN.length]+' '+SC_LN[(h>>>7)%SC_LN.length],num:role==='GK'?1:[0,3,4,5,2,8,6,10,11,9,7][i]||i+1,skin:SC_SKIN[(h>>>3)%SC_SKIN.length],hair:['#1d130c','#3a2414','#6b4423','#c9a063','#0d0d0d'][(h>>>5)%5],
       A,x:0,y:0,vx:0,vy:0,face:0,spd:6.4+A.pac*2.6,acc:7+A.pac*4,ph:scR()*6,stun:0,kcd:0,slide:0,sdx:0,sdy:0,dive:0,ddir:0,dec:0,hold:0,run:0,sh:0,cel:0}});
   const T={club,side,dir:side===0?1:-1,pl,ai:true,st:{sh:0,on:0,pa:0,pc:0,fo:0,co:0,pos:0}};pl.forEach(p=>p.t=T);return T}
 function scNew(home,away,opt){opt=Object.assign({half:4,diff:'pro',me:0},opt||{});const g={opt,T:[scTeam(home,0,opt),scTeam(away,1,opt)],b:{x:SC_L/2,y:SC_W/2,z:0,vx:0,vy:0,vz:0,spin:0,own:null,last:null,rot:0},
@@ -23407,8 +23408,8 @@ function scPose(g,p,t){const sp=Math.hypot(p.vx,p.vy);const run=Math.min(1,sp/7.
     const [el,hd]=scIK(sh,hand,.29,.28,sv3n(sv3(sv3(f,1,-1),up,-.4)));J['el'+sg]=el;J['hd'+sg]=hd}
   return J}
 function scKitFull(g,p){const T=p.t,c=T.club;if(p.role==='GK'){const a=T===g.T[0]?['#ffd23f','#1a1a1a']:['#3ddc84','#0d2b1a'];return{shirt:a[0],trim:a[1],shorts:a[1],sock:a[0],glove:'#f5f5f5'}}return{shirt:c.c1,trim:c.c2,shorts:c.sh||c.c2,sock:c.c1,glove:null}}
-function scShade(hex,k){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return`rgb(${f(r)},${f(g)},${f(b)})`}
-scGuy=function(x,g,p,q,t){if(q[3]<1.5)return;const J=scPose(g,p,t);const P={};for(const k in J){const v=J[k];if(v.length===3&&k!=='td'&&k!=='f'&&k!=='s')P[k]=scP(v[0],v[1],v[2])}
+function scShade(hex,k){if(typeof hex!=='string'||hex[0]!=='#')hex='#888888';const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return`rgb(${f(r)},${f(g)},${f(b)})`}
+const scGuy3=function(x,g,p,q,t){if(q[3]<1.5)return;const J=scPose(g,p,t);const P={};for(const k in J){const v=J[k];if(v.length===3&&k!=='td'&&k!=='f'&&k!=='s')P[k]=scP(v[0],v[1],v[2])}
   const k=P.pel[2];if(k<2)return;const K=scKitFull(g,p);
   /* which side of the body is further from the camera */const farSg=P.hipL[3]>P.hipR[3]?1:-1,nearSg=-farSg;
   const camF=SCV.f;const back=J.f[0]*camF[0]+J.f[1]*camF[1]>.15;const side=Math.abs(J.f[0]*camF[0]+J.f[1]*camF[1])<.45;
@@ -23435,6 +23436,8 @@ scGuy=function(x,g,p,q,t){if(q[3]<1.5)return;const J=scPose(g,p,t);const P={};fo
   const fa=Math.atan2(J.f[1]*camF[1]+J.f[0]*camF[0],1);x.fillStyle=p.hair;x.beginPath();if(back)x.arc(hd[0],hd[1],r*1.02,Math.PI*.95,Math.PI*2.05);else x.arc(hd[0],hd[1]-r*.12,r*.98,Math.PI*1.05,Math.PI*1.95);x.fill();
   if(!back&&k>14){const ex=-(J.f[0]*SCV.r[0]+J.f[1]*SCV.r[1])*r*.35;x.fillStyle='rgba(0,0,0,.55)';x.beginPath();x.arc(hd[0]+ex-r*.3,hd[1]+r*.05,Math.max(.8,r*.09),0,7);x.arc(hd[0]+ex+r*.3,hd[1]+r*.05,Math.max(.8,r*.09),0,7);x.fill()}
   if(p.yc){x.fillStyle='#ffd23f';x.fillRect(hd[0]+r*1.2,hd[1]-r*1.6,r*.5,r*.7)}};
+
+scGuy=function(x,g,p,q,t){try{scGuy3(x,g,p,q,t)}catch(e){if(!scGuy.w){scGuy.w=1;console.warn('scGuy',e)}}};
 
 /* ===== Hall Pass Golf: 2D, 30 maps in 5 worlds =====
    slingshot putting with walls, bumpers, windmills and blades, sliding gates, water and lava, sand and snow,
@@ -23491,15 +23494,19 @@ function gfSegs(H,t){const L=[];const P=H.poly;for(let i=0;i<P.length;i++){const
   (H.slide||[]).forEach(s=>{const w=Math.PI*2/s.per;const y=s.y+Math.sin(t*w)*s.dy,vy=Math.cos(t*w)*s.dy*w;const x0=s.x,x1=s.x+s.w,y0=y,y1=y+s.h;[[x0,y0,x1,y0],[x1,y0,x1,y1],[x1,y1,x0,y1],[x0,y1,x0,y0]].forEach(q=>L.push([...q,'s',vy]))});return L}
 const gfIn=(r,x,y)=>x>r[0]&&x<r[2]&&y>r[1]&&y<r[3];
 function gfInPoly(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+/* walls, gates and blades: blades collide with their drawn, tapered shape */
+function gfCollide(S,b,movingOnly){const H=S.H;let hit=0;for(const s of gfSegs(H,S.t)){const mill=s[4]&&s[4]!=='s';if(movingOnly&&!s[4])continue;const[x1,y1,x2,y2]=s;const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1e-9;let t=((b.x-x1)*dx+(b.y-y1)*dy)/l2;t=Math.max(0,Math.min(1,t));const px=x1+dx*t,py=y1+dy*t;let nx=b.x-px,ny=b.y-py;const d=Math.hypot(nx,ny);
+    const rad=GF_R+(mill?.6+1.0*t:0);if(d<rad&&d>1e-6){nx/=d;ny/=d;b.x=px+nx*rad;b.y=py+ny*rad;let wvx=0,wvy=0;if(mill){const m=s[4],rr=Math.hypot(px-m.x,py-m.y),an=s[5];wvx=-Math.sin(an)*m.spd*rr;wvy=Math.cos(an)*m.spd*rr}else if(s[4]==='s')wvy=s[5];
+      const rvx=b.vx-wvx,rvy=b.vy-wvy;const vn=rvx*nx+rvy*ny;if(vn<0){b.vx-=1.72*vn*nx;b.vy-=1.72*vn*ny;if(-vn>12)S.ev.hit=1}const push=wvx*nx+wvy*ny;if(push>0){b.vx+=nx*push*1.15;b.vy+=ny*push*1.15}hit=1}}return hit}
+/* a ball at rest still gets knocked by blades and gates that sweep into it (no stroke added) */
+function gfRestPush(S,dt){const H=S.H;if(!(H.mill||H.slide))return;const b=S.ball;for(let i=0;i<6;i++){S.t+=dt/6;if(gfCollide(S,b,1)&&Math.hypot(b.vx,b.vy)>.5){S.state='roll';S.trail=[];S.ev.hit=1;return}}S.t-=dt}
 function gfStep(S,dt){const H=S.H,b=S.ball;S.t+=dt;const sp=Math.hypot(b.vx,b.vy);const sand=(H.sand||[]).some(r=>gfIn(r,b.x,b.y)),ice=(H.ice||[]).some(r=>gfIn(r,b.x,b.y));
   if(sp>0){const dec=sand?(60+sp*2.2):ice?(2.4+sp*.07):(13+sp*.42);const ns=Math.max(0,sp-dec*dt);b.vx*=ns/sp;b.vy*=ns/sp;if(ns<.4&&!S.onSlope){b.vx=b.vy=0}}
   S.onSlope=0;for(const p of(H.slope||[]))if(gfIn(p,b.x,b.y)){b.vx+=p[4]*dt;b.vy+=p[5]*dt;S.onSlope=1}
   for(const p of(H.boost||[]))if(gfIn(p,b.x,b.y)){b.vx+=(p[4]-b.vx)*Math.min(1,dt*6);b.vy+=(p[5]-b.vy)*Math.min(1,dt*6)}
   if(S.pcd>0)S.pcd-=dt;else for(const q of(H.portal||[])){if(Math.hypot(b.x-q[0],b.y-q[1])<1.9){b.x=q[2];b.y=q[3];S.pcd=.5;S.fx.push({k:'warp',x:q[0],y:q[1],t:0},{k:'warp',x:q[2],y:q[3],t:0});S.ev.warp=1;break}}
   b.x+=b.vx*dt;b.y+=b.vy*dt;
-  for(const s of gfSegs(H,S.t)){const[x1,y1,x2,y2]=s;const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1e-9;let t=((b.x-x1)*dx+(b.y-y1)*dy)/l2;t=Math.max(0,Math.min(1,t));const px=x1+dx*t,py=y1+dy*t;let nx=b.x-px,ny=b.y-py;const d=Math.hypot(nx,ny);
-    if(d<GF_R&&d>1e-6){nx/=d;ny/=d;b.x=px+nx*GF_R;b.y=py+ny*GF_R;let wvx=0,wvy=0;if(s[4]&&s[4]!=='s'){const m=s[4],rr=Math.hypot(px-m.x,py-m.y),an=s[5];wvx=-Math.sin(an)*m.spd*rr;wvy=Math.cos(an)*m.spd*rr}else if(s[4]==='s')wvy=s[5];
-      const rvx=b.vx-wvx,rvy=b.vy-wvy;const vn=rvx*nx+rvy*ny;if(vn<0){b.vx-=1.72*vn*nx;b.vy-=1.72*vn*ny;if(-vn>12)S.ev.hit=1}const push=wvx*nx+wvy*ny;if(push>0){b.vx+=nx*push*1.1;b.vy+=ny*push*1.1}}}
+  gfCollide(S,b);
   for(const q of(H.bump||[])){const dx=b.x-q[0],dy=b.y-q[1],d=Math.hypot(dx,dy)||1e-6;if(d<q[2]+GF_R){const nx=dx/d,ny=dy/d;b.x=q[0]+nx*(q[2]+GF_R);b.y=q[1]+ny*(q[2]+GF_R);const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=2.15*vn*nx;b.vy-=2.15*vn*ny;const s2=Math.hypot(b.vx,b.vy)||1;if(s2<26){b.vx*=26/s2;b.vy*=26/s2}S.flash['b'+q[0]+q[1]]=1;S.ev.bump=1}}}
   const cd=Math.hypot(b.x-H.cup[0],b.y-H.cup[1]),cs=Math.hypot(b.vx,b.vy);if(cd<GF_CUP){if(cs<48){S.state='sink';b.vx=b.vy=0;return}const nx=(b.x-H.cup[0])/cd,ny=(b.y-H.cup[1])/cd;b.vx+=-ny*6;b.vy+=nx*6;S.ev.lip=1}
   else if(cd<3&&cs<30){b.vx+=(H.cup[0]-b.x)*dt*4;b.vy+=(H.cup[1]-b.y)*dt*4}
@@ -23509,7 +23516,7 @@ const scClampGF=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* a game: a list of map ids played in order */
 function gfNew(ids,opt){const S={ids,hi:0,cards:[],ball:{x:0,y:0,vx:0,vy:0},state:'aim',t:0,strokes:0,last:[0,0],trail:[],fx:[],flash:{},ev:{},aim:{a:0,p:.5},drag:null,ghosts:{},opt:opt||{},msg:'',msgT:0};gfLoad(S,0);return S}
 function gfLoad(S,i){S.hi=i;S.H=GF_MAPS[S.ids[i]];const H=S.H;S.ball={x:H.tee[0],y:H.tee[1],vx:0,vy:0};S.last=[...H.tee];S.strokes=0;S.state='aim';S.trail=[];S.fx=[];S.pcd=0;S.done=0;S.sink=0;S.aim.a=Math.atan2(H.cup[1]-H.tee[1],H.cup[0]-H.tee[0]);S.aim.p=.45;S.deco=null}
-function gfTick(S,dt){if(S.state==='roll'){for(let i=0;i<8;i++){gfStep(S,dt/8);if(S.state!=='roll')break}if(S.state==='roll'&&Math.hypot(S.ball.vx,S.ball.vy)<.4&&!S.onSlope){S.state='aim';if(S.strokes>=10){S.state='sink';S.picked=1}}}else S.t+=dt;
+function gfTick(S,dt){if(S.state==='roll'){for(let i=0;i<8;i++){gfStep(S,dt/8);if(S.state!=='roll')break}if(S.state==='roll'&&Math.hypot(S.ball.vx,S.ball.vy)<.4&&!S.onSlope){S.state='aim';if(S.strokes>=10){S.state='sink';S.picked=1}}}else if(S.state==='aim'&&S.H){gfRestPush(S,dt);if(S.state==='aim')S.t+=dt;else S.drag=null}else S.t+=dt;
   if(S.state==='sink'&&!S.done){S.done=1;S.sinkT=0}if(S.done){S.sinkT+=dt;S.sink=Math.min(1,S.sinkT*3);const b=S.ball;b.x+=(S.H.cup[0]-b.x)*.3;b.y+=(S.H.cup[1]-b.y)*.3}
   for(const f of S.fx)f.t+=dt;S.fx=S.fx.filter(f=>f.t<.9);for(const k in S.flash){S.flash[k]=Math.max(0,S.flash[k]-dt*4);if(!S.flash[k])delete S.flash[k]}}
 /* ---------- drawing ---------- */
