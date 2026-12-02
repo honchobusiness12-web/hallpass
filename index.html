@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796224578">
+<meta name="hp-build" content="1796225660">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -8639,6 +8639,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "15.8", "d": "2026-12-02", "t": "Football: new cameras, catches and replays", "b": "Every side of the ball now has its own fixed camera. On offense the view changes with the play you call: lower and tighter for runs, higher and wider for passes so you can see the routes. On defense the camera now sits behind your defense looking into the offense, set by where you play: low for the line, higher for linebackers and a tall view for corners and safeties that keeps the whole route tree and your player on screen. You can pick Standard, Close or Wide in Settings. Receivers now track the ball with their eyes and hands together, go up to high-point high throws and lay out for balls just out of reach, then pull the catch in and tuck it. Ball carriers lean into their acceleration and cover the ball with both hands in traffic. Big-play replays add a third angle, a reverse view from field level, with an angle counter, a quarter-speed marker and a highlight banner naming the play and the player."},
  {"v": "15.7", "d": "2026-12-02", "t": "Football: create your player, new team hub and TV look", "b": "Create your own player in football: pick his position and style, then build his look with skin tone, build, hair, beard, eye black, visor, facemask, sleeves and gloves. He joins your roster as a starter and you see him on the field. Every player now has a player card with ratings, season stats, career totals and year-by-year history, and simmed games count toward stats too. The team page fits on one screen with a live stadium matchup, your player, standings, the season schedule and a league score ticker. Play calling now happens on a coach's chalkboard, games carry a TV network look, and the players on the field have more detailed uniforms and helmets."},
  {"v": "15.6", "d": "2026-12-02", "t": "Golf obstacles reworked", "b": "Every golf hole with moving obstacles has been rebuilt so there's room to get past. The Windmill and Ice Mill have shorter, slower blades with open lanes on both sides. Stone Gate, Crusher and Laser Gates have wider openings and smaller, slower gates. Furnace Blades and Final Boss have smaller blades and more room around the lava. Windmill hubs now have a hitbox that matches their size, so the ball can't clip into the middle. The obstacles are animated too: blades blur as they spin, leave swoosh trails and cast a turning shadow, and each world has its own hub (a mill house with a roof and door, an ice crystal, a steel gear and a neon ring). Gates slide on pistons from the walls, with hazard stripes, a motion trail and a light that blinks while they move."},
  {"v": "15.5", "d": "2026-12-02", "t": "Golf comes alive", "b": "Golf has a lot more animation. Each hole opens with a camera sweep from the flag back to your ball. Your putter pulls back and swings through, and the aim line shows where your first bounce will go. The ball rolls with visible spin and squashes when it hits things. Walls throw sparks and shake the screen, bumpers pulse with a BOING, sand kicks up dust, ice sparkles, water splashes droplets and lava spits embers. The ball spirals into the cup, birdies and holes in one burst into confetti, and hole banners pop in. Every world has its own life: trees sway, butterflies and cloud shadows drift across Greenway Park, tumbleweeds roll through Dune Canyon, snow falls on Frostbite Peaks, embers rise in Magma Works and stars twinkle over Neon Arcade. The hitboxes are much better too: the ball now bounces off the edge of each rail instead of sinking halfway into it, it can't slip through anything at high speed, and slow putts that catch the rim drop in."},
@@ -10298,7 +10299,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796224578';
+const BUILD='1796225660';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -22885,6 +22886,85 @@ function fbSimBox(g){const F=FBS();if(!F||!F.roster)return;g.stats.pl=g.stats.pl
   D.forEach((p,i)=>{g.dpl[p.id]={tk:Math.round(tot*dw[i]/ds),sk:0,int:0}});const sk=fbR()<.75?R(1,4):0;for(let i=0;i<sk;i++){const c=D.filter(p=>p.pos!=='DB');const p=c[Math.floor(fbR()*c.length)];if(p)g.dpl[p.id].sk++}
   const di=fbR()<.5?R(1,2):0;for(let i=0;i<di;i++){const c=D.filter(p=>p.pos!=='DL');const p=c[Math.floor(fbR()*c.length)];if(p)g.dpl[p.id].int++}}
 {const _e=fbEndGame;fbEndGame=function(g){try{if(g&&!g.over&&(g.sim||g.po)&&g.stats&&g.score)fbSimBox(g)}catch(e){console.error(e)}return _e.apply(this,arguments)}}
+
+/* ===== Football 7: catching and running animation, fixed camera views, multi-angle replays ===== */
+/* ---------- animation layer on top of the pose ---------- */
+function fbRotJ(J,o,dx,dy,th){if(!th)return;const c=Math.cos(th),sn=Math.sin(th);for(const k in J){if(k==='f'||k==='s')continue;const p=J[k];const vx=p[0]-o.x,vy=p[1]-o.y,vz=p[2];const vd=vx*dx+vy*dy;const px=vx-dx*vd,py=vy-dy*vd;const nd=vd*c+vz*sn,nz=-vd*sn+vz*c;J[k]=[o.x+px+dx*nd,o.y+py+dy*nd,Math.max(.05,nz)]}}
+function fbArmTo(J,sg,T,maxR){const S=sg>0?J.shL:J.shR;let dx=T[0]-S[0],dy=T[1]-S[1],dz=T[2]-S[2];const d=Math.hypot(dx,dy,dz)||1;if(d>maxR){dx*=maxR/d;dy*=maxR/d;dz*=maxR/d}const tg=[S[0]+dx,S[1]+dy,S[2]+dz];const [el,hd]=fbIK(S,tg,.33,.32,fbV3s(FBZ,-1,J.s,sg));if(sg>0){J.le=el;J.lh=hd}else{J.re=el;J.rh=hd}}
+function fbPoseFx(g,o,J,dt){const b=g.ball;if(!b||!J||!J.shL)return;const sp=Math.hypot(o.vx||0,o.vy||0);const live=g.phase==='live'||!!g.replay;const down=o.down||o.down2||o._fv>0;if(down||!live)return;
+  /* the catch: eyes and hands to the ball, high-point it or lay out for it */
+  if(b.st==='air'&&!b.pitch&&b.T&&!(o.dive>0)&&(b.tgt===o||Math.hypot(b.lx-o.x,b.ly-o.y)<2.4)&&b.T-b.t<.72){const rem=Math.max(0,b.T-b.t),w=1-rem/.72;const lz=b.lz||1.4;const d=Math.hypot(b.lx-o.x,b.ly-o.y)||1e-3;const dx=(b.lx-o.x)/d,dy=(b.ly-o.y)/d;
+    let lay=0;if(d>1.05&&rem<.34)lay=Math.min(1.05,(d-1.05)*.75)*Math.min(1,(.34-rem)/.22);fbRotJ(J,o,dx,dy,lay);
+    let up=0;if(lz>1.75&&rem<.34&&!(o.jump>0))up=Math.sin(Math.min(1,(.34-rem)/.3)*Math.PI*.5)*Math.min(.5,(lz-1.55)*.7);if(up)for(const k in J){if(k!=='f'&&k!=='s')J[k][2]+=up}
+    const P=fbVl([b.x,b.y,b.z],[b.lx,b.ly,lz],.35+w*.65);const s=J.s;for(const sg of[1,-1])fbArmTo(J,sg,[P[0]+s[0]*sg*.07,P[1]+s[1]*sg*.07,P[2]-(lz<.9?.05:0)],.64);
+    /* eyes on the ball */const hx=P[0]-J.neck[0],hy=P[1]-J.neck[1],hl=Math.hypot(hx,hy)||1;J.head=[J.head[0]+hx/hl*.04,J.head[1]+hy/hl*.04,J.head[2]];return}
+  /* the first beat after the catch: pull it in, then tuck it away */
+  if(o===g.carrier&&g.catchT!=null&&g.phase==='live'&&!g.replay){const t=g.t-g.catchT;if(t>=0&&t<.5){const k=Math.min(1,t/.5);const chest=fbV3s(J.neck,1,J.f,.22,FBZ,-.24);const tuck=fbV3s(J.neck,1,J.f,.14,FBZ,-.3,J.s,-.12);const T=fbVl(chest,tuck,k*k);fbArmTo(J,-1,T,.6);if(k<.6)fbArmTo(J,1,fbV3s(T,1,J.s,.06),.6)}}
+  /* running: lean into acceleration, and lower the shoulder into contact */
+  const acc=o._psp==null?0:(sp-o._psp)/Math.max(dt,.008);o._psp=sp;o._acc=(o._acc||0)+(fbClamp(acc,-30,30)-(o._acc||0))*Math.min(1,dt*6);
+  if(sp>1.5&&!(o.eng&&!o.free)){const m=[(o.vx||0)/sp,(o.vy||0)/sp];const th=fbClamp(o._acc*.012,-.1,.17)*(o===g.carrier?1.2:1);fbRotJ(J,o,m[0],m[1],th)}
+  if(o===g.carrier&&!o.sa&&!(o.mv&&o.mv.t>0)){let near=9;for(const d of g.on||[]){if(fbIsOff(g,d)===fbIsOff(g,o)||d.down||d.down2)continue;const q=Math.hypot(d.x-o.x,d.y-o.y);if(q<near)near=q}
+    o._cov=(o._cov||0)+(((near<2.3)?1:0)-(o._cov||0))*Math.min(1,dt*10);if(o._cov>.2){const ball=fbV3s(J.neck,1,J.f,.17,FBZ,-.26,J.s,-.1);const T=fbVl(J.lh,fbV3s(ball,1,J.s,.05),o._cov);fbArmTo(J,1,T,.62)}}}
+{const _p=fbPose;fbPose=function(g,o,dt){const J=_p.apply(this,arguments);try{fbPoseFx(g,o,J,dt||0)}catch(e){}return J}}
+/* ---------- the camera: one fixed view per side and per play ---------- */
+const FB_CAMV={
+  run:{tx:1.8,back:11.6,h:6.1,nb:9.6,nh:9.4},pass:{tx:3,back:14.2,h:8.3,nb:10.8,nh:11},screen:{tx:2.4,back:12.6,h:6.9,nb:10,nh:10},
+  line:{tx:2,back:11.8,h:6.8,nb:10.4,nh:9.6},mid:{tx:3,back:15,h:9.2,nb:12.4,nh:11.6},deep:{tx:4,back:21,h:13.2,nb:16,nh:14.5}};
+function fbCamView(g){const o=fbOpt();let v;if(g.side==='def'){const r=(g.ctl&&g.ctl.role)||'';const dp=o.dpos||'LB';const k=r.startsWith('dl')||(!r&&dp==='DL')?'line':r.startsWith('cb')||r.startsWith('s')||(!r&&/CB|S|DB/.test(dp))?'deep':'mid';v=FB_CAMV[k]}
+  else{const kd=g.pl&&g.pl.kind;v=FB_CAMV[kd==='run'||kd==='option'||kd==='qbrun'||kd==='kneel'?'run':kd==='screen'?'screen':'pass']}
+  const narrow=FBV.W<600;const m=o.cam==='close'?.84:o.cam==='wide'?1.22:1;return{tx:v.tx,back:(narrow?v.nb:v.back)*m,h:(narrow?v.nh:v.h)*(o.cam==='wide'?1.3:m)}}
+fbCamDirect=function(g,dt){const c=FBCAM;const b=g.ball;const now=performance.now();let psi=fbBasePsi(g),back=15,h=8.5,tx=60,ty=FBW/2;const L=FB_LOS(g.spot||25);const narrow=FBV.W<600;let lockY=0;
+  if(g.intro&&now<g.intro){const k=1-(g.intro-now)/2800;const e=k*k*(3-2*k);psi=fbBasePsi(g)+2.6*(1-e);back=38-23*e;h=24-15.5*e;c.psi=psi;c.back=back;c.h=h;c.tx=60;c.ty=FBW/2;fbCamPrep();return}
+  if(g.cele&&g.cele.who){const w=g.cele.who;const t=(now-g.cele.at)/1000;psi=fbBasePsi(g)+.4+t*.9;back=8.5;h=4.2;tx=w.x;ty=w.y}
+  else if(g.replay&&g.on){const v=f4RCam(g);psi=v.psi;back=v.back;h=v.h;tx=v.tx;ty=v.ty}
+  else if(g.retr&&g.carrier&&g.on&&!g.spect){const cr=g.carrier;const fw=cr.team==='me'?1:-1;psi=fw>0?0:Math.PI;tx=cr.x+fw*4.5;ty=cr.y;back=narrow?10:13;h=narrow?10:7}
+  else if(g.spect&&g.on){const LS=120-L;const bs=g.carrier?g.carrier.x:b?(b.st==='air'?b.lx:b.x):LS;tx=g.phase==='pre'?LS-(narrow?5:6):Math.min(LS-4,bs-(narrow?5:6));back=narrow?10:13;h=narrow?10.5:8;ty=b?b.y:FBW/2}
+  else if(g.on&&b&&g.spot!=null&&g.phase!=='kick'){const V=fbCamView(g);back=V.back;h=V.h;const def=g.side==='def';const fw=def?1:1;
+    const car=g.carrier&&!(b.by===g.carrier&&g.carrier.role==='qb'&&!g.thrown&&g.carrier.x<=L+.15)?g.carrier:null;
+    if(def){/* behind your defense, looking into the offense's backfield */tx=L-V.tx;lockY=1;
+      const u=g.ctl;if(u&&!car&&g.phase==='live'&&!u.down){tx=Math.max(tx,u.x-back*.42);if(Math.abs(u.y-FBW/2)>FBW*.3){ty=FBW/2+(u.y-FBW/2)*.5;lockY=0}}
+      if(car){tx=car.x-3;ty=car.y;lockY=0;back=Math.min(back,narrow?11:13.5);h=Math.min(h,narrow?10.5:8)}else if(b.st==='air'&&b.T){const k=fbClamp(b.t/b.T,0,1);tx=tx+(Math.max(tx,b.lx-3)-tx)*k;ty=FBW/2+(b.ly-FBW/2)*k;lockY=0}}
+    else{tx=L+V.tx;lockY=1;
+      if(car){tx=car.x+4.5;ty=car.y;lockY=0;back=Math.min(back,narrow?10:12.6);h=Math.min(h,narrow?10:6.8)}else if(b.st==='air'&&b.T){const k=fbClamp(b.t/b.T,0,1);tx=tx+(Math.max(tx,b.lx+3)-tx)*k;ty=FBW/2+(b.ly-FBW/2)*k;lockY=0;if(b.lx-b.sx>24){back+=2.5*k;h+=1.6*k}}}}
+  else if(g.spot!=null&&g.phase!=='kick'){const V=fbCamView(g);tx=L+V.tx;back=V.back;h=V.h;ty=FBW/2}else{tx=c.tx;ty=FBW/2}
+  ty=lockY?FBW/2:FBW/2+(ty-FBW/2)*(g.carrier?(narrow?.95:.85):(narrow?.7:.5));let k=Math.min(1,dt*(g.replay?5:3.2));const dp=((psi-c.psi+Math.PI*3)%(Math.PI*2))-Math.PI;
+  if(g.replay&&g.replay.cut){g.replay.cut=0;c.psi=psi;k=1}else if(Math.abs(dp)>1.2&&!g.cele&&!g.replay&&!(g.intro&&now<g.intro+400)){c.psi=psi;k=1}else c.psi+=dp*Math.min(1,dt*4);
+  c.back+=(back-c.back)*k;c.h+=(h-c.h)*k;c.tx+=(tx-c.tx)*k;c.ty+=(ty-c.ty)*k;
+  if(FBV.shake>0){c.ox=fbRn(-1,1)*FBV.shake;c.oy=fbRn(-1,1)*FBV.shake;FBV.shake*=.86;if(FBV.shake<.3)FBV.shake=0}else{c.ox=c.oy=0}
+  fbCamPrep()};
+/* camera choice in the settings tab */
+{const _h=fbHub;fbHub=function(tab){const r=_h.apply(this,arguments);try{if(FBH.tab==='opts'&&document.querySelector('.fbv')&&!$('#fb7cam')){const host=document.querySelector('.fbv [data-fbsp]');const card=host&&host.closest('.card');if(card){const o=fbOpt();card.insertAdjacentHTML('beforeend',`<div class="setrow" id="fb7cam"><span class="label">Camera</span>${lgChips('data-fbcam',[['auto','Standard'],['close','Close'],['wide','Wide']],o.cam||'auto')}<small class="hint" style="display:block">Each side of the ball gets its own fixed view, set by the play you call and the position you play.</small></div>`);$$('[data-fbcam]').forEach(b=>b.onclick=()=>{fbOpt().cam=b.dataset.v;saveP();fbHub('opts')})}}}catch(e){console.error(e)}return r}}
+/* ---------- replays: skycam, sideline super slo-mo, then the end zone camera on big plays ---------- */
+function fbHL(g){const r=g.res||{};const st=g.carrier||(g.ball&&g.ball.by)||r.who;const p=st&&st.p;const who=p?`#${p.num} ${String(p.n||'').toUpperCase()}`:'';const L=FB_LOS(g.spot||25);const gain=r.x!=null?Math.round(r.x-L):0;
+  let t='BIG PLAY';if(r.kind==='td')t='TOUCHDOWN';else if(r.kind==='dtd')t='DEFENSIVE TOUCHDOWN';else if(r.kind==='safety')t='SAFETY';else if(r.kind==='turnover')t=/Intercept/.test(r.why||'')?'INTERCEPTION':/Fumble/.test(r.why||'')?'FUMBLE':'TURNOVER';else if(r.kind==='sack')t='SACK';else if(r.kind==='inc')t='INCOMPLETE';else if(gain>0)t=`${gain}-YARD GAIN`;else if(gain<0)t=`LOSS OF ${-gain}`;else t='NO GAIN';
+  const big=r.kind==='td'||r.kind==='dtd'||r.kind==='turnover'||r.kind==='safety'||gain>=20;return{t,who,big}}
+{const _k=f4KeepRp;f4KeepRp=function(g){_k.apply(this,arguments);try{if(g.lastRp&&g.lastRp.rec===g.rec)g.lastRp.hl=fbHL(Object.assign({},g,{res:g.res}))}catch(e){}}}
+{const _s=fbStartReplay;fbStartReplay=function(g,opt){_s.apply(this,arguments);const R=g.replay;if(!R)return;try{R.hl=(opt&&opt.manual&&g.lastRp&&g.lastRp.hl)||fbHL(g);if(R.hl&&R.hl.big){R.s2=Math.max(0,R.key-64);R.e2=Math.min(R.n-1,R.key+34)}const T=fbIsOff(g,g.on[R.star]||{})?(g.side==='def'?g.oppT:g.me):(g.side==='def'?g.me:g.oppT);R.hc=(T&&T.c1)||'#d6283b'}catch(e){}}}
+fbReplayStep=function(g,dt){const R=g.replay;const now=performance.now();if(!g.on||!g.ball){g.replay=null;return}if(R.i>1e8){f4REnd(g);return}
+  if(R.wipe){const k=(now-R.wipe.at)/R.wipe.dur;if(k>=.5&&!R.wipe.mid){R.wipe.mid=1;if(R.wipe.fn)R.wipe.fn();if(!g.replay)return}if(k>=1)R.wipe=null;f4RApply(g,R);return}
+  const near=Math.abs(R.i-R.key);const sp=R.pass===0?R.speed:R.pass===1?(near<26?.24:.42):(near<20?.2:.36);R.i+=dt*60*sp;f4RApply(g,R);
+  const cutTo=(p,s)=>{R.wipe={at:now,dur:560,fn:()=>{R.pass=p;R.i=s;R.cut=1;g.trail=[];fbS('whoosh')}}};
+  if(R.pass===0&&R.i>=R.e0)cutTo(1,R.s1);
+  else if(R.pass===1&&R.i>=R.e1){if(R.s2!=null)cutTo(2,R.s2);else R.wipe={at:now,dur:560,fn:()=>f4REnd(g)}}
+  else if(R.pass===2&&R.i>=R.e2)R.wipe={at:now,dur:560,fn:()=>f4REnd(g)}};
+f4RCam=function(g){const R=g.replay,f=R.cur||{bx:60,by:FBW/2};const base=fbBasePsi(g);const fw=g.side==='def'?-1:1;const narrow=FBV.W<600;
+  if(R.pass===0)return{psi:base,back:narrow?16:19,h:narrow?14:12.5,tx:f.bx+fw*7,ty:FBW/2+(f.by-FBW/2)*.55};
+  const o=R.star>=0&&g.on?g.on[R.star]:null;const late=o&&R.i>R.key-18;const tx=late?o.x*.6+f.bx*.4:f.bx,ty=late?o.y*.6+f.by*.4:f.by;
+  if(R.pass===2){/* from the end zone, at field level, looking back up the field at the star */const k=fbClamp((R.i-R.s2)/Math.max(1,R.e2-R.s2),0,1);return{psi:base+Math.PI+(R.side*.35)*(1-k),back:narrow?9.5:10.5-k*2,h:3.3+k*.6,tx:o?o.x:tx,ty:o?o.y:ty}}
+  return{psi:base+R.side*1.22,back:9.5,h:3.2,tx,ty}};
+f4DrawReplayHUD=function(x,g,W,H,now){const R=g.replay;if(!R){const w=g.rwipe;if(w&&now-w.at<w.dur)f4Wipe(x,g,W,H,(now-w.at)/w.dur);else g.rwipe=null;return}
+  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,W,H*.065);x.fillRect(0,H*.935,W,H*.065);
+  const fs=Math.max(11,Math.min(16,W*.022));x.font=F4UI.f(900,fs,1);const lab='INSTANT REPLAY';const tw=x.measureText(lab).width;const X=14,Y=H*.065+10,h=fs*1.9;x.fillStyle='#d6283b';f4Skew(x,X,Y,tw+fs*2.6,h,h*.15);x.fill();
+  x.fillStyle=Math.floor(now/450)%2?'#fff':'rgba(255,255,255,.35)';x.beginPath();x.arc(X+fs*.9,Y+h/2,fs*.32,0,7);x.fill();x.fillStyle='#fff';x.textAlign='left';x.textBaseline='middle';x.fillText(lab,X+fs*1.55,Y+h/2+1);
+  const cam=R.pass===0?'SKYCAM':R.pass===1?'SIDELINE · SUPER SLO-MO':'REVERSE ANGLE · FIELD LEVEL';x.font=F4UI.f(800,fs*.72);x.fillStyle='rgba(8,12,24,.85)';const cw=x.measureText(cam).width+fs*1.4;f4Skew(x,X+fs*.4,Y+h,cw,h*.7,h*.1);x.fill();x.fillStyle='rgba(255,255,255,.9)';x.fillText(cam,X+fs*1.1,Y+h*1.35+1);
+  /* angle dots */const np=R.s2!=null?3:2;for(let i=0;i<np;i++){x.fillStyle=i===R.pass?'#ffd84a':'rgba(255,255,255,.3)';x.beginPath();x.arc(X+cw+fs*1.4+i*fs*.9,Y+h*1.35,fs*.22,0,7);x.fill()}
+  /* slow-mo marker */if(R.pass>0&&Math.abs(R.i-R.key)<(R.pass===1?26:20)){x.textAlign='right';x.font=F4UI.f(900,fs*.8,1);x.fillStyle='rgba(255,255,255,.85)';x.fillText('▶ ¼ SPEED',W-16,H*.065+h*.6)}
+  /* highlight banner */const hl=R.hl;if(hl&&R.pass>0){const age=Math.min(1,(R.i-(R.pass===1?R.s1:R.s2))/24);const bf=Math.max(14,Math.min(26,W*.034));x.font=F4UI.f(900,bf,1);const t1=hl.t;const w1=x.measureText(t1).width;x.font=F4UI.f(800,bf*.55);const w2=hl.who?x.measureText(hl.who).width:0;
+    const bw=Math.max(w1,w2)+bf*2.2,bh=hl.who?bf*2.5:bf*1.7;const bx=14-(1-age)*(bw+20),by=H*.935-bh-12;x.fillStyle='rgba(8,12,24,.86)';f4Skew(x,bx,by,bw,bh,bh*.12);x.fill();x.fillStyle=R.hc||'#d6283b';f4Skew(x,bx,by,bf*.45,bh,bh*.12);x.fill();
+    x.textAlign='left';x.textBaseline='middle';x.fillStyle='#fff';x.font=F4UI.f(900,bf,1);x.fillText(t1,bx+bf*.95,by+(hl.who?bf*.9:bh/2)+1);if(hl.who){x.font=F4UI.f(800,bf*.55);x.fillStyle='#ffd84a';x.fillText(hl.who,bx+bf*.95,by+bf*1.85)}}
+  const s=R.pass===0?R.s0:R.pass===1?R.s1:R.s2,e=R.pass===0?R.e0:R.pass===1?R.e1:R.e2;const k=fbClamp((R.i-s)/Math.max(1,e-s),0,1);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(16,H*.935+H*.03,W-32,3);x.fillStyle='#ffd84a';x.fillRect(16,H*.935+H*.03,(W-32)*k,3);
+  x.textAlign='right';x.textBaseline='middle';x.font=F4UI.f(700,Math.max(10,fs*.75));x.fillStyle='rgba(255,255,255,.75)';x.fillText('Tap to skip',W-16,H*.935+H*.017+2);x.textBaseline='alphabetic';
+  if(R.wipe)f4Wipe(x,g,W,H,(now-R.wipe.at)/R.wipe.dur)};
 
 /* ============ PLAYER CARDS, REBUILT ============
    Trading-card style: a tier frame (Starter silver, All-Star gold, Legend holo foil, Icon prismatic),
