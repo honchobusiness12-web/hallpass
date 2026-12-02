@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796225660">
+<meta name="hp-build" content="1796227317">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -5591,6 +5591,18 @@ body.gamefs .gfgame .gfbelow{display:none}
 .fb3call .cbtn,.fb3call button.cbtn{font-family:inherit;background:transparent;border:2px solid rgba(245,243,232,.4);color:#f5f3e8}.fb3call .cbtn.on{background:#f5f3e8;color:#1f4a32}
 .fb3call .f4you{color:#ffe08a}
 .fb3call kbd{background:rgba(245,243,232,.15);color:#f5f3e8}
+/* ===== position grades ===== */
+.fbpg{display:flex;gap:14px;align-items:center;margin:12px 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:left}
+.fbpg-l{flex:none;width:74px;height:74px;border-radius:14px;background:var(--c);color:#0b1020;display:flex;flex-direction:column;align-items:center;justify-content:center}.fbpg-l b{font-size:30px;line-height:1}.fbpg-l small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.fbpg-r{display:flex;flex-direction:column;gap:6px;min-width:0}.fbpg-r>div{display:flex;flex-wrap:wrap;gap:6px}.fbpg-r>div span{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07);font-size:12.5px}.fbpg-r>div small{opacity:.5;margin-left:2px}
+.fbpg-grow{margin:2px 0 0;font-size:13px;color:#ffd25a}
+/* ===== online play clock ===== */
+.fboc-t{position:relative;display:flex;align-items:center;justify-content:flex-end;height:22px;margin:-4px 0 10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.fboc-t i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3ddc84,#5ee0ff);transition:width .2s linear}.fboc-t.low i{background:linear-gradient(90deg,#ff5f6d,#ffa23a)}
+.fboc-t span{position:relative;font-size:11.5px;font-weight:800;padding:0 10px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.fboc-st{display:inline-block;margin:2px 0 4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,180,58,.15);color:#ffd25a}.fboc-st.in{background:rgba(61,220,132,.16);color:#3ddc84}
+.fboc-wait h2{margin:4px 0}
+.fb3call [data-f4op]:disabled{opacity:.35;cursor:not-allowed}
 
 </style>
 
@@ -8639,6 +8651,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "15.9", "d": "2026-12-02", "t": "Football: position grades and online play calling", "b": "Every position you play now gets graded after each snap, with a TV-style grade chip that says what you did: a completion or an interception at quarterback, separation, catches and yards after contact for runners and receivers, clean pockets, pressures and pancake blocks on the line, and sacks, run stops, broken-up passes and coverage on defense. After every game you get an overall grade and a grade for each position you played, and your created player grows his rating from good games at his position. Online, both teams now call a play before every snap. The offense picks from the full playbook and the defense picks a coverage, each with a 15-second play clock, and if time runs out the coach makes the call. While your opponent has the ball, your camera now sits behind your own defense with the same fixed view as offline, set by the position you play."},
  {"v": "15.8", "d": "2026-12-02", "t": "Football: new cameras, catches and replays", "b": "Every side of the ball now has its own fixed camera. On offense the view changes with the play you call: lower and tighter for runs, higher and wider for passes so you can see the routes. On defense the camera now sits behind your defense looking into the offense, set by where you play: low for the line, higher for linebackers and a tall view for corners and safeties that keeps the whole route tree and your player on screen. You can pick Standard, Close or Wide in Settings. Receivers now track the ball with their eyes and hands together, go up to high-point high throws and lay out for balls just out of reach, then pull the catch in and tuck it. Ball carriers lean into their acceleration and cover the ball with both hands in traffic. Big-play replays add a third angle, a reverse view from field level, with an angle counter, a quarter-speed marker and a highlight banner naming the play and the player."},
  {"v": "15.7", "d": "2026-12-02", "t": "Football: create your player, new team hub and TV look", "b": "Create your own player in football: pick his position and style, then build his look with skin tone, build, hair, beard, eye black, visor, facemask, sleeves and gloves. He joins your roster as a starter and you see him on the field. Every player now has a player card with ratings, season stats, career totals and year-by-year history, and simmed games count toward stats too. The team page fits on one screen with a live stadium matchup, your player, standings, the season schedule and a league score ticker. Play calling now happens on a coach's chalkboard, games carry a TV network look, and the players on the field have more detailed uniforms and helmets."},
  {"v": "15.6", "d": "2026-12-02", "t": "Golf obstacles reworked", "b": "Every golf hole with moving obstacles has been rebuilt so there's room to get past. The Windmill and Ice Mill have shorter, slower blades with open lanes on both sides. Stone Gate, Crusher and Laser Gates have wider openings and smaller, slower gates. Furnace Blades and Final Boss have smaller blades and more room around the lava. Windmill hubs now have a hitbox that matches their size, so the ball can't clip into the middle. The obstacles are animated too: blades blur as they spin, leave swoosh trails and cast a turning shadow, and each world has its own hub (a mill house with a roof and door, an ice crystal, a steel gear and a neon ring). Gates slide on pistons from the walls, with hazard stripes, a motion trail and a light that blinks while they move."},
@@ -10299,7 +10312,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796225660';
+const BUILD='1796227317';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -22965,6 +22978,80 @@ f4DrawReplayHUD=function(x,g,W,H,now){const R=g.replay;if(!R){const w=g.rwipe;if
   const s=R.pass===0?R.s0:R.pass===1?R.s1:R.s2,e=R.pass===0?R.e0:R.pass===1?R.e1:R.e2;const k=fbClamp((R.i-s)/Math.max(1,e-s),0,1);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(16,H*.935+H*.03,W-32,3);x.fillStyle='#ffd84a';x.fillRect(16,H*.935+H*.03,(W-32)*k,3);
   x.textAlign='right';x.textBaseline='middle';x.font=F4UI.f(700,Math.max(10,fs*.75));x.fillStyle='rgba(255,255,255,.75)';x.fillText('Tap to skip',W-16,H*.935+H*.017+2);x.textBaseline='alphabetic';
   if(R.wipe)f4Wipe(x,g,W,H,(now-R.wipe.at)/R.wipe.dur)};
+
+/* ===== Football 8: a grade for every position, your player grows, online play calling ===== */
+const FB_PGN={qb:'QB',rb:'RB',fb:'RB',wr:'WR',te:'TE',ol:'OL',dl:'DL',lb:'LB',cb:'CB',nb:'CB',db:'CB',s:'S'};
+function fbPGPos(o){if(!o||!o.role)return'';const r=o.role;for(const k of['qb','rb','fb','wr','te','ol','dl','lb','cb','nb','db'])if(r.startsWith(k))return FB_PGN[k];return r[0]==='s'?'S':''}
+function fbPGLetter(v){return v>=90?'A+':v>=85?'A':v>=80?'A-':v>=77?'B+':v>=73?'B':v>=70?'B-':v>=67?'C+':v>=63?'C':v>=60?'C-':v>=55?'D':'F'}
+function fbPGSnap(g,o){const s=o&&o.p?(g.stats.pl&&g.stats.pl[o.p.id]):null;const d=o&&o.p&&g.dpl?g.dpl[o.p.id]:null;return Object.assign({},s||{},d?{tk:d.tk||0,sk:d.sk||0,dint:d.int||0}:{})}
+/* at the snap: remember who you are */
+{const _s=fbSnap;fbSnap=function(g){const was=g&&g.phase;const r=_s.apply(this,arguments);try{if(g&&was==='pre'&&g.phase==='live'&&!g.spect&&g.on){const def=g.side==='def';const qb=g.on.find(o=>o.role==='qb');const who=def?g.ctl:(g.um==='qb'||!g.ctl?qb:g.ctl);const pos=fbPGPos(who);
+    g.pg=pos?{who,pos,def,L:FB_LOS(g.spot),s0:fbPGSnap(g,who),minQB:99,press:0,thrown:0,tgt:0,sep:null,pan:0}:null}}catch(e){g.pg=null}return r}}
+/* during the play: pressure, separation, pancakes */
+function fbPGTrack(g){const P=g.pg;if(!P||g.phase!=='live'||!g.on||g.replay)return;const w=P.who;const b=g.ball;const qb=g.on.find(o=>o.role==='qb');
+  if(qb&&b&&b.by===qb&&!g.thrown){if(P.pos==='DL'||P.pos==='LB'||P.def){const d=Math.hypot(w.x-qb.x,w.y-qb.y);if(d<P.minQB)P.minQB=d}if(!P.def){for(const d of g.on)if(d.team!==qb.team&&!d.down&&Math.hypot(d.x-qb.x,d.y-qb.y)<1.4){P.press=1;break}}}
+  if(g.thrown&&!P.thrown){P.thrown=1;P.tgt=b&&b.tgt===w?1:0;if(P.tgt&&typeof fbOpenness==='function'){try{P.sep=fbOpenness(g,w)}catch(e){}}
+    if(P.def&&b&&b.tgt){P.cover=Math.hypot(w.x-b.tgt.x,w.y-b.tgt.y)<2.2?1:0}}
+  if(P.pos==='OL'&&w.eng&&(w.eng.down2||w.eng.down)&&!P.pan){P.pan=1}}
+{const _d=fbDraw;fbDraw=function(g){const r=_d.apply(this,arguments);try{fbPGTrack(g);fbPGDraw(g)}catch(e){}return r}}
+/* when the play ends: grade it */
+function fbPGGrade(g){const P=g.pg;if(!P||P.done)return;P.done=1;const r=g.res||{};const w=P.who;const a=fbPGSnap(g,w),b=P.s0;const d=k=>(a[k]||0)-(b[k]||0);const gain=r.x!=null?r.x-P.L:0;const sack=r.kind==='sack'||/sack/i.test(r.why||'');const td=r.kind==='td',turn=r.kind==='turnover',inc=r.kind==='inc';
+  let v=62,t='';const say=(x,s)=>{v+=x;if(s&&(!t||Math.abs(x)>=10))t=s};
+  switch(P.pos){
+    case'QB':{if(d('pc'))say(14+Math.min(18,d('py')*.7),'Completion');if(inc&&d('pa'))say(-8,'Incomplete');if(d('ptd'))say(22,'Touchdown pass');if(d('int'))say(-42,'Interception');if(sack&&!P.def)say(-16,'Sacked');if(d('car'))say(Math.max(-8,Math.min(20,d('ru')*.9)),d('ru')>=10?'Big run':'');if(d('rutd'))say(18,'Ran it in');break}
+    case'RB':case'WR':case'TE':{const y=d('ry')+d('ru');if(d('rec'))say(12+Math.min(22,y*1.1),y>=15?'Big catch':'Catch');else if(d('car'))say(Math.max(-12,Math.min(24,(d('ru')-3)*2.2)),d('ru')>=8?'Chunk run':d('ru')<=0?'Stuffed':'');
+      if(d('rtd')||d('rutd'))say(20,'Touchdown');if(P.tgt&&inc)say(P.sep!=null&&P.sep<1?-2:-10,P.sep!=null&&P.sep<1?'Covered':'Missed chance');if(P.sep!=null&&P.sep>2.5)say(6,'Got open');if(!P.tgt&&!d('car')&&!d('rec')){if(P.thrown&&!inc)say(4,'Good route');else if(!P.thrown&&gain>=4)say(8,'Good block')}if(turn&&g.carrier===w)say(-30,'Fumble');break}
+    case'OL':{v=70;if(sack)say(-30,'Allowed a sack');else if(P.press)say(-10,'Pressure');else if(P.thrown)say(6,'Clean pocket');if(!P.thrown&&gain>=4)say(8,'Opened a hole');if(!P.thrown&&gain<=0)say(-8,'Run stuffed');if(P.pan)say(16,'Pancake block');break}
+    default:{/* defense */v=P.pos==='DL'?56:62;if(d('sk'))say(40,'Sack');if(d('dint'))say(40,'Interception');if(d('tk'))say(gain<=2?24:12,gain<0?'Tackle for loss':gain<=2?'Run stop':'Tackle');
+      if(P.pos==='DL'&&!d('sk')&&P.minQB<1.7)say(14,'QB pressure');if(P.pos==='LB'&&!d('tk')&&!P.thrown&&gain>=6)say(-10,'Missed the fill');
+      if(P.def&&P.cover&&inc)say(18,'Pass broken up');if(P.def&&P.cover&&!inc&&!turn&&P.thrown)say(td?-24:-12,td?'Gave up a TD':'Allowed a catch');if(turn&&!d('dint'))say(8,'Takeaway');if(td&&!P.cover)say(-6,'');if(!t&&inc&&P.thrown)say(4,'Good coverage');if(!t&&gain<=3)say(4,'Did his job')}}
+  v=fbClamp(Math.round(v),20,99);const L=fbPGLetter(v);g.pgs=g.pgs||[];g.pgs.push({v,pos:P.pos});g.pgLast={L,v,t:t||'Solid',pos:P.pos,at:performance.now()}}
+{const _a=fbResolve;fbResolve=function(g){const r=_a.apply(this,arguments);try{if(g.pg)fbPGGrade(g)}catch(e){}return r}}
+{const _a=fbResolveDef;fbResolveDef=function(g){const r=_a.apply(this,arguments);try{if(g.pg)fbPGGrade(g)}catch(e){}return r}}
+function fbPGDraw(g){const G=g.pgLast;if(!G||g.replay)return;const age=(performance.now()-G.at)/1000;if(age>3.2)return;const cv=$('#fbCanvas');if(!cv)return;const x=cv.getContext('2d');const W=FBV.W;const dpr=cv.width/W;
+  const k=Math.min(1,age/.25)*Math.min(1,(3.2-age)/.35);x.save();x.setTransform(dpr,0,0,dpr,0,0);x.globalAlpha=k;const col=G.v>=80?'#3ddc84':G.v>=67?'#ffd25a':G.v>=55?'#ffa23a':'#ff5f6d';
+  x.font='800 10px Inter,system-ui,sans-serif';const lab=`${G.pos} GRADE`;const t=G.t.toUpperCase();const tw=Math.max(x.measureText(lab).width,(x.font='700 10px Inter,system-ui,sans-serif',x.measureText(t).width));const w=tw+66,h=40,X=W-w-12,Y=40+(1-Math.min(1,age/.25))*-8;
+  x.fillStyle='rgba(8,12,24,.82)';fbRRx(x,X,Y,w,h,8);x.fill();x.fillStyle=col;fbRRx(x,X+5,Y+5,38,30,6);x.fill();x.fillStyle='#0b1020';x.font='900 17px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(G.L,X+24,Y+21);
+  x.textAlign='left';x.fillStyle='rgba(255,255,255,.6)';x.font='800 10px Inter,system-ui,sans-serif';x.fillText(lab,X+52,Y+14);x.fillStyle='#fff';x.font='700 10px Inter,system-ui,sans-serif';x.fillText(t,X+52,Y+28);x.restore()}
+/* the end of the game: your grade, and your player grows from it */
+function fbPGSum(g){const L=g.pgs||[];if(!L.length)return null;const by={};for(const p of L)(by[p.pos]=by[p.pos]||[]).push(p.v);const avg=Math.round(L.reduce((a,p)=>a+p.v,0)/L.length);return{avg,L:fbPGLetter(avg),n:L.length,by:Object.entries(by).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length),v.length])}}
+{const _e=fbEndGame;fbEndGame=function(g){const live=g&&!g.over;const r=_e.apply(this,arguments);try{if(!live)return r;const S=fbPGSum(g);if(!S)return r;let grow='';
+    if(!g.online&&!g.forfeit){const F=FBS();const mp=F&&F.roster&&F.roster.find(p=>p.mp);const m=fbMP();const mine=S.by.find(b=>b[0]===(m&&m.pos)||(m&&m.pos==='DB'&&(b[0]==='CB'||b[0]==='S')));
+      if(mp&&mine&&mine[2]>=2){const inc=+fbClamp((mine[1]-58)/40*.14,0,.14).toFixed(2);const before=mp.st;mp.st=Math.min(mp.pot||5,+(mp.st+inc).toFixed(2));const gained=+(mp.st-before).toFixed(2);saveP();const o=x=>Math.round(Math.max(40,Math.min(99,52+x*9)));
+        grow=gained>0?`<p class="fbpg-grow">⭐ ${esc(m.n)} grew from this game: ${o(before)} → <b>${o(mp.st)}</b> OVR</p>`:mp.st>=(mp.pot||5)?`<p class="fbpg-grow">⭐ ${esc(m.n)} is at his potential. Train him in the Roster tab.</p>`:`<p class="fbpg-grow">Grade a C or better at ${m.pos} to grow ${esc(m.n)}.</p>`}}
+    const card=document.querySelector('.stend');if(card&&!card.querySelector('.fbpg')){const html=`<div class="fbpg"><div class="fbpg-l" style="--c:${S.avg>=80?'#3ddc84':S.avg>=67?'#ffd25a':S.avg>=55?'#ffa23a':'#ff5f6d'}"><b>${S.L}</b><small>Your grade</small></div><div class="fbpg-r"><span class="label">By position · ${S.n} plays</span><div>${S.by.map(([p,v,n])=>`<span><b>${p}</b> ${fbPGLetter(v)} <small>${n}</small></span>`).join('')}</div>${grow}</div></div>`;const h=card.querySelector('.stfinal');h?h.insertAdjacentHTML('afterend',html):card.insertAdjacentHTML('beforeend',html)}}catch(e){console.error(e)}return r}}
+/* ---------- online: both sides call a play before every snap ---------- */
+const FBOC_T=15000;
+function fbOCTimer(g,end,onEnd,host){const el=document.createElement('div');el.className='fboc-t';el.innerHTML='<i></i><span></span>';(host||document.querySelector('#fbOv .fb3call')||document.querySelector('#fbOv'))?.prepend(el);
+  const tick=()=>{if(!el.isConnected)return;const left=Math.max(0,end-Date.now());el.firstChild.style.width=(left/FBOC_T*100)+'%';el.lastChild.textContent=`${Math.ceil(left/1000)}s to call it`;el.classList.toggle('low',left<5000);if(left<=0){onEnd&&onEnd();return}setTimeout(tick,200)};tick()}
+{const _c=fbCallOff;fbCallOff=function(g){const r=_c.apply(this,arguments);try{if(g&&g.online&&g.ocEnd&&g.phase==='call'){const box=document.querySelector('#fbOv .fb3call');if(box&&!box.querySelector('.fboc-t')){fbOCTimer(g,g.ocEnd,()=>{if(FG===g&&g.phase==='call'&&!g.called)fbCallPick(g,'coach')},box);
+      const h=box.querySelector('.fb3ch .label');if(h&&!box.querySelector('.fboc-st'))h.insertAdjacentHTML('afterend',`<span class="fboc-st ${g.rdc?'in':''}">${g.rdc?'Their defense is set':'Their defense is calling…'}</span>`)}
+    box&&box.querySelectorAll('[data-f4op]').forEach(b=>{if(b.dataset.f4op!=='QB')b.disabled=true;b.title='Online you play quarterback'})}}catch(e){}return r}}
+{const _n=fbNextPlay;fbNextPlay=function(g){try{if(g&&g.online&&!g.over&&FG===g&&!g.spect){const need4=g.down===4&&!g.go4&&!g.twoPt;
+    if(!need4&&!g.called){g.rdc=null;g.ocEnd=Date.now()+FBOC_T;fbOnSend('pre',{x:'call',down:g.down,togo:g.togo,spot:g.spot,q:g.q,clock:g.clock,two:g.twoPt?1:0,end:FBOC_T});g.side=null;g.poss='me';g.ctl=null;return fbCallOff(g)}
+    if(!need4&&g.called&&!g.rdc&&g.ocEnd&&Date.now()<g.ocEnd+3000){g.phase='wait';fbOverlay(g,`<div class="fbmsg fbsmall fboc-wait"><span class="label">Play called · online</span><h2>Waiting for their defense…</h2><p class="hint">The snap comes as soon as they lock in.</p></div>`);
+      const wait=()=>{if(FG!==g||g.over)return;if(g.rdc||Date.now()>=g.ocEnd+3000){g.ocEnd=0;fbOverlayClose();_n.call(this,g)}else setTimeout(wait,150)};setTimeout(wait,150);return}
+    g.ocEnd=0}}catch(e){console.error(e)}return _n.apply(this,arguments)}}
+{const _p=f4PickDef;f4PickDef=function(g,P){if(g&&g.online&&!g.spect&&g.rdc&&FB4_DC[g.rdc]){const D=FB4_DC[g.rdc];g.rdc=null;return D}return _p.apply(this,arguments)}}
+function fbOnDefCall(g,m){if(!g.spect||g.over)return;g.down=m.down;g.togo=m.togo;g.spot=m.spot;g.twoPt=!!m.two;g.on=null;g.ball=null;g.carrier=null;g.phase='wait';const o=fbOpt();const pos=o.dpos||'LB';g.ctlRole=g.ctlRole||(pos==='DL'?'dl1':pos==='CB'?'cb0':pos==='S'?'s0':'lb1');
+  g.dcEnd=g.dcEnd&&g.dcSeq===m.spot+'|'+m.down?g.dcEnd:Date.now()+(m.end||FBOC_T)-600;g.dcSeq=m.spot+'|'+m.down;g.dcMine=null;fbOnDefCallUI(g)}
+function fbOnDefCallUI(g){let list=[];try{list=f4DefList(g,F4DC.tab,fbOpt().dpos||'LB')}catch(e){list=FB4_DLIST.slice(0,8)}
+  fbOverlay(g,`<div class="fb3call def f4call fboc"><div class="fb3ch"><div><span class="label">Online · your defense · ${esc(g.oppT.abbr)} ball</span><b>Their ${fbOrd(g.down)} & ${g.spot+g.togo>=100?'Goal':Math.max(1,Math.round(g.togo))} · ${fbBallOnD(g.spot)}</b><small class="hint">They're calling their play too. Pick a defense before the clock runs out.</small></div></div>
+    <div class="chips sm f4tabs">${FB4_DGROUPS.map(([k,n])=>`<button class="cbtn sm ${F4DC.tab===k?'on':''}" data-ocdt="${k}">${n}</button>`).join('')}</div>
+    <div class="fb3cards">${list.map((D,i)=>`<button class="fb3pc" data-ocd="${D.id}" title="${esc(D.d)}">${f4CovSVG(D,g.ctlRole)}<b>${i<9?`<kbd>${i+1}</kbd>`:''}${esc(D.n)}</b><small>${esc(D.d)}</small></button>`).join('')}</div></div>`,null,()=>{
+    $$('[data-ocd]').forEach(b=>b.onclick=()=>fbOnDefLock(g,b.dataset.ocd));$$('[data-ocdt]').forEach(b=>b.onclick=()=>{F4DC.tab=b.dataset.ocdt;fbS('ui');fbOnDefCallUI(g)});
+    fbOCTimer(g,g.dcEnd,()=>{if(FG===g&&g.spect&&!g.dcMine&&list[0])fbOnDefLock(g,list[0].id,1)},document.querySelector('#fbOv .fb3call'))});g.dcList=list}
+function fbOnDefLock(g,k,auto){if(g.dcMine||!g.spect)return;const D=FB4_DC[k];if(!D)return;g.dcMine=k;fbS('ui');fbOnSend('pre',{x:'dc',k});
+  fbOverlay(g,`<div class="fbmsg fbsmall fboc-wait"><span class="label">${auto?'Time ran out · coach picked':'Defense locked in'}</span><h2>${esc(D.n)}</h2><p class="hint">Waiting for the snap. Your camera sits behind your defense.</p></div>`)}
+{const _r=fbOnRecv;fbOnRecv=function(ev,m){if(ev==='pre'&&m&&m.x){const g=FG;if(!g||!g.online||g.over)return;if(m.x==='call')return fbOnDefCall(g,m);if(m.x==='dc'&&!g.spect){g.rdc=m.k;const s=document.querySelector('#fbOv .fboc-st');if(s){s.textContent='Their defense is set';s.classList.add('in')}}return}
+  if(ev==='setup'&&FG&&FG.spect){FG.dcMine=null;FG.dcEnd=0}return _r.apply(this,arguments)}}
+/* keypad: number keys pick a defense on the online call screen */
+document.addEventListener('keydown',e=>{const g=FG;if(!g||!g.online||!g.spect||g.dcMine||!g.dcList||!document.querySelector('#fbOv .fboc'))return;const n=+e.key;if(n>=1&&n<=9&&g.dcList[n-1]){e.preventDefault();fbOnDefLock(g,g.dcList[n-1].id)}});
+/* the watching side's camera: behind its own defense, the same fixed view as offline */
+{const _cd=fbCamDirect;fbCamDirect=function(g,dt){if(!(g&&g.spect&&g.on&&!g.replay&&!g.cele&&!(g.intro&&performance.now()<g.intro)))return _cd.apply(this,arguments);
+  const c=FBCAM,b=g.ball,narrow=FBV.W<600;const L=FB_LOS(g.spot||25),LS=120-L;const dp=fbOpt().dpos||'LB';const V=FB_CAMV[dp==='DL'?'line':dp==='LB'?'mid':'deep'];let back=narrow?V.nb:V.back,h=narrow?V.nh:V.h;const m=fbOpt().cam==='close'?.84:fbOpt().cam==='wide'?1.22:1;back*=m;h*=fbOpt().cam==='wide'?1.3:m;
+  let tx=LS+V.tx,ty=FBW/2;const car=g.carrier;if(car&&g.phase!=='pre'&&Math.abs(car.x-LS)>.6){tx=car.x+3;ty=FBW/2+(car.y-FBW/2)*.85;back=Math.min(back,narrow?11:13.5);h=Math.min(h,narrow?10.5:8)}else if(b&&b.st==='air'&&b.lx){tx=Math.min(tx,b.lx+3);ty=FBW/2+(b.ly-FBW/2)*.5}
+  const psi=0;const k=Math.min(1,dt*3.2);const d=((psi-c.psi+Math.PI*3)%(Math.PI*2))-Math.PI;if(Math.abs(d)>1.2){c.psi=psi;c.tx=tx;c.ty=ty;c.back=back;c.h=h}else c.psi+=d*Math.min(1,dt*4);c.back+=(back-c.back)*k;c.h+=(h-c.h)*k;c.tx+=(tx-c.tx)*k;c.ty+=(ty-c.ty)*k;c.ox=c.oy=0;fbCamPrep()}}
 
 /* ============ PLAYER CARDS, REBUILT ============
    Trading-card style: a tier frame (Starter silver, All-Star gold, Legend holo foil, Icon prismatic),
