@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796265948">
+<meta name="hp-build" content="1796269739">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -5498,6 +5498,46 @@ body.gamefs .scgame .sckeys,body.gamefs .scgame .fbpbp{display:none}
 .scomsc button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:900 15px Inter,sans-serif;cursor:pointer}.scomsc button:hover{border-color:#9b8cff}
 .scoms{display:flex;flex-direction:column;gap:6px}
 @media (max-width:560px){.scomsc{grid-template-columns:auto auto;justify-items:center}.scomsc em{grid-column:1/-1;order:-1}.scomsc>span{display:none}}
+/* 20-club picker and Squad tab */
+.scpick.sc20{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.scpick.sc20 .scpc{padding:12px 10px 10px;gap:5px}
+.scpick.sc20 .scpc b{font-size:13.5px;line-height:1.15}
+.scpick.sc20 .scpc em{font-style:normal;font-size:11.5px;color:var(--muted,#9aa3b2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.scpick.sc20 .scpc em u{text-decoration:none;font-weight:800;color:var(--fg,#fff)}
+.scsq{display:flex;flex-direction:column;gap:12px}
+.scsqclubs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.scsqclubs button{display:flex;align-items:center;gap:5px;flex:none;padding:5px 9px 5px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:inherit;font:700 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.scsqclubs button:hover{transform:translateY(-1px);background:rgba(255,255,255,.08)}
+.scsqclubs button.on{border-color:var(--acc,#3ddc84);background:rgba(61,220,132,.14)}
+.scsqclubs button.me span{color:var(--acc,#3ddc84)}
+.scsqhd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:linear-gradient(110deg,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%);border:1px solid rgba(255,255,255,.08)}
+.scsqhd>div{display:flex;flex-direction:column;flex:1;min-width:160px}.scsqhd b{font-size:16px}.scsqhd small{color:var(--muted,#9aa3b2)}.scsqhd small u{text-decoration:none;font-weight:800;color:var(--fg,#fff)}
+.scsqhd .hint{margin:0;font-size:12px}
+.scsqbody{display:grid;grid-template-columns:minmax(260px,1fr) minmax(250px,1fr);gap:14px;align-items:start}
+@media (max-width:720px){.scsqbody{grid-template-columns:1fr}}
+.scsqpitch{position:relative;aspect-ratio:68/88;width:100%;max-width:380px;justify-self:center;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(0deg,#1f7a3d 0 9.09%,#22843f 9.09% 18.18%);border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.scsqmid{position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.5)}
+.scsqmid::after{content:"";position:absolute;left:50%;top:-14%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.5);border-radius:50%}
+.scsqbox{position:absolute;left:22%;right:22%;height:14%;border:2px solid rgba(255,255,255,.5)}.scsqbox.t{top:-2px}.scsqbox.b{bottom:-2px}
+.scsqp{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:#fff;cursor:pointer;padding:0;font-family:Inter,system-ui,sans-serif;transition:transform .15s}
+.scsqp:not([disabled]):hover{transform:translate(-50%,-50%) scale(1.08)}
+.scsqp i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:900;font-size:13px;background:#0e1420;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.scsqp.s4 i{background:linear-gradient(135deg,#ffd23f,#b8860b);color:#1a1200}.scsqp.s3 i{background:linear-gradient(135deg,#3ddc84,#1c8b52);color:#04150b}.scsqp.s2 i{background:linear-gradient(135deg,#4c8dff,#2453b3)}
+.scsqp b{font-size:11px;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:6px;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.scsqp small{font-size:9px;font-weight:800;opacity:.8;letter-spacing:.04em}
+.scsqp.sel i{outline:3px solid #ffd23f;outline-offset:2px;animation:scsqpulse 1s ease-in-out infinite}
+@keyframes scsqpulse{50%{outline-offset:5px}}
+.scsqlist{display:flex;flex-direction:column;gap:4px}
+.scsqlist .label{margin:6px 0 2px}.scsqlist .label:first-child{margin-top:0}
+.scsqr{display:grid;grid-template-columns:38px 1fr 34px;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);color:inherit;font:600 13px Inter,system-ui,sans-serif;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.scsqr[disabled]{cursor:default}.scsqr:not([disabled]):hover{background:rgba(255,255,255,.07)}
+.scsqr.sel{border-color:#ffd23f;background:rgba(255,210,63,.1)}
+.scsqr em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--muted,#9aa3b2);letter-spacing:.04em}
+.scsqr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scsqr i{font-style:normal;font-weight:900;text-align:center;border-radius:7px;padding:2px 0;font-size:12px;background:rgba(255,255,255,.08)}
+.scsqr i.s4{background:#ffd23f;color:#1a1200}.scsqr i.s3{background:#3ddc84;color:#04150b}.scsqr i.s2{background:#4c8dff;color:#fff}
+.scsqr.bn{opacity:.85}
+.scrat .scstar b{white-space:nowrap}
 
 /* ===== Golf ===== */
 .gfgame .stbar{gap:10px}
@@ -8985,6 +9025,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "16.2", "d": "2026-12-02", "t": "Soccer goes real: 20 clubs, real squads, throw-ins fixed", "b": "Soccer is now a full Premier League 2025–26 season with all 20 clubs, their real players and fan ratings, and 38 matchdays. Every club has its starting XI and bench. The new Squad tab shows your lineup on a pitch: tap two players to swap them, and you can browse any other club's squad too. Throw-ins work again on both touchlines, with a proper two-handed throw. Players look a lot more detailed: shaped arms and legs, boots in different colors, shin pads and sock stripes, names and numbers on the back, a captain's armband, and different hair, faces and beards. There's also a new Camera setting (Wide, Normal or Close), and Normal now sits a little closer to the action."},
  {"v": "16.1", "d": "2026-12-02", "t": "Help & feedback, and a faster connection", "b": "There is now one place for help. Open Help & feedback from the buttons at the bottom of any page to suggest an idea, ask a question or report a bug, report a player or appeal a decision, read the Community Rules with your standing, see the Roadmap of what is planned, being built and recently shipped, search common questions, and follow your messages and our replies. Suggestions let you pick what kind of message it is and which part of Hall Pass it is about, and reports walk you through what happened, who it was and where. The game also connects to your cloud save faster when it opens, and reconnects on its own when your internet comes back."},
  {"v": "16.0", "d": "2026-12-02", "t": "Football: a brand new player creator", "b": "Your football player has been rebuilt from the ground up as a painted, lifelike portrait. Faces have real modelling: shaped jaw, chin, cheekbones, nose and lips you can adjust with sliders, eye shapes and colours, eyebrows that look like hair, expressions and teeth (gold or diamond grills too). Twenty hairstyles drawn strand by strand, including locs, box braids, cornrows, twists, 360 waves, a high-top, an afro, a man bun and a flow, with fades, dyed tips and nine kinds of facial hair. Tattoos wrap around the arm in eight designs with forearm, upper arm or full-sleeve coverage, plus neck and hand ink and your own script. Gear includes the helmet on, off or in your hand, five facemasks, shell finishes, visors from clear to iridescent and mirror, mouthguards, gloves, sleeves, bands, elbow pads, a neck roll, towel, hand warmer, chains, earrings, eye black and headwear. Your player breathes, blinks, looks around and strikes poses on a stadium stage, the camera moves to whatever you are editing, and every player card and your team page use the new portraits."},
  {"v": "15.9", "d": "2026-12-02", "t": "Football: position grades and online play calling", "b": "Every position you play now gets graded after each snap, with a TV-style grade chip that says what you did: a completion or an interception at quarterback, separation, catches and yards after contact for runners and receivers, clean pockets, pressures and pancake blocks on the line, and sacks, run stops, broken-up passes and coverage on defense. After every game you get an overall grade and a grade for each position you played, and your created player grows his rating from good games at his position. Online, both teams now call a play before every snap. The offense picks from the full playbook and the defense picks a coverage, each with a 15-second play clock, and if time runs out the coach makes the call. While your opponent has the ball, your camera now sits behind your own defense with the same fixed view as offline, set by the position you play."},
@@ -10648,7 +10689,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796265948';
+const BUILD='1796269739';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -24673,7 +24714,7 @@ function scPose(g,p,t){const sp=Math.hypot(p.vx,p.vy);const run=Math.min(1,sp/7.
     else if(p.role==='GK'&&g.st==='play'&&!g.b.own&&Math.hypot(g.b.x-p.x,g.b.y-p.y)<14)hand=sv3(sv3(sv3(sh,f,.32),up,-.12),s,sg*.08);
     else if(p.slide>0)hand=sv3(sv3(sh,f,-.35),up,-.35);
     else hand=sv3(sv3(sv3(sh,up,-.5+run*.08),f,-Math.sin(ph)*.3*run),s,sg*.06);
-    const [el,hd]=scIK(sh,hand,.29,.28,sv3n(sv3(sv3(f,1,-1),up,-.4)));J['el'+sg]=el;J['hd'+sg]=hd}
+    const [el,hd]=scIK(sh,hand,.29,.28,sv3n(sv3(sv3([0,0,0],f,-1),up,-.4)));J['el'+sg]=el;J['hd'+sg]=hd}
   return J}
 function scKitFull(g,p){const T=p.t,c=T.club;if(p.role==='GK'){const a=T===g.T[0]?['#ffd23f','#1a1a1a']:['#3ddc84','#0d2b1a'];return{shirt:a[0],trim:a[1],shorts:a[1],sock:a[0],glove:'#f5f5f5'}}return{shirt:c.c1,trim:c.c2,shorts:c.sh||c.c2,sock:c.c1,glove:null}}
 function scShade(hex,k){if(typeof hex!=='string'||hex[0]!=='#')hex='#888888';const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return`rgb(${f(r)},${f(g)},${f(b)})`}
@@ -24706,6 +24747,156 @@ const scGuy3=function(x,g,p,q,t){if(q[3]<1.5)return;const J=scPose(g,p,t);const 
   if(p.yc){x.fillStyle='#ffd23f';x.fillRect(hd[0]+r*1.2,hd[1]-r*1.6,r*.5,r*.7)}};
 
 scGuy=function(x,g,p,q,t){try{scGuy3(x,g,p,q,t)}catch(e){if(!scGuy.w){scGuy.w=1;console.warn('scGuy',e)}}};
+
+/* ===== Soccer: the real league. 20 clubs and their 2025–26 squads (names are public record; crests are our own drawings, not club badges) ===== */
+const SC_REAL=[
+ ['ars','Arsenal','ARS','#ef0107','#ffffff','#ffffff','433','David Raya|87;Riccardo Calafiori|82;William Saliba|88;Gabriel Magalhães|88;Jurriën Timber|84;Declan Rice|88;Martín Zubimendi|86;Martin Ødegaard|87;Eberechi Eze|85;Viktor Gyökeres|87;Bukayo Saka|89','Kepa Arrizabalaga|80;Ben White|82;Mikel Merino|82;Leandro Trossard|82;Noni Madueke|80'],
+ ['avl','Aston Villa','AVL','#670e36','#95bfe5','#ffffff','433','Emiliano Martínez|85;Lucas Digne|79;Ezri Konsa|82;Pau Torres|82;Matty Cash|80;Youri Tielemans|82;Boubacar Kamara|83;Amadou Onana|81;Morgan Rogers|83;Ollie Watkins|84;John McGinn|80','Marco Bizot|77;Tyrone Mings|78;Emiliano Buendía|78;Evann Guessand|77;Jadon Sancho|77'],
+ ['bou','Bournemouth','BOU','#da291c','#111111','#111111','433','Đorđe Petrović|79;Adrien Truffert|77;Bafodé Diakité|77;Marcos Senesi|79;Adam Smith|75;Alex Scott|78;Tyler Adams|77;Lewis Cook|76;Justin Kluivert|79;Evanilson|79;Marcus Tavernier|78','Fraser Forster|72;Julián Araujo|74;Ryan Christie|75;Eli Junior Kroupi|74;Enes Ünal|74'],
+ ['bre','Brentford','BRE','#e30613','#ffffff','#111111','433','Caoimhín Kelleher|81;Rico Henry|76;Nathan Collins|79;Sepp van den Berg|78;Michael Kayode|76;Mathias Jensen|77;Yehor Yarmoliuk|75;Jordan Henderson|77;Kevin Schade|77;Igor Thiago|80;Dango Ouattara|76','Hákon Valdimarsson|72;Ethan Pinnock|76;Keane Lewis-Potter|76;Mikkel Damsgaard|77;Vitaly Janelt|76'],
+ ['bha','Brighton','BHA','#0057b8','#ffffff','#0057b8','433','Bart Verbruggen|81;Ferdi Kadıoğlu|78;Jan Paul van Hecke|80;Lewis Dunk|79;Joël Veltman|75;Carlos Baleba|81;Pascal Groß|79;Yasin Ayari|76;Kaoru Mitoma|82;Danny Welbeck|77;Yankuba Minteh|79','Jason Steele|73;Igor Julio|75;Jack Hinshelwood|75;Georginio Rutter|79;Brajan Gruda|76'],
+ ['bur','Burnley','BUR','#6c1d45','#99d6ea','#ffffff','442','Martin Dúbravka|77;Quilindschy Hartman|74;Maxime Estève|74;Hjalmar Ekdal|73;Kyle Walker|79;Jaidon Anthony|77;Josh Cullen|76;Florentino Luís|76;Marcus Edwards|74;Lyle Foster|74;Armando Broja|75','Max Weiß|70;Connor Roberts|72;Lesley Ugochukwu|75;Josh Laurent|73;Zian Flemming|73'],
+ ['che','Chelsea','CHE','#034694','#ffffff','#034694','433','Robert Sánchez|80;Marc Cucurella|84;Trevoh Chalobah|81;Wesley Fofana|81;Reece James|84;Enzo Fernández|85;Moisés Caicedo|88;Cole Palmer|87;Pedro Neto|82;João Pedro|83;Estêvão|81','Filip Jørgensen|76;Malo Gusto|80;Roméo Lavia|80;Alejandro Garnacho|80;Liam Delap|79'],
+ ['cry','Crystal Palace','CRY','#1b458f','#c4122e','#1b458f','352','Dean Henderson|83;Chris Richards|79;Maxence Lacroix|82;Marc Guéhi|84;Tyrick Mitchell|79;Adam Wharton|81;Jefferson Lerma|78;Daichi Kamada|78;Daniel Muñoz|82;Jean-Philippe Mateta|82;Ismaïla Sarr|81','Walter Benítez|74;Jaydee Canvot|74;Will Hughes|74;Yéremy Pino|79;Eddie Nketiah|76'],
+ ['eve','Everton','EVE','#003399','#ffffff','#ffffff','433','Jordan Pickford|84;Vitaliy Mykolenko|78;James Tarkowski|80;Michael Keane|77;Jake O\'Brien|77;James Garner|77;Idrissa Gueye|77;Kiernan Dewsbury-Hall|79;Iliman Ndiaye|81;Thierno Barry|76;Jack Grealish|81','Mark Travers|72;Jarrad Branthwaite|79;Tim Iroegbunam|74;Dwight McNeil|77;Beto|76'],
+ ['ful','Fulham','FUL','#ffffff','#111111','#111111','433','Bernd Leno|81;Antonee Robinson|79;Joachim Andersen|80;Calvin Bassey|77;Kenny Tete|76;Alex Iwobi|79;Sander Berge|79;Emile Smith Rowe|78;Kevin|75;Raúl Jiménez|79;Harry Wilson|78','Benjamin Lecomte|73;Timothy Castagne|77;Saša Lukić|77;Rodrigo Muniz|76;Samuel Chukwueze|77'],
+ ['lee','Leeds United','LEE','#ffffff','#1d428a','#ffffff','433','Lucas Perri|76;Gabriel Gudmundsson|76;Joe Rodon|76;Jaka Bijol|78;Jayden Bogle|74;Anton Stach|77;Ethan Ampadu|77;Ao Tanaka|76;Wilfried Gnonto|76;Dominic Calvert-Lewin|77;Daniel James|74','Karl Darlow|72;Pascal Struijk|76;Ilia Gruev|74;Lukas Nmecha|76;Noah Okafor|77'],
+ ['liv','Liverpool','LIV','#c8102e','#ffffff','#c8102e','433','Alisson|88;Milos Kerkez|80;Ibrahima Konaté|85;Virgil van Dijk|88;Jeremie Frimpong|82;Florian Wirtz|87;Ryan Gravenberch|86;Dominik Szoboszlai|84;Cody Gakpo|84;Alexander Isak|88;Mohamed Salah|89','Giorgi Mamardashvili|78;Andrew Robertson|82;Alexis Mac Allister|86;Hugo Ekitiké|84;Federico Chiesa|78'],
+ ['mci','Manchester City','MCI','#6cabdd','#1c2c5b','#ffffff','433','Gianluigi Donnarumma|89;Rayan Aït-Nouri|81;Rúben Dias|86;Joško Gvardiol|85;Matheus Nunes|80;Tijjani Reijnders|84;Rodri|89;Bernardo Silva|85;Jérémy Doku|82;Erling Haaland|91;Rayan Cherki|82','James Trafford|79;John Stones|82;Phil Foden|85;Antoine Semenyo|82;Omar Marmoush|82'],
+ ['mun','Manchester United','MUN','#da291c','#fbe122','#ffffff','352','Senne Lammens|76;Leny Yoro|79;Matthijs de Ligt|81;Luke Shaw|78;Patrick Dorgu|76;Matheus Cunha|83;Casemiro|80;Bruno Fernandes|85;Amad Diallo|81;Benjamin Šeško|81;Bryan Mbeumo|84','Altay Bayındır|74;Harry Maguire|78;Kobbie Mainoo|79;Mason Mount|78;Diogo Dalot|78'],
+ ['new','Newcastle United','NEW','#241f20','#ffffff','#111111','433','Nick Pope|83;Lewis Hall|79;Sven Botman|81;Malick Thiaw|79;Tino Livramento|79;Joelinton|81;Sandro Tonali|85;Bruno Guimarães|87;Anthony Gordon|83;Nick Woltemade|80;Anthony Elanga|80','Aaron Ramsdale|78;Dan Burn|79;Fabian Schär|79;Yoane Wissa|80;Harvey Barnes|77'],
+ ['nfo','Nottingham Forest','NFO','#dd0000','#ffffff','#ffffff','433','Matz Sels|81;Neco Williams|77;Murillo|83;Nikola Milenković|82;Ola Aina|78;Elliot Anderson|82;Ibrahim Sangaré|77;Morgan Gibbs-White|82;Callum Hudson-Odoi|79;Chris Wood|81;Dan Ndoye|79','John Victor|73;Morato|75;Nicolás Domínguez|76;Dilane Bakwa|76;Igor Jesus|77'],
+ ['sun','Sunderland','SUN','#eb172b','#ffffff','#111111','433','Robin Roefs|76;Reinildo|76;Nordi Mukiele|77;Dan Ballard|74;Trai Hume|73;Granit Xhaka|81;Noah Sadiki|76;Habib Diarra|76;Simon Adingra|77;Wilson Isidor|76;Chemsdine Talbi|75','Anthony Patterson|70;Omar Alderete|75;Enzo Le Fée|77;Eliezer Mayenda|72;Chris Rigg|72'],
+ ['tot','Tottenham Hotspur','TOT','#ffffff','#132257','#132257','433','Guglielmo Vicario|82;Destiny Udogie|79;Cristian Romero|84;Micky van de Ven|84;Pedro Porro|81;Xavi Simons|83;João Palhinha|82;Pape Matar Sarr|79;Wilson Odobert|76;Richarlison|78;Mohammed Kudus|82','Antonín Kinský|74;Djed Spence|77;Rodrigo Bentancur|79;Lucas Bergvall|78;Dominic Solanke|79'],
+ ['whu','West Ham United','WHU','#7a263a','#1bb1e7','#ffffff','433','Mads Hermansen|78;El Hadji Malick Diouf|76;Max Kilman|78;Jean-Clair Todibo|78;Aaron Wan-Bissaka|79;Lucas Paquetá|82;Tomáš Souček|78;Mateus Fernandes|78;Crysencio Summerville|78;Callum Wilson|77;Jarrod Bowen|82','Alphonse Areola|76;Konstantinos Mavropanos|76;Guido Rodríguez|76;Niclas Füllkrug|77;James Ward-Prowse|77'],
+ ['wol','Wolverhampton','WOL','#fdb913','#231f20','#231f20','352','José Sá|79;Emmanuel Agbadou|77;Yerson Mosquera|76;Toti Gomes|76;Hugo Bueno|74;André|78;João Gomes|80;Jean-Ricner Bellegarde|76;Matt Doherty|74;Jørgen Strand Larsen|79;Hwang Hee-chan|75','Sam Johnstone|74;Ladislav Krejčí|75;Marshall Munetsi|76;Jhon Arias|77;Fer López|74']];
+const SC_LEAGUE='Premier League 2025–26';
+/* the made-up clubs give way to the real ones; old saves pick a club again but keep their record */
+SC_CLUBS.length=0;SC_REAL.forEach(([id,n,ab,c1,c2,sh,f,xi,bn])=>{const P=s=>s.split(';').map(x=>{const [nm,o]=x.split('|');return{n:nm,o:+o}});const XI=P(xi),B=P(bn);const r=Math.round(XI.reduce((a,p)=>a+p.o,0)/XI.length);SC_CLUBS.push({id,n,ab,c1,c2,sh,f,r,xi:XI,bench:B})});
+const SC_IDS=new Set(SC_CLUBS.map(c=>c.id));
+{const _s=SCS;SCS=function(){const S=_s.apply(this,arguments);if(S.club&&!SC_IDS.has(S.club)){S.club=null;S.season=null}if(S.season&&Object.keys(S.season.tbl||{}).some(k=>!SC_IDS.has(k)))S.season=null;S.xi=S.xi||{};return S}}
+/* the XI a club sends out: yours can be changed in the Squad tab */
+function scXI(c){const S=SCS();const pick=S.xi&&S.xi[c.id];if(!pick)return c.xi;const all=[...c.xi,...c.bench];return pick.map((n,i)=>all.find(p=>p.n===n)||c.xi[i])}
+/* a different formation: each player goes to the closest role to his own */
+const SC_GRP=r=>r==='GK'?0:/B$/.test(r)?1:/M$/.test(r)?2:/W$|ST/.test(r)?3:2;
+function scXIFor(c,f){const xi=scXI(c);if(!f||f===c.f||!SC_FORM[f])return xi;const from=SC_FORM[c.f].map(x=>x[2]);const pool=xi.map((p,i)=>({p,g:SC_GRP(from[i]),r:from[i]}));return SC_FORM[f].map(([u,v,R])=>{const g=SC_GRP(R);let best=null,bd=9;for(const o of pool){const d=(o.r===R?0:Math.abs(o.g-g)+.5)+(o.g===0||g===0?(o.g===g?0:20):0);if(d<bd){bd=d;best=o}}pool.splice(pool.indexOf(best),1);return best.p})}
+function scBench(c){const xi=scXI(c);return[...c.xi,...c.bench].filter(p=>!xi.includes(p))}
+/* real names and ratings go into the match. ratings shape every attribute, with each role's strengths */
+{const _t=scTeam;scTeam=function(club,side,opt){const T=_t.apply(this,arguments);const base=SC_CLUBS.find(c=>c.id===club.id);if(!base)return T;const XI=scXIFor(base,club.f||base.f);
+  T.pl.forEach((p,i)=>{const P=XI[i];if(!P)return;p.n=P.n;p.ovr=P.o;const r=P.o/100;const h=k=>((scHash(P.n+k)%13)-6)/100;const cl=v=>scCl(v,.35,.99);const R=p.role;
+    const A={pac:cl(r+h('p')),pas:cl(r+h('a')),sho:cl(r+h('s')),tac:cl(r+h('t')),dri:cl(r+h('d')),gk:R==='GK'?cl(r+.03):.2,phy:cl(r+h('y'))};
+    if(R==='GK'){A.pac*=.75;A.sho*=.5}else if(/CB/.test(R)){A.tac=cl(A.tac+.09);A.phy=cl(A.phy+.06);A.sho=cl(A.sho-.2);A.dri=cl(A.dri-.08)}else if(/LB|RB/.test(R)){A.pac=cl(A.pac+.05);A.tac=cl(A.tac+.04);A.sho=cl(A.sho-.15)}
+    else if(R==='DM'){A.tac=cl(A.tac+.07);A.pas=cl(A.pas+.03);A.sho=cl(A.sho-.1)}else if(/CM|LM|RM/.test(R)){A.pas=cl(A.pas+.06);A.dri=cl(A.dri+.02)}else if(/ST/.test(R)){A.sho=cl(A.sho+.08);A.tac=cl(A.tac-.25);A.phy=cl(A.phy+.03)}else if(/W/.test(R)){A.pac=cl(A.pac+.07);A.dri=cl(A.dri+.07);A.sho=cl(A.sho+.02);A.tac=cl(A.tac-.25)}
+    p.A=A;p.spd=6.4+A.pac*2.6;p.acc=7+A.pac*4});
+  /* real-looking shirt numbers by position, the captain is the highest-rated outfield player */const NUM={GK:1,LB:3,CB:[5,4,6],RB:2,DM:6,CM:[8,10],LM:11,RM:7,LW:11,RW:7,ST:[9,19]};const used={};
+  T.pl.forEach(p=>{const v=NUM[p.role];let n=Array.isArray(v)?v[(used[p.role]=(used[p.role]||0)+1)-1]||v[0]+20:v;while(T.pl.some(q=>q!==p&&q.num===n&&q._numSet))n+=10;p.num=n;p._numSet=1});
+  const cap=T.pl.filter(p=>p.role!=='GK').sort((a,b)=>(b.ovr||0)-(a.ovr||0))[0];if(cap)cap.cap=1;return T}}
+/* ---------- throw-ins: the ball comes in from behind the head, arcs, and can't trigger another out ---------- */
+{const _g=scGo;scGo=function(g){const R=g.rs;const r=_g.apply(this,arguments);if(R&&R.type==='throw'){g.thrAt=g.t;g.thrT=R.T;const b=g.b;b.y=scCl(b.y,.35,SC_W-.35);if(R.tk){R.tk.y=scCl(R.tk.y,-.6,SC_W+.6)}g.thrTk=R.tk}return r}}
+{const _k=scKick;scKick=function(g,p,kind,tx,ty,pw,tgt,tz){if(g.thrAt!=null&&g.thrAt===g.t&&p===g.thrTk){/* a throw can't go further than about 25 m */const b=g.b;const d=Math.hypot(tx-b.x,ty-b.y);if(d>24){tx=b.x+(tx-b.x)*24/d;ty=b.y+(ty-b.y)*24/d}
+    const r=_k.call(this,g,p,kind==='through'||kind==='lob'?'pass':kind,tx,ty,Math.min(pw||1,1),tgt,tz);const d2=Math.hypot(tx-b.x,ty-b.y);b.z=1.9;b.vz=1.2+d2*.07;const hs=Math.hypot(b.vx,b.vy)||1;const want=Math.min(16,6+d2*.45);b.vx*=want/hs;b.vy*=want/hs;b.kind='throw';p.kick=0;p.thrw=.35;scSnd&&scSnd('tick');return r}return _k.apply(this,arguments)}}
+{const _o=scOut;scOut=function(g){if(g.thrAt!=null&&g.t-g.thrAt<.4)return;return _o.apply(this,arguments)}}
+/* the thrower follows through: arms come over the top after the release */
+{const _p=scPose;scPose=function(g,p,t){const J=_p.apply(this,arguments);if(p.thrw>0){const k=1-p.thrw/.35;for(const sg of[1,-1]){const sh=sg>0?J.shL:J.shR;const hand=sv3(sv3(sv3(sh,[0,0,1],.55-k*.75),J.f,.1+k*.45),J.s,sg*.06);const [el,hd]=scIK(sh,hand,.29,.28,sv3n(sv3(J.f,[0,0,1],-.3)));J['el'+sg]=el;J['hd'+sg]=hd}}return J}}
+{const _st=scStep;scStep=function(g,dt){if(g&&g.T)for(const T of g.T)for(const p of T.pl)if(p.thrw>0)p.thrw=Math.max(0,p.thrw-dt);return _st.apply(this,arguments)}}
+
+/* ===== Soccer: more detailed players: tapered, lit limbs, boots, shin pads, numbers and names, armbands, hair and faces ===== */
+const SC_SKIN2=['#f6d7c3','#eec4a3','#e0ac85','#c99168','#b07a52','#8f5f3e','#734a30','#5a3824','#43291b'];
+const SC_HAIRS=['short','buzz','crop','curly','afro','bald','long','bun','fade','locs'];
+const SC_BOOTS=[['#111111','#e5e7eb'],['#f5f5f5','#111111'],['#ff3b6b','#111111'],['#2ee0a1','#0b1a12'],['#ffd23f','#111111'],['#3d8bff','#ffffff'],['#ff7a1a','#111111'],['#b06bff','#ffffff']];
+{const _t=scTeam;scTeam=function(club,side,opt){const T=_t.apply(this,arguments);T.pl.forEach(p=>{const h=scHash((p.n||'')+club.id);p.skin=SC_SKIN2[h%SC_SKIN2.length];p.hst=SC_HAIRS[(h>>>4)%SC_HAIRS.length];p.hair=['#120c08','#24170f','#3b2616','#5b3b22','#8a5a32','#c9a063','#e8d3a0','#0b0b0b'][(h>>>8)%8];if(p.hst==='afro'||p.hst==='locs'||p.hst==='curly')p.hair=['#0b0b0b','#120c08','#24170f'][(h>>>8)%3];p.beard=((h>>>11)%5)===0;p.boot=SC_BOOTS[(h>>>13)%SC_BOOTS.length];p.sleeve=(h>>>15)%4===0});return T}}
+function scLimb(x,a,b,wa,wb,col,dim,lx,ly){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;const nx=-dy/L,ny=dx/L;x.beginPath();x.moveTo(a[0]+nx*wa,a[1]+ny*wa);x.lineTo(b[0]+nx*wb,b[1]+ny*wb);x.arc(b[0],b[1],wb,Math.atan2(ny,nx),Math.atan2(-ny,-nx));x.lineTo(a[0]-nx*wa,a[1]-ny*wa);x.arc(a[0],a[1],wa,Math.atan2(-ny,-nx),Math.atan2(ny,nx));x.closePath();
+  const lit=(nx*lx+ny*ly)>0?1:-1;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,w=Math.max(wa,wb);const g=x.createLinearGradient(mx+nx*w*lit,my+ny*w*lit,mx-nx*w*lit,my-ny*w*lit);g.addColorStop(0,scShade(col,dim+.16));g.addColorStop(.45,scShade(col,dim));g.addColorStop(1,scShade(col,dim-.3));x.fillStyle=g;x.fill()}
+scGuy=function(x,g,p,q,t){try{scGuy4(x,g,p,q,t)}catch(e){if(!scGuy.w){scGuy.w=1;console.warn('scGuy4',e)}try{scGuy3(x,g,p,q,t)}catch(e2){}}};
+function scGuy4(x,g,p,q,t){if(q[3]<1.5)return;const J=scPose(g,p,t);const P={};for(const k in J){const v=J[k];if(v.length===3&&k!=='td'&&k!=='f'&&k!=='s')P[k]=scP(v[0],v[1],v[2])}
+  const k=P.pel[2];if(k<2)return;if(k<7)return scGuy3(x,g,p,q,t);const K=scKitFull(g,p);const farSg=P.hipL[3]>P.hipR[3]?1:-1,nearSg=-farSg;
+  const camF=SCV.f;const fd=J.f[0]*camF[0]+J.f[1]*camF[1];const back=fd>.15;const side=Math.abs(fd)<.45;const lx=-.6,ly=-.8;
+  const lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];x.lineCap='round';x.lineJoin='round';
+  const leg=sg=>{const hp=sg>0?P.hipL:P.hipR,kn=P['kn'+sg],ft=P['ft'+sg];const dim=sg===farSg?-.16:0;
+    scLimb(x,hp,kn,.1*k,.065*k,p.skin,dim,lx,ly);/* knee */x.fillStyle=scShade(p.skin,dim+.05);x.beginPath();x.arc(kn[0],kn[1],.062*k,0,7);x.fill();
+    const sockTop=lerp(kn,ft,.17);scLimb(x,sockTop,ft,.068*k,.048*k,K.sock,dim,lx,ly);/* shin pad bulge */scLimb(x,lerp(kn,ft,.22),lerp(kn,ft,.62),.07*k,.058*k,K.sock,dim+.08,lx,ly);
+    /* sock band and turned-down top */{const a2=lerp(kn,ft,.2),dx=ft[0]-kn[0],dy=ft[1]-kn[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;x.strokeStyle=scShade(K.trim,dim);x.lineWidth=Math.max(1,.03*k);x.lineCap='butt';x.beginPath();x.moveTo(a2[0]+nx*.068*k,a2[1]+ny*.068*k);x.lineTo(a2[0]-nx*.068*k,a2[1]-ny*.068*k);x.stroke();x.lineCap='round'}
+    /* boot */const toe=scP(J['ft'+sg][0]+J.f[0]*.2,J['ft'+sg][1]+J.f[1]*.2,J['ft'+sg][2]+.02);const heel=scP(J['ft'+sg][0]-J.f[0]*.05,J['ft'+sg][1]-J.f[1]*.05,J['ft'+sg][2]+.02);const bt=p.boot||SC_BOOTS[0];
+    scLimb(x,heel,toe,.05*k,.042*k,bt[0],dim,lx,ly);x.strokeStyle=bt[1];x.lineWidth=Math.max(1,.014*k);x.beginPath();x.moveTo(heel[0],heel[1]+.03*k);x.lineTo(toe[0],toe[1]+.03*k);x.stroke();
+    /* shorts leg */scLimb(x,hp,lerp(hp,kn,.7),.135*k,.12*k,K.shorts,dim,lx,ly);x.strokeStyle=scShade(K.trim,dim);x.lineWidth=Math.max(1,.02*k);const so=lerp(hp,kn,.68);x.beginPath();x.moveTo(so[0]-.1*k,so[1]);x.lineTo(so[0]+.1*k,so[1]);x.stroke()};
+  const arm=sg=>{const sh=sg>0?P.shL:P.shR,el=P['el'+sg],hd=P['hd'+sg];const dim=sg===farSg?-.16:0;const longS=p.sleeve||p.role==='GK';
+    scLimb(x,lerp(sh,el,.1),el,.068*k,.052*k,longS?K.shirt:p.skin,dim,lx,ly);scLimb(x,el,hd,.052*k,.04*k,longS?K.shirt:p.skin,dim,lx,ly);
+    scLimb(x,sh,lerp(sh,el,.52),.088*k,.078*k,K.shirt,dim,lx,ly);/* sleeve hem: a thin line, only when the arm faces us */{const a2=lerp(sh,el,.5),dx=el[0]-sh[0],dy=el[1]-sh[1],L=Math.hypot(dx,dy);if(L>.12*k){const nx=-dy/L,ny=dx/L;x.strokeStyle=scShade(K.trim,dim);x.lineWidth=Math.max(1,.018*k);x.beginPath();x.moveTo(a2[0]+nx*.078*k,a2[1]+ny*.078*k);x.lineTo(a2[0]-nx*.078*k,a2[1]-ny*.078*k);x.stroke()}}
+    if(p.cap&&sg===1){scLimb(x,lerp(sh,el,.32),lerp(sh,el,.44),.092*k,.088*k,'#ffd23f',dim,lx,ly)}
+    if(longS){scLimb(x,lerp(el,hd,.82),hd,.046*k,.042*k,K.trim,dim,lx,ly)}
+    if(K.glove){x.fillStyle=K.glove;x.beginPath();x.ellipse(hd[0],hd[1],.07*k,.06*k,0,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;x.stroke()}else{x.fillStyle=scShade(p.skin,dim);x.beginPath();x.arc(hd[0],hd[1],.042*k,0,7);x.fill()}};
+  arm(farSg);leg(farSg);leg(nearSg);
+  /* torso */const dep=(v,k2)=>scP(v[0]+J.f[0]*k2,v[1]+J.f[1]*k2,v[2]);const sw=(a,b,m)=>[a[0]+(a[0]-b[0])*m,a[1]+(a[1]-b[1])*m,a[2]+(a[2]-b[2])*m];
+  const S3L=sw(J.shL,J.shR,.12),S3R=sw(J.shR,J.shL,.12),H3L=sw(J.hipL,J.hipR,.3),H3R=sw(J.hipR,J.hipL,.3);const pts=[];for(const v of[S3L,S3R])for(const d of[.15,-.13])pts.push(dep(v,d));for(const v of[H3L,H3R])for(const d of[.13,-.12])pts.push(dep(v,d));const mid=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];for(const [a,b] of[[S3L,H3L],[S3R,H3R]]){const m=mid(a,b,.35);for(const d of[.17,-.14])pts.push(dep(m,d))}/* rounded shoulders */for(const v of[J.shL,J.shR])pts.push(scP(v[0],v[1],v[2]+.05));
+  const hull=(()=>{const P2=pts.map(q2=>[q2[0],q2[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],hi=[];for(const p2 of P2){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p2)<=0)lo.pop();lo.push(p2)}for(let i2=P2.length-1;i2>=0;i2--){const p2=P2[i2];while(hi.length>=2&&cr(hi[hi.length-2],hi[hi.length-1],p2)<=0)hi.pop();hi.push(p2)}hi.pop();lo.pop();return lo.concat(hi)})();
+  const xs=hull.map(h=>h[0]);const ys=hull.map(h=>h[1]);const gr=x.createLinearGradient(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys));gr.addColorStop(0,scShade(K.shirt,.18));gr.addColorStop(.55,K.shirt);gr.addColorStop(1,scShade(K.shirt,-.3));
+  x.save();x.beginPath();hull.forEach((h,i2)=>i2?x.lineTo(h[0],h[1]):x.moveTo(h[0],h[1]));x.closePath();x.fillStyle=gr;x.fill();x.clip();
+  /* side panels in the trim colour, a fold or two, the shirt's mesh */const sL=P.shL,sR=P.shR,hL=P.hipL,hR=P.hipR;if(!side){x.strokeStyle=scShade(K.trim,-.05);x.lineWidth=Math.max(1,.035*k);for(const [a,b] of[[sL,hL],[sR,hR]]){x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}}
+  x.strokeStyle='rgba(0,0,0,.12)';x.lineWidth=Math.max(1,.012*k);const m1=lerp(sL,hR,.35),m2=lerp(sL,hR,.6);x.beginPath();x.moveTo(m1[0],m1[1]);x.quadraticCurveTo(m2[0]+.03*k,m2[1]-.02*k,m2[0],m2[1]+.05*k);x.stroke();
+  const shC=lerp(sL,sR,.5),hC=lerp(hL,hR,.5);
+  if(back&&!side&&k>10){/* name across the shoulders, big number under it */const nm=String(p.n||'').split(' ').slice(-1)[0].toUpperCase();const c=lerp(shC,hC,.45);const nc=lerp(shC,hC,.14);x.fillStyle=K.trim;x.textAlign='center';x.textBaseline='middle';
+    x.font=`900 ${Math.max(7,.3*k)|0}px "Inter Display",Inter,system-ui,sans-serif`;x.fillText(p.num,c[0],c[1]);if(k>22){x.font=`800 ${Math.max(6,.085*k)|0}px Inter,system-ui,sans-serif`;const w=Math.hypot(sR[0]-sL[0],sR[1]-sL[1])*.9;let fs=.085*k;x.font=`800 ${fs|0}px Inter,system-ui,sans-serif`;while(x.measureText(nm).width>w&&fs>5){fs-=.5;x.font=`800 ${fs|0}px Inter,system-ui,sans-serif`}x.fillText(nm,nc[0],nc[1])}}
+  else if(!back&&!side&&k>14){/* crest on the chest, a small number on the other side, sponsor-free */const c1=lerp(lerp(sL,sR,.72),lerp(hL,hR,.72),.22);x.fillStyle=K.trim;x.beginPath();x.moveTo(c1[0]-.035*k,c1[1]-.035*k);x.lineTo(c1[0]+.035*k,c1[1]-.035*k);x.lineTo(c1[0]+.035*k,c1[1]+.01*k);x.quadraticCurveTo(c1[0],c1[1]+.055*k,c1[0]-.035*k,c1[1]+.01*k);x.closePath();x.fill();
+    if(k>24){const c2=lerp(lerp(sL,sR,.28),lerp(hL,hR,.28),.24);x.fillStyle=K.trim;x.font=`800 ${Math.max(6,.075*k)|0}px Inter,system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(p.num,c2[0],c2[1])}}
+  x.restore();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;x.beginPath();hull.forEach((h,i2)=>i2?x.lineTo(h[0],h[1]):x.moveTo(h[0],h[1]));x.closePath();x.stroke();
+  /* shorts waistband */x.strokeStyle=scShade(K.shorts,-.15);x.lineWidth=Math.max(1.4,.05*k);x.beginPath();x.moveTo(hL[0],hL[1]);x.lineTo(hR[0],hR[1]);x.stroke();
+  arm(nearSg);
+  /* neck and collar */const nk=P.neck;scLimb(x,nk,lerp(nk,P.head,.45),.05*k,.048*k,p.skin,-.08,lx,ly);if(!back){x.fillStyle=K.trim;x.beginPath();x.moveTo(nk[0]-.06*k,nk[1]);x.lineTo(nk[0],nk[1]+.06*k);x.lineTo(nk[0]+.06*k,nk[1]);x.lineTo(nk[0]+.045*k,nk[1]-.005*k);x.lineTo(nk[0],nk[1]+.035*k);x.lineTo(nk[0]-.045*k,nk[1]-.005*k);x.closePath();x.fill()}else{x.strokeStyle=K.trim;x.lineWidth=Math.max(1,.02*k);x.beginPath();x.moveTo(nk[0]-.06*k,nk[1]);x.quadraticCurveTo(nk[0],nk[1]-.02*k,nk[0]+.06*k,nk[1]);x.stroke()}
+  /* head */const hd=P.head;const r=.118*k;const ex=-(J.f[0]*SCV.r[0]+J.f[1]*SCV.r[1]);
+  if(!back){x.fillStyle=scShade(p.skin,-.08);for(const sg of[-1,1]){x.beginPath();x.ellipse(hd[0]+sg*r*.95+ex*r*.2,hd[1]+r*.08,r*.16,r*.24,0,0,7);x.fill()}}
+  const hg=x.createRadialGradient(hd[0]-r*.35,hd[1]-r*.4,r*.15,hd[0],hd[1],r*1.05);hg.addColorStop(0,scShade(p.skin,.16));hg.addColorStop(.7,p.skin);hg.addColorStop(1,scShade(p.skin,-.25));x.fillStyle=hg;x.beginPath();x.ellipse(hd[0],hd[1],r*.92,r,0,0,7);x.fill();
+  if(p.beard&&!back){x.fillStyle=scShade(p.hair,.05);x.globalAlpha=.75;x.beginPath();x.ellipse(hd[0]+ex*r*.3,hd[1]+r*.45,r*.7,r*.5,0,0,Math.PI);x.fill();x.globalAlpha=1}
+  scHairDraw(x,p,hd,r,back,ex);
+  if(!back&&k>12){const fx=hd[0]+ex*r*.4;x.fillStyle='rgba(20,12,8,.8)';const er=Math.max(.7,r*.085);for(const sg of[-1,1]){x.beginPath();x.ellipse(fx+sg*r*.3,hd[1]+r*.02,er,er*.8,0,0,7);x.fill()}
+    if(k>22){x.strokeStyle=scShade(p.hair,-.1);x.lineWidth=Math.max(1,r*.07);for(const sg of[-1,1]){x.beginPath();x.moveTo(fx+sg*r*.16,hd[1]-r*.14);x.lineTo(fx+sg*r*.44,hd[1]-r*.17);x.stroke()}x.strokeStyle=scShade(p.skin,-.3);x.lineWidth=Math.max(1,r*.05);x.beginPath();x.moveTo(fx-r*.18,hd[1]+r*.48);x.quadraticCurveTo(fx,hd[1]+r*.54,fx+r*.18,hd[1]+r*.48);x.stroke();x.fillStyle=scShade(p.skin,-.18);x.beginPath();x.ellipse(fx+r*.04,hd[1]+r*.26,r*.08,r*.1,0,0,7);x.fill()}}
+  if(p.yc){x.fillStyle='#ffd23f';x.fillRect(hd[0]+r*1.2,hd[1]-r*1.6,r*.5,r*.7)}}
+function scHairDraw(x,p,hd,r,back,ex){const s=p.hst||'short',c=p.hair;if(s==='bald'){x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.ellipse(hd[0]-r*.3,hd[1]-r*.55,r*.3,r*.16,-.4,0,7);x.fill();return}
+  const cap=(top,lo)=>{x.beginPath();if(back)x.ellipse(hd[0],hd[1]-top,r*1.0,r*1.02,0,Math.PI*.9,Math.PI*2.1);else x.ellipse(hd[0],hd[1]-top,r*(1-lo*.05),r*.98,0,Math.PI*1.04,Math.PI*1.96);x.fill()};
+  const g=x.createLinearGradient(hd[0]-r,hd[1]-r,hd[0]+r,hd[1]);g.addColorStop(0,scShade(c,.25));g.addColorStop(1,scShade(c,-.2));x.fillStyle=g;
+  if(s==='buzz'||s==='fade'){x.globalAlpha=s==='buzz'?.7:1;cap(r*.08,1);x.globalAlpha=1;if(s==='fade'&&!back){x.fillStyle=scShade(c,.0);x.globalAlpha=.35;x.beginPath();x.ellipse(hd[0],hd[1]-r*.05,r*.98,r*.6,0,Math.PI,Math.PI*2);x.fill();x.globalAlpha=1}return}
+  if(s==='afro'){x.beginPath();x.ellipse(hd[0],hd[1]-r*.35,r*1.3,r*1.05,0,Math.PI*.85,Math.PI*2.15);x.fill();for(let i=0;i<9;i++){const a=Math.PI*(.95+i*.12);x.beginPath();x.arc(hd[0]+Math.cos(a)*r*1.15,hd[1]-r*.35+Math.sin(a)*r*.95,r*.25,0,7);x.fill()}return}
+  if(s==='curly'){cap(r*.15,0);x.fillStyle=scShade(c,.12);for(let i=0;i<7;i++){const a=Math.PI*(1.08+i*.12);x.beginPath();x.arc(hd[0]+Math.cos(a)*r*.85,hd[1]-r*.15+Math.sin(a)*r*.85,r*.2,0,7);x.fill()}return}
+  if(s==='locs'||s==='long'){cap(r*.1,0);x.strokeStyle=c;x.lineWidth=Math.max(1.2,r*(s==='locs'?.2:.35));for(let i=-2;i<=2;i++){if(!back&&Math.abs(i)<2)continue;x.beginPath();x.moveTo(hd[0]+i*r*.42,hd[1]-r*.35);x.quadraticCurveTo(hd[0]+i*r*.55,hd[1]+r*.6,hd[0]+i*r*.5,hd[1]+r*(s==='locs'?1.5:1.2));x.stroke()}if(s==='long'&&!back){x.fillStyle=c;x.fillRect(hd[0]-r*.9,hd[1]-r*.55,r*1.8,r*.18)}return}
+  if(s==='bun'){cap(r*.06,1);x.beginPath();x.arc(hd[0]+(back?0:-ex*r*.3),hd[1]-r*1.05,r*.33,0,7);x.fill();return}
+  if(s==='crop'){cap(r*.1,0);if(!back){x.beginPath();x.moveTo(hd[0]-r*.8,hd[1]-r*.45);for(let i=0;i<=6;i++)x.lineTo(hd[0]-r*.8+i*r*.27,hd[1]-r*(i%2?.3:.42));x.lineTo(hd[0]+r*.8,hd[1]-r*.8);x.lineTo(hd[0]-r*.8,hd[1]-r*.8);x.fill()}return}
+  cap(r*.12,0)}
+/* ===== the hub, now a real league: 20 clubs, real squads, a Squad tab with a lineup you can change ===== */
+const scStar=c=>scXI(c).filter(p=>p).slice().sort((a,b)=>b.o-a.o)[0];
+const scFm=f=>String(f).replace(/(\d)(?=\d)/g,'$1-');
+const scSur=n=>{const w=String(n).split(' ');return w.length>1&&/^(van|de|da|dos|van de|el)$/i.test(w[w.length-2])?w.slice(-2).join(' '):w[w.length-1]};
+scPick=function(){const S=SCS();const L=SC_CLUBS.slice().sort((a,b)=>b.r-a.r||a.n.localeCompare(b.n));
+  $('#app').innerHTML=`<section class="view schub"><div class="wrap"><div class="stbar"><button class="btn btn-ghost" onclick="go('home')">${icon('M19 12H5M11 18l-6-6 6-6')} Home</button><div><span class="label">Soccer · ${esc(SC_LEAGUE)}</span><h1 class="schd">Pick your club</h1></div></div>
+  <p class="hint">All 20 clubs, their real squads, 38 matchdays. Strong clubs make winning easier; weaker ones make the title mean more.</p>
+  <div class="scpick sc20">${L.map(c=>{const st=scStar(c);return`<button class="scpc" data-pk="${c.id}" style="--c:${c.c1};--d:${c.c2}"><span class="scpcr">${scCrest(c,54)}</span><b>${esc(c.n)}</b><span class="scbar"><i style="width:${Math.max(8,(c.r-68)*5.5)}%"></i></span><small>OVR ${c.r} · ${scFm(c.f)}</small>${st?`<em>★ ${esc(st.n)} <u>${st.o}</u></em>`:''}</button>`}).join('')}</div></div></section>`;
+  $$('[data-pk]').forEach(b=>b.onclick=()=>{S.club=b.dataset.pk;scSeasonNew(S);saveP();try{sfx('chime')}catch(e){}socHub('season')})};
+const SCQ={view:null,sel:null};
+function scSquadHTML(S){const id=SCQ.view&&SC_IDS.has(SCQ.view)?SCQ.view:S.club;const c=scClub(id);const mine=id===S.club;const f=mine&&S.opt.form||c.f;const XI=mine?scXIFor(c,f):c.xi;const B=mine?scBench(c):c.bench;const F=SC_FORM[f];
+  const avg=Math.round(XI.reduce((a,p)=>a+p.o,0)/XI.length);const oc=o=>o>=85?'s4':o>=80?'s3':o>=75?'s2':'s1';
+  const dot=(p,i)=>{const [u,v,R]=F[i];return`<button class="scsqp ${oc(p.o)}${SCQ.sel&&SCQ.sel.k==='xi'&&SCQ.sel.i===i?' sel':''}" ${mine?`data-sx="${i}"`:'disabled'} style="left:${(v*100).toFixed(1)}%;top:${(100-u*100*.92-4).toFixed(1)}%"><i>${p.o}</i><b>${esc(scSur(p.n))}</b><small>${R}</small></button>`};
+  return`<div class="scsq"><div class="scsqclubs" role="tablist">${SC_CLUBS.map(k=>`<button class="${k.id===id?'on':''}${k.id===S.club?' me':''}" data-sv="${k.id}" title="${esc(k.n)}">${scCrest(k,22)}<span>${esc(k.ab)}</span></button>`).join('')}</div>
+   <div class="scsqhd" style="--c:${c.c1};--d:${c.c2}">${scCrest(c,44)}<div><b>${esc(c.n)}</b><small>${mine?'Your club':'Squad view'} · ${scFm(f)} · starting XI OVR <u>${avg}</u></small></div>${mine?`<span class="hint">${SCQ.sel?'Now tap who comes in or swaps places.':'Tap a player, then another, to swap them.'}</span>${S.xi[c.id]?'<button class="btn btn-ghost btn-sm" id="scSqReset">Reset lineup</button>':''}`:''}</div>
+   <div class="scsqbody"><div class="scsqpitch"><span class="scsqbox t"></span><span class="scsqbox b"></span><span class="scsqmid"></span>${XI.map(dot).join('')}</div>
+    <div class="scsqlist"><span class="label">Starting XI</span>${XI.map((p,i)=>`<button class="scsqr${SCQ.sel&&SCQ.sel.k==='xi'&&SCQ.sel.i===i?' sel':''}" ${mine?`data-sx="${i}"`:'disabled'}><em>${F[i][2]}</em><b>${esc(p.n)}</b><i class="${oc(p.o)}">${p.o}</i></button>`).join('')}
+     <span class="label">Bench</span>${B.map((p,i)=>`<button class="scsqr bn${SCQ.sel&&SCQ.sel.k==='bn'&&SCQ.sel.i===i?' sel':''}" ${mine?`data-sb="${i}"`:'disabled'}><em>SUB</em><b>${esc(p.n)}</b><i class="${oc(p.o)}">${p.o}</i></button>`).join('')}</div></div></div>`}
+function scSquadBind(S){$$('[data-sv]').forEach(b=>b.onclick=()=>{SCQ.view=b.dataset.sv;SCQ.sel=null;socHub('sq')});
+  const rs=$('#scSqReset');if(rs)rs.onclick=()=>{delete S.xi[S.club];SCQ.sel=null;saveP();socHub('sq')};
+  const c=scClub(S.club);const tap=(k,i)=>{if(!SCQ.sel){SCQ.sel={k,i};return socHub('sq')}const a=SCQ.sel;SCQ.sel=null;if(a.k===k&&a.i===i)return socHub('sq');
+    /* store the XI in the club's own formation order */const xi=scXI(c).slice(),bn=scBench(c);const f=S.opt.form||c.f;const shown=scXIFor(c,f);const at=(s)=>s.k==='xi'?{arr:'xi',idx:xi.indexOf(shown[s.i])}:{arr:'bn',idx:s.i};
+    const A=at(a),Bq=at({k,i});const get=q=>q.arr==='xi'?xi[q.idx]:bn[q.idx];const pa=get(A),pb=get(Bq);if(!pa||!pb)return socHub('sq');
+    if(A.arr==='xi')xi[A.idx]=pb;if(Bq.arr==='xi')xi[Bq.idx]=pa;if(A.arr==='bn'&&Bq.arr==='bn')return socHub('sq');
+    S.xi[c.id]=xi.map(p=>p.n);saveP();try{sfx('click')}catch(e){}socHub('sq')};
+  $$('[data-sx]').forEach(b=>b.onclick=()=>tap('xi',+b.dataset.sx));$$('[data-sb]').forEach(b=>b.onclick=()=>tap('bn',+b.dataset.sb))}
+{const _p=scPanel;scPanel=function(S,tab){if(tab==='sq')return scSquadHTML(S);let h=_p.apply(this,arguments);
+  if(tab==='quick')h=h.replace(/Rating (\d+) · /g,'OVR $1 · ');return h}}
+{const _b=scPanelBind;scPanelBind=function(S){_b.apply(this,arguments);if(SCH.tab==='sq')scSquadBind(S)}}
+{const _h=socHub;socHub=function(tab){if(tab!=='sq'&&tab)SCQ.sel=null;const r=_h.apply(this,arguments);try{const lab=$('.schub .stbar .label');if(lab&&/Soccer/.test(lab.textContent))lab.textContent='Soccer · '+SC_LEAGUE;
+  const tabs=$('.schub .sctabs');if(tabs&&!tabs.querySelector('[data-st="sq"]')){const set=tabs.querySelector('[data-st="set"]');const b=document.createElement('button');b.setAttribute('role','tab');b.dataset.st='sq';b.textContent='Squad';if(SCH.tab==='sq')b.className='on';tabs.insertBefore(b,set);b.onclick=()=>{SCH.tab='sq';SCQ.view=null;SCQ.sel=null;socHub()}}
+  const st=scStar(scClub(SCS().club));const sp=$('.schub .scrat');if(st&&sp&&!sp.querySelector('.scstar'))sp.insertAdjacentHTML('beforeend',`<span class="scstar">Star <b>${esc(st.n)} ${st.o}</b></span>`);
+  const rt=sp&&sp.querySelector('span');if(rt&&/Rating/.test(rt.textContent))rt.innerHTML=`OVR <b>${scClub(SCS().club).r}</b>`}catch(e){console.error(e)}return r}}
+/* camera distance: wide, normal (a touch closer than before) or close */
+const SC_CAMZ={wide:1,normal:.76,close:.58};
+{const _c=scCamPrep;scCamPrep=function(g){_c.apply(this,arguments);let z=SC_CAMZ.normal;try{z=SC_CAMZ[(SCS().opt||{}).cam]||z;if(g.camZ)z=g.camZ}catch(e){}if(z!==1){const T=[SCV.C[0]+SCV.f[0]*1,SCV.C[1]+SCV.f[1]*1,SCV.C[2]+SCV.f[2]*1];const t=SCV.C[2]/-SCV.f[2];const G=[SCV.C[0]+SCV.f[0]*t,SCV.C[1]+SCV.f[1]*t,0];SCV.C=[G[0]+(SCV.C[0]-G[0])*z,G[1]+(SCV.C[1]-G[1])*z,G[2]+(SCV.C[2]-G[2])*z]}}}
+{const _p=scPanel;scPanel=function(S,tab){const h=_p.apply(this,arguments);if(tab!=='set')return h;const o=S.opt;const cur=o.cam||'normal';return h.replace('<label>Lights</label>',`<label>Camera</label><div class="scseg" data-k="cam">${[['wide','Wide'],['normal','Normal'],['close','Close']].map(([v,l])=>`<button class="${cur===v?'on':''}" data-v="${v}">${l}</button>`).join('')}</div><label>Lights</label>`)}}
 
 /* ===== Soccer: owner panel (owners only, never shown to players) ===== */
 SC_DIFF.own=SC_DIFF.own||{n:1.8,re:.5,st:-.22};SC_DIFF.night=SC_DIFF.night||{n:.12,re:.05,st:.12};
