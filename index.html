@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796269739">
+<meta name="hp-build" content="1796270400">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -9025,6 +9025,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "16.3", "d": "2026-12-02", "t": "Soccer: clean pitch lines", "b": "Pitch lines in Soccer stay their real width from one end to the other. Before, a line running toward the camera, like the halfway line, could turn into a wide white band, and on closer camera settings the touchlines could flood the edge of the screen."},
  {"v": "16.2", "d": "2026-12-02", "t": "Soccer goes real: 20 clubs, real squads, throw-ins fixed", "b": "Soccer is now a full Premier League 2025–26 season with all 20 clubs, their real players and fan ratings, and 38 matchdays. Every club has its starting XI and bench. The new Squad tab shows your lineup on a pitch: tap two players to swap them, and you can browse any other club's squad too. Throw-ins work again on both touchlines, with a proper two-handed throw. Players look a lot more detailed: shaped arms and legs, boots in different colors, shin pads and sock stripes, names and numbers on the back, a captain's armband, and different hair, faces and beards. There's also a new Camera setting (Wide, Normal or Close), and Normal now sits a little closer to the action."},
  {"v": "16.1", "d": "2026-12-02", "t": "Help & feedback, and a faster connection", "b": "There is now one place for help. Open Help & feedback from the buttons at the bottom of any page to suggest an idea, ask a question or report a bug, report a player or appeal a decision, read the Community Rules with your standing, see the Roadmap of what is planned, being built and recently shipped, search common questions, and follow your messages and our replies. Suggestions let you pick what kind of message it is and which part of Hall Pass it is about, and reports walk you through what happened, who it was and where. The game also connects to your cloud save faster when it opens, and reconnects on its own when your internet comes back."},
  {"v": "16.0", "d": "2026-12-02", "t": "Football: a brand new player creator", "b": "Your football player has been rebuilt from the ground up as a painted, lifelike portrait. Faces have real modelling: shaped jaw, chin, cheekbones, nose and lips you can adjust with sliders, eye shapes and colours, eyebrows that look like hair, expressions and teeth (gold or diamond grills too). Twenty hairstyles drawn strand by strand, including locs, box braids, cornrows, twists, 360 waves, a high-top, an afro, a man bun and a flow, with fades, dyed tips and nine kinds of facial hair. Tattoos wrap around the arm in eight designs with forearm, upper arm or full-sleeve coverage, plus neck and hand ink and your own script. Gear includes the helmet on, off or in your hand, five facemasks, shell finishes, visors from clear to iridescent and mirror, mouthguards, gloves, sleeves, bands, elbow pads, a neck roll, towel, hand warmer, chains, earrings, eye black and headwear. Your player breathes, blinks, looks around and strikes poses on a stadium stage, the camera moves to whatever you are editing, and every player card and your team page use the new portraits."},
@@ -10689,7 +10690,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796269739';
+const BUILD='1796270400';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -24897,6 +24898,12 @@ function scSquadBind(S){$$('[data-sv]').forEach(b=>b.onclick=()=>{SCQ.view=b.dat
 const SC_CAMZ={wide:1,normal:.76,close:.58};
 {const _c=scCamPrep;scCamPrep=function(g){_c.apply(this,arguments);let z=SC_CAMZ.normal;try{z=SC_CAMZ[(SCS().opt||{}).cam]||z;if(g.camZ)z=g.camZ}catch(e){}if(z!==1){const T=[SCV.C[0]+SCV.f[0]*1,SCV.C[1]+SCV.f[1]*1,SCV.C[2]+SCV.f[2]*1];const t=SCV.C[2]/-SCV.f[2];const G=[SCV.C[0]+SCV.f[0]*t,SCV.C[1]+SCV.f[1]*t,0];SCV.C=[G[0]+(SCV.C[0]-G[0])*z,G[1]+(SCV.C[1]-G[1])*z,G[2]+(SCV.C[2]-G[2])*z]}}}
 {const _p=scPanel;scPanel=function(S,tab){const h=_p.apply(this,arguments);if(tab!=='set')return h;const o=S.opt;const cur=o.cam||'normal';return h.replace('<label>Lights</label>',`<label>Camera</label><div class="scseg" data-k="cam">${[['wide','Wide'],['normal','Normal'],['close','Close']].map(([v,l])=>`<button class="${cur===v?'on':''}" data-v="${v}">${l}</button>`).join('')}</div><label>Lights</label>`)}}
+/* pitch lines keep their real width along their whole length: each line is cut into short pieces and each piece gets its own
+   thickness, so a line running toward the camera no longer turns into a wide white band. pieces behind the camera are skipped */
+scLine=function(x,pts,w,col,close){const P2=close?[...pts,pts[0]]:pts;x.strokeStyle=col;x.lineCap='round';
+  for(let i=0;i<P2.length-1;i++){const a=P2[i],b=P2[i+1];const L=Math.hypot(b[0]-a[0],b[1]-a[1],(b[2]||0)-(a[2]||0));const n=Math.max(1,Math.ceil(L/1.6));let prev=scP(a[0],a[1],a[2]||0);
+    for(let j=1;j<=n;j++){const u=j/n;const q=scP(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||0)+((b[2]||0)-(a[2]||0))*u);
+      if(prev[3]>.9&&q[3]>.9){x.lineWidth=Math.max(1,w*(prev[2]+q[2])/2);x.beginPath();x.moveTo(prev[0],prev[1]);x.lineTo(q[0],q[1]);x.stroke()}prev=q}}};
 
 /* ===== Soccer: owner panel (owners only, never shown to players) ===== */
 SC_DIFF.own=SC_DIFF.own||{n:1.8,re:.5,st:-.22};SC_DIFF.night=SC_DIFF.night||{n:.12,re:.05,st:.12};
