@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796270400">
+<meta name="hp-build" content="1796273729">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -5971,6 +5971,152 @@ body.gamefs .gfgame .gfbelow{display:none}
 @media (prefers-reduced-motion:reduce){.hczv *,.hczfoot *{animation:none!important;transition:none!important}}
 .hczroad{align-items:start}.hczrcol{min-height:0}
 
+/* ===== Supporter 2.0 ===== */
+.modal.supxm .box{width:min(980px,100%);padding:0;background:#0a0f1d;border-color:rgba(255,210,63,.25);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,210,63,.08)}
+.modal.supxm .box>.x{z-index:5;background:rgba(10,15,29,.7);backdrop-filter:blur(8px)}
+.supx{--gold:#ffd23f;--gold2:#ff9f1c;--em:#3ddc84;--em2:#1fb46a;color:var(--text);font-family:var(--f-body,Inter,system-ui,sans-serif)}
+.supx h3{font-family:var(--f-display,Inter,system-ui,sans-serif);font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+/* hero */
+.supx-hero{position:relative;overflow:hidden;padding:44px 40px 34px;background:radial-gradient(120% 90% at 85% 0%,rgba(255,159,28,.28),transparent 60%),radial-gradient(90% 90% at 0% 100%,rgba(61,220,132,.18),transparent 60%),linear-gradient(160deg,#151b33,#0a0f1d 70%);border-bottom:1px solid rgba(255,255,255,.06)}
+.supx-orbs span{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:supxOrb 9s ease-in-out infinite}
+.supx-orbs span:nth-child(1){width:220px;height:220px;right:-40px;top:-60px;background:#ffb300}
+.supx-orbs span:nth-child(2){width:160px;height:160px;right:180px;bottom:-80px;background:#3ddc84;animation-delay:-3s}
+.supx-orbs span:nth-child(3){width:120px;height:120px;left:40%;top:-50px;background:#b06bff;opacity:.35;animation-delay:-6s}
+@keyframes supxOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-24px,18px) scale(1.15)}}
+.supx-hero>*{position:relative}
+.supx-kick{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,210,63,.14);border:1px solid rgba(255,210,63,.35);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.supx-hero h2{font-family:var(--f-display,Inter,system-ui,sans-serif);font-size:clamp(30px,5.2vw,52px);line-height:1.02;letter-spacing:-.025em;margin:16px 0 12px;max-width:640px}
+.supx-hero h2 em{font-style:normal;background:linear-gradient(90deg,#fff3b0,var(--gold) 40%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:supxShine 5s linear infinite}
+@keyframes supxShine{to{background-position:-200% 0}}
+.supx-hero p{max-width:560px;color:rgba(255,255,255,.78);font-size:16px;line-height:1.5;margin:0}
+.supx-preview{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:20px 0 0}
+.supx-preview small{flex-basis:100%;color:rgba(255,255,255,.5);font-size:12px}
+.supx-nm{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-weight:800;font-size:14px}
+.supx-nm.plus{background:linear-gradient(90deg,rgba(255,210,63,.16),rgba(255,159,28,.08));border-color:rgba(255,210,63,.4);color:#ffe9a0}
+.supx-nm .supb{margin:0}
+.supx-herocta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.supx-alt{background:none;border:0;color:rgba(255,255,255,.75);font:700 14px inherit;font-family:inherit;display:inline-flex;align-items:center;gap:4px;cursor:pointer;padding:8px 4px}
+.supx-alt:hover{color:#fff}
+/* buttons */
+.supx-buy{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:10px 26px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;font-family:inherit;color:#1c1200;background:linear-gradient(135deg,#fff0a8,var(--gold) 35%,var(--gold2));box-shadow:0 10px 28px rgba(255,170,30,.35),inset 0 1px 0 rgba(255,255,255,.6);position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s}
+.supx-buy span{font-weight:900;font-size:16px;letter-spacing:-.01em}
+.supx-buy small{font-weight:700;font-size:12px;opacity:.75}
+.supx-buy::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:supxSweep 3.2s ease-in-out infinite}
+@keyframes supxSweep{60%,100%{transform:translateX(120%)}}
+.supx-buy:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,170,30,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+.supx-buy:active{transform:translateY(0)}
+.supx-buy.sup{color:#03170c;background:linear-gradient(135deg,#b7ffd8,var(--em) 40%,var(--em2));box-shadow:0 10px 28px rgba(61,220,132,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.supx-buy.big{min-height:58px;padding:12px 32px}.supx-buy.big span{font-size:17px}
+.supx-buy.own,.supx-buy.off{background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);box-shadow:none;cursor:default;flex-direction:row;gap:6px;font-weight:800}
+.supx-buy.own::after,.supx-buy.off::after{display:none}
+/* status */
+.supx-status{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin:18px 28px 0;padding:16px 18px;border-radius:18px;background:linear-gradient(110deg,rgba(61,220,132,.14),rgba(255,255,255,.03));border:1px solid rgba(61,220,132,.35)}
+.supx-status.plus{background:linear-gradient(110deg,rgba(255,210,63,.16),rgba(255,255,255,.03));border-color:rgba(255,210,63,.4)}
+.supx-status>i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(61,220,132,.2);color:var(--em);grid-row:span 2}
+.supx-status.plus>i{background:rgba(255,210,63,.2);color:var(--gold)}
+.supx-status b{font-size:17px;display:block}.supx-status small{color:rgba(255,255,255,.65)}
+.supx-sact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* plan switch */
+.supx-plans{display:flex;gap:4px;width:max-content;max-width:calc(100% - 56px);margin:26px auto 0;padding:5px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.supx-plans button{position:relative;border:0;background:none;color:rgba(255,255,255,.7);font:800 14px inherit;font-family:inherit;padding:10px 20px;border-radius:12px;cursor:pointer;transition:background .2s,color .2s;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.supx-plans button.on{background:#fff;color:#0a0f1d;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.supx-plans em{font-style:normal;font-size:11px;font-weight:900;padding:3px 7px;border-radius:999px;background:var(--em);color:#03170c}
+/* tier cards */
+.supx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 28px 0;scroll-margin-top:12px}
+.supx-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;background:linear-gradient(180deg,rgba(61,220,132,.1),rgba(255,255,255,.02) 50%);border:1px solid rgba(61,220,132,.3);animation:supxIn .5s cubic-bezier(.2,.9,.2,1) both}
+.supx-card.plus{background:linear-gradient(180deg,rgba(255,210,63,.16),rgba(255,255,255,.02) 55%);border:1.5px solid rgba(255,210,63,.55);box-shadow:0 18px 50px rgba(255,170,30,.12);animation-delay:.08s}
+.supx-card.mine{outline:2px solid #fff;outline-offset:3px}
+@keyframes supxIn{from{opacity:0;transform:translateY(14px)}}
+.supx-glow{position:absolute;inset:-40% -20% auto auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(61,220,132,.25),transparent 65%);pointer-events:none}
+.supx-card.plus .supx-glow{background:radial-gradient(circle,rgba(255,210,63,.3),transparent 65%)}
+.supx-card>*{position:relative}
+.supx-ch{display:flex;align-items:center;gap:12px}
+.supx-ch>i{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(61,220,132,.18);color:var(--em)}
+.supx-card.plus .supx-ch>i{background:rgba(255,210,63,.2);color:var(--gold)}
+.supx-ch b{font-size:19px;display:block;font-family:var(--f-display,inherit)}.supx-ch small{color:rgba(255,255,255,.6);font-size:13px}
+.supx-ch em{margin-left:auto;align-self:flex-start;font-style:normal;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1c1200}
+.supx-price{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.supx-price b{font-family:var(--f-display,inherit);font-size:44px;letter-spacing:-.03em;line-height:1}
+.supx-price span{color:rgba(255,255,255,.6);font-weight:700}
+.supx-sub{margin:0;color:rgba(255,255,255,.65);font-size:13px}.supx-sub b{color:var(--em)}
+.supx-worth{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px dashed rgba(255,255,255,.14);font-size:12.5px;color:rgba(255,255,255,.65)}
+.supx-worth b{font-size:16px;color:#fff}
+.supx-card ul{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:7px;flex:1}
+.supx-card li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px;font-size:14px}
+.supx-card li i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(61,220,132,.2);color:var(--em)}
+.supx-card.plus li i{background:rgba(255,210,63,.22);color:var(--gold)}
+.supx-card li span{color:rgba(255,255,255,.82)}.supx-card li b{font-size:13px;white-space:nowrap}
+.supx-card .supx-buy{width:100%}
+/* value strip */
+.supx-value{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 28px 0}
+.supx-value>div{padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:4px}
+.supx-value b{font-family:var(--f-display,inherit);font-size:22px;color:var(--gold)}
+.supx-value span{font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.65)}
+/* comparison */
+.supx-tbl{margin:28px 28px 0}
+.supx-tw{overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,.08)}
+.supx-tbl table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.supx-tbl th{position:sticky;top:0;background:#121831;padding:12px 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.6);text-align:center;white-space:nowrap}
+.supx-tbl th svg{vertical-align:-2px}
+.supx-tbl th.s{color:var(--em)}.supx-tbl th.p{color:var(--gold)}
+.supx-tbl td{padding:10px;border-top:1px solid rgba(255,255,255,.06);text-align:center;font-weight:700}
+.supx-tbl td:first-child{text-align:left;font-weight:500;color:rgba(255,255,255,.82)}
+.supx-tbl td:last-child{background:rgba(255,210,63,.05)}
+.supx-tbl td.no{color:rgba(255,255,255,.3)}.supx-tbl td.yes{color:var(--em)}.supx-tbl td:last-child.yes{color:var(--gold)}
+.supx-tbl tbody tr:hover td{background:rgba(255,255,255,.03)}
+/* faq */
+.supx-faq{margin:28px 28px 0;display:flex;flex-direction:column;gap:8px}
+.supx-q{border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.supx-q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:none;border:0;color:inherit;font:700 15px inherit;font-family:inherit;text-align:left;cursor:pointer}
+.supx-q button svg{transition:transform .25s;flex:none}
+.supx-q p{margin:0;padding:0 16px;max-height:0;overflow:hidden;color:rgba(255,255,255,.72);line-height:1.5;font-size:14px;transition:max-height .3s ease,padding .3s ease}
+.supx-q.on p{max-height:200px;padding:0 16px 14px}.supx-q.on button svg{transform:rotate(180deg)}
+.supx-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:22px 28px 26px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600}
+.supx-trust span{display:inline-flex;align-items:center;gap:6px}
+/* sticky buy bar */
+.supx-sticky{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 28px;background:rgba(10,15,29,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,210,63,.25)}
+.supx-sticky b{display:block;font-size:15px}.supx-sticky small{color:rgba(255,255,255,.6);font-size:12.5px}
+.supx-sticky .supx-buy{min-height:46px;padding:8px 22px;flex:none}
+/* nav button */
+.nb.supnav{color:#1c1200;background:linear-gradient(135deg,#fff0a8,#ffd23f 40%,#ff9f1c);font-weight:800;box-shadow:0 4px 16px rgba(255,170,30,.35);position:relative;overflow:hidden;margin-right:4px}
+.nb.supnav svg{stroke:currentColor}
+.nb.supnav::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);animation:supxSweep 4s ease-in-out infinite}
+.nb.supnav:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.nb.supnav[data-t="sup"]{background:rgba(61,220,132,.14);color:#3ddc84;box-shadow:none;border:1px solid rgba(61,220,132,.35)}
+.nb.supnav[data-t="plus"]{background:rgba(255,210,63,.14);color:#ffd23f;box-shadow:none;border:1px solid rgba(255,210,63,.4)}
+.nb.supnav[data-t="sup"]::after,.nb.supnav[data-t="plus"]::after{display:none}
+@media (max-width:720px){.nb.supnav{padding:7px 9px}}
+/* phones */
+@media (max-width:720px){
+ .supx-hero{padding:34px 20px 26px}.supx-hero p{font-size:15px}
+ .supx-grid{grid-template-columns:1fr;padding:16px 16px 0}
+ .supx-card.plus{order:-1}
+ .supx-value{grid-template-columns:1fr 1fr;margin:16px 16px 0}
+ .supx-tbl,.supx-faq{margin:24px 16px 0}.supx-status{margin:16px 16px 0}
+ .supx-plans{max-width:calc(100% - 32px)}.supx-plans button{padding:9px 12px;font-size:13px}
+ .supx-sticky{padding:10px 16px}.supx-sticky>div small{display:none}
+ .supx-herocta .supx-buy{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.supx-orbs span,.supx-buy::after,.nb.supnav::after,.supx-hero h2 em,.supx-card{animation:none}}
+.supx-card>.supx-glow{position:absolute}
+.supx-hero>.supx-orbs{position:absolute;inset:0;pointer-events:none}
+.supx-tbl table{table-layout:fixed}
+.supx-tbl th:first-child,.supx-tbl td:first-child{width:40%}
+.supx-tbl td{white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+@media (max-width:720px){.supx-tbl th:first-child,.supx-tbl td:first-child{width:34%}.supx-tbl table{font-size:12.5px}}
+.supx-manage{grid-column:1/-1;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.supx-mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.supx-mbtn{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:background .15s,transform .15s}
+.supx-mbtn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.supx-mbtn svg{flex:none;color:#9cc2ff}.supx-mbtn.cancel svg{color:#ff8a8a}
+.supx-mbtn b{display:block;font-size:14.5px}.supx-mbtn small{color:rgba(255,255,255,.6);font-size:12px}
+.supx-mbtn[aria-disabled]{opacity:.5;pointer-events:none}
+.supx-mnote{margin:0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.65)}.supx-mnote b{color:#fff}
+@media (max-width:720px){.supx-mrow{grid-template-columns:1fr}.supx-ch em{font-size:10px;padding:4px 7px;white-space:nowrap}.supx-ch b{font-size:17px}}
+.supx-status .supx-mnote b{display:inline;font-size:inherit}
+.supx-status .supx-mbtn b{font-size:14.5px}
+@media (max-width:720px){.supx-tbl table{min-width:0}.supx-tbl th,.supx-tbl td{padding:9px 6px}.supx-tbl th{font-size:10.5px;letter-spacing:.02em;white-space:normal}}
+
 </style>
 
 </head>
@@ -9025,6 +9171,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "16.4", "d": "2026-12-02", "t": "A brand-new Supporter page", "b": "Supporter has a new home: a gold Get Supporter button sits at the top of every page, and the Supporter page shows everything side by side, from what each plan is worth in tickets every month to a full Free vs Supporter vs Supporter+ table and quick answers to common questions. Supporters now get better rebounding in Street against the computer (never online or in Ranked). Changing or cancelling your plan takes a tap: Change plan and Cancel subscription sit right on the page, and switching never charges you twice. The game also spots a new pass faster, even if you paid in another tab."},
  {"v": "16.3", "d": "2026-12-02", "t": "Soccer: clean pitch lines", "b": "Pitch lines in Soccer stay their real width from one end to the other. Before, a line running toward the camera, like the halfway line, could turn into a wide white band, and on closer camera settings the touchlines could flood the edge of the screen."},
  {"v": "16.2", "d": "2026-12-02", "t": "Soccer goes real: 20 clubs, real squads, throw-ins fixed", "b": "Soccer is now a full Premier League 2025–26 season with all 20 clubs, their real players and fan ratings, and 38 matchdays. Every club has its starting XI and bench. The new Squad tab shows your lineup on a pitch: tap two players to swap them, and you can browse any other club's squad too. Throw-ins work again on both touchlines, with a proper two-handed throw. Players look a lot more detailed: shaped arms and legs, boots in different colors, shin pads and sock stripes, names and numbers on the back, a captain's armband, and different hair, faces and beards. There's also a new Camera setting (Wide, Normal or Close), and Normal now sits a little closer to the action."},
  {"v": "16.1", "d": "2026-12-02", "t": "Help & feedback, and a faster connection", "b": "There is now one place for help. Open Help & feedback from the buttons at the bottom of any page to suggest an idea, ask a question or report a bug, report a player or appeal a decision, read the Community Rules with your standing, see the Roadmap of what is planned, being built and recently shipped, search common questions, and follow your messages and our replies. Suggestions let you pick what kind of message it is and which part of Hall Pass it is about, and reports walk you through what happened, who it was and where. The game also connects to your cloud save faster when it opens, and reconnects on its own when your internet comes back."},
@@ -10589,7 +10736,7 @@ function openSupporter(){const t=SUP();const m=DB.mem||P.mem;const plan=SUPV.pla
   lgOpenModal(`<div class="suphero"><span class="label">Support the game · get a lot back</span><h2 class="mtitle">Hall Pass Supporter</h2><p class="mutep">Hall Pass is made by one developer. Supporters keep it online and growing, and get the best perks in the game.</p></div>
     ${status}<div class="supplan">${Object.entries(SUP_PLAN).map(([k,v])=>`<button class="${plan===k?'on':''}" data-supp="${k}">${v[0]}${k==='year'?' <em>Save up to '+Math.max(save('sup'),save('plus'))+'%</em>':''}</button>`).join('')}</div>
     <div class="supgrid">${card('sup')}${card('plus')}</div>
-    <p class="hint">Payments are handled securely by Stripe. Your pass starts within seconds of paying and renews automatically each ${SUP_PLAN[plan][1]} until you cancel. Perks are cosmetic and convenience only: no paying to win.</p>`,true);
+    <p class="hint">Payments are handled securely by Stripe. Your pass starts within seconds of paying and renews automatically each ${SUP_PLAN[plan][1]} until you cancel. Perks are cosmetic and convenience, plus a small rebounding edge in Street against the computer. Online and Ranked stay fair.</p>`,true);
   $$('[data-supp]').forEach(b=>b.onclick=()=>{SUPV.plan=b.dataset.supp;sfx('click');openSupporter()});
   $$('[data-buy]').forEach(a=>a.addEventListener('click',()=>{store.set('hp_buying',Date.now());dbEvent('buy_click',{tier:a.dataset.buy,plan})}));
   const sp=$('#supPack');if(sp)sp.onclick=()=>{closeAll();setTimeout(()=>openPack(true),250)}}
@@ -10690,7 +10837,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796270400';
+const BUILD='1796273729';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -11013,8 +11160,8 @@ function stBallPhys(dt){const s=ST,b=s.ball;b.spin+=dt*(b.flight?14:b.holder?6:M
     if(s.state!=='live')return;
     if(b.x<-.5||b.x>50.5||b.y<-.5||b.y>(s.fc?94.5:47.5)){stPop(stClamp(b.x,3,47),stClamp(b.y,3,s.fc?91:44),'Out of bounds','#ffcc4d');stTone(1800,.15,'square',.02);stTurnover(stOpp(b.last));return}
     /* rebound battle: position, a well-timed jump, size, rebounding and boxing out all count */
-    let got=null,gs=-1e9;s.all.forEach(p=>{if(p.stun>0)return;const d=stDist(p.x,p.y,b.x,b.y);const reach=2.2+(p.z>0?1.1:0)+(p.me&&!s.auto?.4:0);const hz=7+p.z+(p.r.reb-60)/20+(stScale(p)-1)*6;if(!(d<reach&&b.z<hz))return;
-      const sc2=-d*1.25+p.z*.9+(p.r.reb-60)/16+(stScale(p)-1)*8+(p.boxT>0?1.1:0)+(p.me&&!s.auto?.35:0)+Math.random()*.7;if(sc2>gs){gs=sc2;got=p}});
+    let got=null,gs=-1e9;s.all.forEach(p=>{if(p.stun>0)return;const d=stDist(p.x,p.y,b.x,b.y);const reach=2.2+(p.z>0?1.1:0)+(p.me&&!s.auto?.4+stSupEdge(s)*.25:0);const hz=7+p.z+(p.r.reb-60)/20+(stScale(p)-1)*6;if(!(d<reach&&b.z<hz))return;
+      const sc2=-d*1.25+p.z*.9+(p.r.reb-60)/16+(stScale(p)-1)*8+(p.boxT>0?1.1:0)+(p.me&&!s.auto?.35+stSupEdge(s)*.45:0)+Math.random()*.7;if(sc2>gs){gs=sc2;got=p}});
     if(got&&!(b.ng>s.t)){const changed=got.team!==s.poss;b.free=false;b.holder=got;b.last=got.team;got.st.reb++;s.clock=stClk();if(changed){got.st.dreb=(got.st.dreb||0)+1;s.poss=got.team;s.cleared=false;stPop(got.x,got.y-2,got.team==='A'?'Rebound':'Their ball','#9cc2ff')}else{s.cleared=true;if(b.shotTeam===got.team&&stLoc(got))stPop(got.x,got.y-2,'Offensive board!','#3ddc84')}got.rebT=s.t;b.shotTeam=null;
       if(got.team==='A'&&!s.auto&&!s.opt.online)s.ctrl=got}}}
 
@@ -25658,6 +25805,110 @@ function hczDone(title,sub,next){const b=$('#hczBody');if(!b)return;b.innerHTML=
 openFeedback=async function(tab){hczOpen(tab==='mine'?'mine':'suggest')};
 openReport=function(o){o=o||{};if(!P.signed)return openSignIn();HCZ.reason=o.reason||'';HCZ.where=o.where||'';hczOpen('report',Object.assign({},o))};
 openRules=function(){hczOpen('rules')};
+
+/* ===== Supporter 2.0: a proper sales page, a button everyone can see, and a small Street rebounding edge vs the computer ===== */
+/* new perks go into the same list the profile and Locker use */
+if(!SUP_PERKS.some(r=>/Street/.test(r[0]))){SUP_PERKS.splice(3,0,['Street: better rebounding against the computer (never online or Ranked)','Small edge','Bigger edge']);
+  SUP_PERKS.splice(9,0,['Play new modes early when they open to Supporters first','✓','✓'])}
+/* Street: how much extra rebounding your own player gets. Only vs the computer: never online, never Ranked, never auto-play */
+function stSupEdge(s){try{if(!s||s.auto||s.opt.online||s.opt.ranked||s.netClient||s.net)return 0;return isPlus()?1:isSup()?.6:0}catch(e){return 0}}
+/* what a month of perks is worth in tickets, counted the careful way: the lowest daily streak, packs at shop price */
+function supWorth(tier){const daily=60*((tier==='plus'?3:2)-1)*30;const packs=Math.round((tier==='plus'?3:1)*4.345)*300;return{daily,packs,total:daily+packs}}
+const SUPX={faq:-1};
+const supMem=()=>(typeof DB!=='undefined'&&DB.mem)||P.mem||null;
+const supPortal=()=>((LIVE.feed.cfg||{}).pay||{}).portal||'';
+/* paying through Stripe right now (not a gift): changes must go through the portal so nobody pays twice */
+const supPaying=()=>{const m=supMem();return!!(SUP()&&m&&m.plan!=='gift'&&(m.source||'stripe')==='stripe')};
+/* what a free player gets on each row, so the table is fair */
+function supFree(t){return /Tickets from every game/.test(t)?'Standard':/Daily check-in/.test(t)?'1×':/Saved leagues/.test(t)?'5 slots':/training sessions/.test(t)?'1':'–'}
+const supShort=v=>/^Everything in Supporter, plus/.test(v)?'All of Supporter + Prism frame, name style, Crown banner and emblem':v;
+const supNum=n=>Math.round(n).toLocaleString();
+function supTierIcon(t,sz){return t==='plus'?icon('M3 18h18M4 18L3 8l5 4 4-7 4 7 5-4-1 10',sz||22):icon('M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z',sz||22)}
+function supBuyBtn(tier,plan,big){const t=SUP();const link=supLink(tier,plan);const p=supPrice(tier,plan);
+  const M=supMem();const portal=supPortal();
+  if(t===tier&&(!M||M.plan===plan||!supPaying()))return`<button class="supx-buy own" disabled>${icon('M20 6L9 17l-5-5',18)} Your plan</button>`;
+  if(supPaying()&&portal)return`<a class="supx-buy ${tier}${big?' big':''}" href="${esc(portal)}" target="_blank" rel="noopener" data-manage="switch"><span>${t===tier?'Switch to '+SUP_PLAN[plan][0].toLowerCase():(tier==='plus'?'Upgrade to ':'Switch to ')+SUP_NAME[tier]}</span><small>${usd(p)} / ${SUP_PLAN[plan][1]} · no double charge</small></a>`;
+  if(supPaying())return`<button class="supx-buy off" disabled><span>Plan changes open soon</span></button>`;
+  if(link&&DB.ok&&DB.pid)return`<a class="supx-buy ${tier}${big?' big':''}" href="${esc(link)}${link.includes('?')?'&':'?'}client_reference_id=${encodeURIComponent(DB.pid)}" target="_blank" rel="noopener" data-buy="${tier}"><span>${t&&tier==='plus'?'Upgrade to':'Get'} ${SUP_NAME[tier]}</span><small>${usd(p)} / ${SUP_PLAN[plan][1]}</small></a>`;
+  if(!P.signed)return`<button class="supx-buy ${tier}${big?' big':''}" data-supsign><span>Sign in to get ${SUP_NAME[tier]}</span><small>Your pass is tied to your account</small></button>`;
+  return`<button class="supx-buy off" disabled><span>${DB.ok?'Coming soon':'Connect to the internet to buy'}</span></button>`}
+openSupporter=function(){const t=SUP();const m=DB.mem||P.mem;const plan=SUPV.plan;
+  const perWeek=tier=>{const p=supPrice(tier,plan);return plan==='week'?p:plan==='month'?p/4.345:p/52.18};
+  const save=tier=>{const y=supPrice(tier,'year'),w=supPrice(tier,'week')*52.18;return Math.max(0,Math.round((1-y/w)*100))};
+  const W={sup:supWorth('sup'),plus:supWorth('plus')};
+  const HL={sup:[['Tickets from every game','+50%'],['Daily check-in','2×'],['Free mystery pack','1 a week'],['XP on everything','+10%'],['Street rebounding vs the computer','Small edge'],['Green star badge','Everywhere']],
+            plus:[['Tickets from every game','2×'],['Daily check-in','3×'],['Free mystery packs','3 a week'],['XP on everything','+25%'],['Street rebounding vs the computer','Bigger edge'],['Gold crown, custom title, animated card','All yours']]};
+  const card=tier=>`<div class="supx-card ${tier}${t===tier?' mine':''}"><div class="supx-glow"></div>
+     <div class="supx-ch"><i>${supTierIcon(tier,24)}</i><div><b>${SUP_NAME[tier]}</b><small>${tier==='plus'?'Everything, maxed out':'The essentials, boosted'}</small></div>${tier==='plus'?'<em>Best value</em>':''}</div>
+     <div class="supx-price"><b>${usd(supPrice(tier,plan))}</b><span>/ ${SUP_PLAN[plan][1]}</span></div>
+     <p class="supx-sub">${plan==='week'?'Cancel anytime':`About ${usd(perWeek(tier))} a week`}${plan==='year'?` · <b>save ${save(tier)}%</b> + 5,000 🎟 bonus`:''}</p>
+     <div class="supx-worth"><span>Worth at least</span><b>🎟 ${supNum(W[tier].total)}</b><span>in extra tickets every month</span></div>
+     <ul>${HL[tier].map(([a,b])=>`<li><i>${icon('M20 6L9 17l-5-5',14)}</i><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
+     ${supBuyBtn(tier,plan,true)}</div>`;
+  const cell=v=>v==='–'?'<td class="no">–</td>':v==='✓'?`<td class="yes">${icon('M20 6L9 17l-5-5',15)}</td>`:`<td>${esc(v)}</td>`;
+  const FAQ=[['Can I cancel anytime?','Yes. Tap Cancel subscription on the Supporter screen. You keep every perk until the end of the time you paid for, then your pass simply ends. No questions asked.'],
+    ['Can I switch plans later?','Anytime. Open the Supporter screen and tap Change plan. Upgrade to Supporter+ or switch between weekly, monthly and yearly, and Stripe works out the difference so you never pay twice.'],
+    ['How do I pay?','Card, Apple Pay or Google Pay, handled by Stripe, the same company big apps use. Hall Pass never sees your card number.'],
+    ['How fast do I get my perks?','Within seconds of paying. You come straight back to the game and everything switches on by itself.'],
+    ['Is it pay to win?','Almost everything is cosmetic or makes rewards come faster. The one gameplay perk is a small rebounding edge in Street, and only in games against the computer. Online games and Ranked are always a level playing field.'],
+    ['What happens to my stuff if my pass ends?','Everything you earned or unlocked with tickets stays yours. Only the Supporter-only looks and the boosts pause until you come back.'],
+    ['Who am I supporting?','Hall Pass is built and run by one developer. Your pass pays for the servers and for new games and updates.']];
+  const you=P.signed?esc(P.name):'You';
+  const status=t?`<div class="supx-status ${t}"><i>${supTierIcon(t,26)}</i><div><span class="label">Your pass</span><b>You're a ${SUP_NAME[t]}</b><small>${m&&m.plan==='gift'?'Gifted by the developer':m&&SUP_PLAN[m.plan]?SUP_PLAN[m.plan][0]+' plan':''} · ${m?(m.status==='cancels'?'ends ':'renews ')+new Date(m.until).toLocaleDateString():''}</small></div>
+     <div class="supx-sact">${supPacksLeft()?`<button class="btn btn-go" id="supPack">Open free pack (${supPacksLeft()} left)</button>`:''}${supPickOpen()?`<button class="btn btn-ghost" id="supPick">Claim your free monthly pick</button>`:''}</div>
+     ${supPaying()?`<div class="supx-manage"><div class="supx-mrow"><a class="supx-mbtn" ${supPortal()?`href="${esc(supPortal())}" target="_blank" rel="noopener" data-manage="change"`:'aria-disabled="true"'}>${icon('M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',18)}<span><b>Change plan</b><small>Switch tier or weekly, monthly, yearly</small></span></a>
+       <a class="supx-mbtn cancel" ${supPortal()?`href="${esc(supPortal())}" target="_blank" rel="noopener" data-manage="cancel"`:'aria-disabled="true"'}>${icon('M18 6L6 18M6 6l12 12',18)}<span><b>Cancel subscription</b><small>Two taps, no questions asked</small></span></a></div>
+       <p class="supx-mnote">${m&&m.status==='cancels'?`Your pass is set to end on <b>${new Date(m.until).toLocaleDateString()}</b>. Changed your mind? Open <b>Change plan</b> and tap <b>Renew</b>.`:`Both open Stripe's secure page. Enter the email you paid with and you're in. Cancelling keeps every perk until <b>${m?new Date(m.until).toLocaleDateString():'the end of your period'}</b>, and you're never charged again. Upgrades switch on right away and you only pay the difference.`}</p></div>`:m&&m.plan==='gift'?`<p class="supx-mnote">This pass was a gift, so there's nothing to cancel. It simply ends on ${new Date(m.until).toLocaleDateString()}.</p>`:''}</div>`:'';
+  lgOpenModal(`<div class="supx">
+   <div class="supx-hero"><div class="supx-orbs"><span></span><span></span><span></span></div>
+    <span class="supx-kick">${supTierIcon('plus',14)} Hall Pass Supporter</span>
+    <h2>Play more. Earn faster.<br><em>Look legendary.</em></h2>
+    <p>Double the tickets, free packs every week, exclusive looks and a crown next to your name. And you keep Hall Pass online and growing.</p>
+    <div class="supx-preview"><span class="supx-nm sup">${you} <b class="supb">★</b></span><span class="supx-nm plus">${you} <b class="supb plus">${icon('M3 18h18M4 18L3 8l5 4 4-7 4 7 5-4-1 10',12)}</b></span><small>How your name looks on every leaderboard</small></div>
+    ${t==='plus'?'':`<div class="supx-herocta">${supBuyBtn('plus',plan,true)}<button class="supx-alt" id="supSeeAll">Compare plans ${icon('M6 9l6 6 6-6',14)}</button></div>`}</div>
+   ${status}
+   <div class="supx-plans" role="tablist">${Object.entries(SUP_PLAN).map(([k,v])=>`<button role="tab" class="${plan===k?'on':''}" data-supp="${k}">${v[0]}${k==='year'?`<em>Save up to ${Math.max(save('sup'),save('plus'))}%</em>`:''}</button>`).join('')}</div>
+   <div class="supx-grid" id="supCards">${card('sup')}${card('plus')}</div>
+   <div class="supx-value"><div><b>🎟 ${supNum(W.plus.total)}+</b><span>extra tickets a month with Supporter+, before game bonuses</span></div><div><b>${3*4}+</b><span>free mystery packs a month with Supporter+</span></div><div><b>2×</b><span>tickets from every single game you finish</span></div><div><b>5,000 🎟</b><span>bonus and the Founder title on any yearly plan</span></div></div>
+   <div class="supx-tbl"><h3>Everything you get</h3><div class="supx-tw"><table><thead><tr><th></th><th>Free</th><th class="s">${supTierIcon('sup',14)} Supporter</th><th class="p">${supTierIcon('plus',14)} Supporter+</th></tr></thead><tbody>
+     ${SUP_PERKS.map(r=>`<tr><td>${esc(r[0])}</td>${cell(supFree(r[0]))}${cell(r[1])}${cell(supShort(r[2]))}</tr>`).join('')}</tbody></table></div></div>
+   <div class="supx-faq"><h3>Questions</h3>${FAQ.map(([q,a],i)=>`<div class="supx-q${SUPX.faq===i?' on':''}"><button data-faq="${i}"><span>${q}</span>${icon('M6 9l6 6 6-6',16)}</button><p>${a}</p></div>`).join('')}</div>
+   <div class="supx-trust"><span>${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',15)} Secure checkout by Stripe</span><span>${icon('M20 6L9 17l-5-5',15)} Cancel anytime</span><span>${icon('M13 2L3 14h8l-1 8 10-12h-8z',15)} Perks start in seconds</span></div>
+   ${t==='plus'?'':`<div class="supx-sticky"><div><b>${t?'Go all the way with Supporter+':'Ready to level up?'}</b><small>${usd(supPrice('plus',plan))} / ${SUP_PLAN[plan][1]} · cancel anytime</small></div>${supBuyBtn('plus',plan)}</div>`}
+  </div>`,true);
+  $('#modal').classList.add('supxm');
+  $$('[data-supp]').forEach(b=>b.onclick=()=>{SUPV.plan=b.dataset.supp;try{sfx('click')}catch(e){}const sc=$('#modalBox').scrollTop;openSupporter();$('#modalBox').scrollTop=sc});
+  $$('[data-buy]').forEach(a=>a.addEventListener('click',()=>{store.set('hp_buying',Date.now());try{dbEvent('buy_click',{tier:a.dataset.buy,plan})}catch(e){}}));
+  $$('[data-supsign]').forEach(b=>b.onclick=()=>{closeAll();setTimeout(()=>{try{openSignIn()}catch(e){try{$('#acctBtn').click()}catch(e2){}}},250)});
+  $$('[data-manage]').forEach(a=>a.addEventListener('click',()=>{store.set('hp_buying',Date.now());try{dbEvent('sup_manage',{k:a.dataset.manage})}catch(e){}}));
+  $$('[data-faq]').forEach(b=>b.onclick=()=>{const i=+b.dataset.faq;SUPX.faq=SUPX.faq===i?-1:i;$$('.supx-q').forEach((q,k)=>q.classList.toggle('on',k===SUPX.faq))});
+  const sa=$('#supSeeAll');if(sa)sa.onclick=()=>{const c=$('#supCards');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
+  const sp=$('#supPack');if(sp)sp.onclick=()=>{closeAll();setTimeout(()=>openPack(true),250)};
+  const pk=$('#supPick');if(pk)pk.onclick=()=>{closeAll();setTimeout(()=>openLocker('shop'),250)};
+  try{dbEvent('sup_view',{plan})}catch(e){}};
+/* the modal class goes away when anything else opens */
+{const _c=closeAll;closeAll=function(){try{$('#modal').classList.remove('supxm')}catch(e){}return _c.apply(this,arguments)}}
+/* a button everyone can see: gold for players without a pass, their badge for Supporters */
+function supNavPaint(){const tools=$('.navtools');if(!tools)return;let b=$('#supNav');if(!b){b=document.createElement('button');b.id='supNav';b.className='nb supnav';b.onclick=()=>{try{sfx('click')}catch(e){}openSupporter()};tools.insertBefore(b,tools.firstChild)}
+  const t=SUP();b.dataset.t=t||'none';b.innerHTML=t?`${supTierIcon(t,16)}<span>${SUP_NAME[t]}</span>`:`${supTierIcon('plus',16)}<span>Get Supporter</span>`;b.title=t?'Your Supporter pass':'Become a Supporter: double tickets, free packs, exclusive looks'}
+{const _r=refreshNav;refreshNav=function(){const r=_r.apply(this,arguments);try{supNavPaint()}catch(e){}return r}}
+setTimeout(()=>{try{supNavPaint()}catch(e){}},50);
+/* making sure the game notices a purchase, a renewal, a cancellation or a pass running out:
+   1) the live database feed (already there), 2) back from checkout in any tab, 3) other tabs hear about it,
+   4) a quiet check every few minutes, 5) a pass that runs out switches off on the spot */
+const SUPW={last:0,tier:null,poll:null};
+async function supCheck(why){if(typeof DB==='undefined'||!DB.ok||!P.signed)return;const now=Date.now();if(now-SUPW.last<4000)return;SUPW.last=now;const was=SUP();await memLoad();const is=SUP();
+  if(is!==was){try{localStorage.setItem('hp_supok',JSON.stringify({t:now,tier:is}))}catch(e){}try{supNavPaint()}catch(e){}if($('#modal.on.supxm'))openSupporter()}return is}
+function supWatchPurchase(){const t=+store.get('hp_buying',0);if(!t||Date.now()-t>30*60*1000)return;if(SUPW.poll)return;let n=0;const was=SUP();
+  try{toastLite('Checking for your new pass…')}catch(e){}
+  SUPW.poll=setInterval(async()=>{n++;SUPW.last=0;await supCheck('buy');if(SUP()&&SUP()!==was||n>=40){clearInterval(SUPW.poll);SUPW.poll=null;if(SUP()!==was)store.set('hp_buying',0)}},3000)}
+addEventListener('focus',()=>{supWatchPurchase();supCheck('focus')});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){supWatchPurchase();supCheck('vis')}});
+addEventListener('storage',e=>{if(e.key==='hp_supok'){SUPW.last=0;supCheck('tab')}});
+setInterval(()=>{if(document.visibilityState==='visible')supCheck('tick')},5*60*1000);
+setInterval(()=>{const t=SUP();if(t!==SUPW.tier){const first=SUPW.tier===null;SUPW.tier=t;if(!first){try{memApply();saveP()}catch(e){}try{supNavPaint()}catch(e){}if(!t)try{toast('Your Supporter pass has ended','Thanks for supporting Hall Pass! You can renew anytime from the Supporter button.','M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z')}catch(e){}}}},20000);
+/* the thank-you page also tells other open tabs */
+{const _m=memSet;memSet=function(m){const was=SUP();const r=_m.apply(this,arguments);const is=SUP();if(is&&is!==was){try{localStorage.setItem('hp_supok',JSON.stringify({t:Date.now(),tier:is}))}catch(e){}store.set('hp_buying',0)}try{supNavPaint()}catch(e){}return r}}
 
 /* ============ ROUTING ============ */
 function go(v){SIM=null;RUN++;leaveOnline();CURV=v;if(v==='home')renderHome();window.scrollTo({top:0})}
