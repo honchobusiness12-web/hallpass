@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796229390">
+<meta name="hp-build" content="1796244734">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -23,6 +23,9 @@
 <meta name="twitter:image" content="https://hallpass.live/og.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Free basketball game in your browser. Draft all-time legends from 8 decades, simulate seasons and playoffs, run online leagues with friends, play Street 1-on-1, and solve the Daily Five puzzle.">
+<link rel="preconnect" href="https://lijicevoqjakcewfgtbn.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -5646,6 +5649,265 @@ body.gamefs .gfgame .gfbelow{display:none}
 @media (max-width:520px){.avtop{gap:8px}.avtt h1{font-size:20px}.avstage{height:50vh}.avseg button{padding:6px 9px;font-size:11px}.avplate b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.avpane{animation:none}}
 
+/* ===== HQ: the Control Room, mod panel and support panel, rebuilt ===== */
+.csl.hqz{position:relative;isolation:isolate;background:radial-gradient(1200px 600px at 85% -10%,color-mix(in srgb,var(--ca) 10%,transparent),transparent 60%),#070a14}
+.hqzaur{position:fixed;inset:64px 0 0 256px;pointer-events:none;z-index:-1;overflow:hidden}
+.hqzaur i{position:absolute;width:46vw;height:46vw;border-radius:50%;filter:blur(90px);opacity:.16;animation:hqzFloat 26s ease-in-out infinite}
+.hqzaur i:nth-child(1){background:var(--ca);left:-10%;top:-20%}.hqzaur i:nth-child(2){background:#7b5cff;right:-15%;top:20%;animation-delay:-9s;animation-duration:31s}.hqzaur i:nth-child(3){background:#1fb6ff;left:30%;bottom:-35%;animation-delay:-17s;animation-duration:37s}
+@keyframes hqzFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6vw,4vh) scale(1.12)}66%{transform:translate(-4vw,7vh) scale(.92)}}
+/* sidebar */
+.hqz .cslside{background:linear-gradient(180deg,rgba(12,16,30,.92),rgba(8,11,22,.92));backdrop-filter:blur(14px);gap:6px;padding:14px 10px}
+.hqz .cslbrand{padding:6px 6px 10px}.hqz .cslmark{position:relative;box-shadow:0 0 0 1px color-mix(in srgb,var(--ca) 40%,transparent),0 8px 24px color-mix(in srgb,var(--ca) 30%,transparent)}
+.hqz .cslmark::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--ca);opacity:0;animation:hqzPing 3s ease-out infinite}
+@keyframes hqzPing{0%{opacity:.6;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+.hqz .cslsearch{transition:border-color .2s,box-shadow .2s}.hqz .cslsearch:hover{border-color:color-mix(in srgb,var(--ca) 50%,transparent);box-shadow:0 0 0 4px var(--cag)}
+.hqz .cslgrp{display:flex;flex-direction:column;gap:1px;margin-top:4px}
+.hqz .cslgl{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;padding:6px 8px 4px;border-radius:6px;transition:color .2s}.hqz .cslgl:hover{color:var(--text)}
+.hqz .cslgl svg{transition:transform .25s;opacity:.6}.hqz .cslgrp.shut .cslgl svg{transform:rotate(-90deg)}
+.hqz .cslgrp.shut .cslnb{display:none}
+.hqz .cslnb{padding:7px 10px;font-size:13.5px;position:relative;overflow:hidden;animation:hqzNav .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*18ms)}
+@keyframes hqzNav{from{opacity:0;transform:translateX(-8px)}}
+.hqz .cslnb::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:translateX(-100%);transition:transform .5s}
+.hqz .cslnb:hover::before{transform:translateX(100%)}.hqz .cslnb:hover svg{transform:scale(1.12);color:var(--ca);opacity:1}.hqz .cslnb svg{transition:transform .2s,color .2s}
+.hqz .cslnb.on{box-shadow:inset 3px 0 0 var(--ca),0 6px 20px -8px var(--cag)}
+.hqz .cslbd{animation:hqzPop .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes hqzPop{from{transform:scale(0)}}
+/* header */
+.hqz .cslhead{position:sticky;top:64px;z-index:6;margin:-18px calc(-1*clamp(14px,2.4vw,32px)) 0;padding:14px clamp(14px,2.4vw,32px) 12px;background:linear-gradient(180deg,rgba(7,10,20,.94),rgba(7,10,20,.78));backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);align-items:center}
+.hqz .cslcrumb small{color:var(--ca);letter-spacing:.14em}.hqz .cslcrumb h1{background:linear-gradient(90deg,#fff 30%,color-mix(in srgb,var(--ca) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;animation:hqzIn .45s cubic-bezier(.2,.8,.2,1) both}
+.hqz .cslcrumb p{animation:hqzIn .45s .06s cubic-bezier(.2,.8,.2,1) both}
+.hqzhx{display:flex;align-items:center;gap:8px;margin-left:10px}
+.hqzpin,.hqzkeys{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--mute);cursor:pointer;display:grid;place-items:center;font:800 14px Inter,system-ui,sans-serif;transition:all .2s}
+.hqzpin:hover,.hqzkeys:hover{color:#fff;border-color:var(--ca)}.hqzpin.on{color:#ffd25a;border-color:#ffd25a;background:rgba(255,210,90,.12)}.hqzpin.on svg{fill:#ffd25a}
+.hqzclock{font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-variant-numeric:tabular-nums}
+.hqzconn{cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:6px}.hqzconn b{font-size:11px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.08)}.hqzconn b.good{color:#3ddc84}.hqzconn b.ok{color:#ffd25a}.hqzconn b.slow{color:#ff8a8a}
+.hqzbars{display:inline-flex;align-items:flex-end;gap:2px;height:16px}.hqzbars i{width:3px;border-radius:2px;background:#3ddc84;opacity:.8;display:block}.hqzbars i.o{background:#ffd25a}.hqzbars i.s{background:#ff8a8a}
+.hqz .cslpill.ok i{animation:hqzBeat 1.6s ease-in-out infinite}@keyframes hqzBeat{50%{box-shadow:0 0 0 5px rgba(61,220,132,.0),0 0 0 2px rgba(61,220,132,.5)}}
+/* body: cards come in */
+.hqzin{animation:hqzIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes hqzIn{from{opacity:0;transform:translateY(10px) scale(.99)}}
+.hqz .card{border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 40px -24px rgba(0,0,0,.6);transition:border-color .25s,transform .25s}
+.hqz .card:hover{border-color:rgba(255,255,255,.14)}
+.hqz .cslbody{gap:12px}
+.hqz .kpi{position:relative;overflow:hidden}.hqz .kpi::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:80%;background:radial-gradient(closest-side,var(--cag),transparent);opacity:.7;transition:transform .4s}.hqz .kpi:hover::after{transform:translateY(-20%)}
+.hqz .kpi:hover,.hqz .qact button:hover{transform:translateY(-3px)}
+.hqz .kpi b{font-size:28px;font-variant-numeric:tabular-nums}
+.hqz .qact button{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}.hqz .qact button svg{color:var(--ca);transition:transform .25s}.hqz .qact button:hover svg{transform:scale(1.18) rotate(-6deg)}
+.hqz .qact button::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--cag),transparent 60%);opacity:0;transition:opacity .25s}.hqz .qact button:hover::after{opacity:1}
+.hqz .admlive>div{transition:background .2s;border-radius:10px}.hqz .admlive>div:hover{background:rgba(255,255,255,.04)}.hqz .admlive i.ok{animation:hqzBeat 1.8s ease-in-out infinite}
+/* mission control */
+.hqzmc{display:flex;flex-direction:column;gap:12px}
+.hqzhero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:20px 22px;border-radius:22px;border:1px solid color-mix(in srgb,var(--ca) 35%,transparent);background:radial-gradient(600px 240px at 0 0,var(--cag),transparent 70%),linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.01));animation:hqzIn .5s cubic-bezier(.2,.8,.2,1) both}
+.hqzhero::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.06) 50%,transparent 65%);transform:translateX(-100%);animation:hqzSweep 6s ease-in-out 1s infinite}
+@keyframes hqzSweep{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+.hqzeyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.hqzeyebrow i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18);animation:hqzBeat 1.6s infinite}.hqzeyebrow i.bad{background:#ff5f6d;box-shadow:0 0 0 4px rgba(255,95,109,.2)}
+.hqzhero h2{margin:6px 0 4px;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}.hqzhero p{margin:0;color:var(--mute)}.hqzhero p b{color:#fff}.hqzwarn{color:#ffb43a;font-weight:700}.hqzgood{color:#3ddc84;font-weight:700}
+.hqzqk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.hqzqk button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer;transition:all .2s}
+.hqzqk button:hover{border-color:var(--ca);background:var(--cag);transform:translateY(-2px)}.hqzqk kbd{font:600 10px ui-monospace,monospace;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--mute)}
+.hqzring{position:relative;width:120px;height:120px}.hqzring svg{width:100%;height:100%;transform:rotate(-90deg)}.hqzring circle{fill:none;stroke-width:10}.hqzring .t{stroke:rgba(255,255,255,.08)}
+.hqzring .v{stroke:var(--ca);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:calc(314 - 314*var(--p));animation:hqzRing 1.2s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 6px var(--ca))}@keyframes hqzRing{from{stroke-dashoffset:314}}
+.hqzring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.hqzring b{font-size:30px;font-weight:900}.hqzring small{font-size:11px;color:var(--mute)}
+.hqzneed{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.hqzneed button{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));color:#fff;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s;animation:hqzIn .5s cubic-bezier(.2,.8,.2,1) both}
+.hqzneed button:nth-child(2){animation-delay:50ms}.hqzneed button:nth-child(3){animation-delay:100ms}.hqzneed button:nth-child(4){animation-delay:150ms}.hqzneed button:nth-child(5){animation-delay:200ms}
+.hqzneed button svg{flex:none;width:36px;height:36px;padding:8px;border-radius:11px;background:rgba(255,255,255,.06);color:var(--mute)}
+.hqzneed button span{display:flex;flex-direction:column}.hqzneed b{font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.hqzneed small{color:var(--mute);font-size:12px;margin-top:3px}
+.hqzneed button:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.hqzneed button.hot{border-color:rgba(255,95,109,.45);box-shadow:0 10px 30px -14px rgba(255,95,109,.6)}.hqzneed button.hot svg{background:rgba(255,95,109,.16);color:#ff8a8a;animation:hqzWig 2.4s ease-in-out infinite}
+@keyframes hqzWig{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-10deg)}96%{transform:rotate(10deg)}}
+.hqz .lg-grid{gap:12px;margin-top:0!important}.hqz .stack{gap:12px}
+/* notes */
+.hqznh{display:flex;justify-content:space-between;align-items:baseline}.hqznh small{color:var(--mute);font-size:11px}
+.hqztodo{display:flex;flex-direction:column;gap:4px;margin:8px 0;max-height:220px;overflow:auto}
+.hqzti{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.03);cursor:pointer;animation:hqzIn .3s both}.hqzti span{flex:1;font-size:13.5px;transition:color .2s}.hqzti.done span{text-decoration:line-through;color:var(--mute)}
+.hqzti input{accent-color:var(--ca);width:16px;height:16px}.hqzti button{border:0;background:none;color:var(--mute);cursor:pointer;opacity:0;transition:opacity .2s}.hqzti:hover button{opacity:1}
+.hqzadd input{width:100%;padding:10px 12px;border-radius:11px;border:1px dashed rgba(255,255,255,.16);background:rgba(0,0,0,.2);color:#fff;font:600 13.5px Inter,system-ui,sans-serif}.hqzadd input:focus{border-style:solid;border-color:var(--ca);outline:0}
+/* shortcuts */
+.hqzkb{max-width:560px;padding:20px}.hqzkb h3{margin:0 0 12px}.hqzkg{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.hqzkg div{display:flex;align-items:center;gap:5px;font-size:13px}.hqzkg span{margin-left:6px;color:var(--mute)}
+.hqzkg kbd{min-width:22px;text-align:center;padding:3px 6px;border-radius:6px;border:1px solid rgba(255,255,255,.18);border-bottom-width:2px;background:rgba(255,255,255,.06);font:700 11px ui-monospace,monospace}
+/* health */
+.hqzhealth{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.hqzhh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.hqzhh h3{margin:2px 0}
+.hqzchecks{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hqzck{display:grid;grid-template-columns:14px 180px 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);animation:hqzIn .4s both;animation-delay:calc(var(--i)*60ms);font-size:13.5px}
+.hqzck span{color:var(--mute)}.hqzck i{width:12px;height:12px;border-radius:50%;background:#7a8094}
+.hqzck.run i{border:2px solid var(--ca);border-top-color:transparent;background:none;animation:hqzSpin .8s linear infinite}@keyframes hqzSpin{to{transform:rotate(360deg)}}
+.hqzck.ok i{background:#3ddc84;box-shadow:0 0 10px #3ddc84}.hqzck.warn i{background:#ffd25a}.hqzck.bad i{background:#ff5f6d;box-shadow:0 0 10px #ff5f6d}.hqzck.bad{border-color:rgba(255,95,109,.3)}
+.hqzsteps{display:flex;flex-direction:column;gap:0;margin:10px 0;position:relative}.hqzsteps div{display:grid;grid-template-columns:80px 1fr;gap:10px;padding:7px 0 7px 14px;border-left:2px solid var(--ca);animation:hqzIn .4s both;animation-delay:calc(var(--i)*90ms);font-size:13px}.hqzsteps b{font-variant-numeric:tabular-nums;color:var(--ca)}
+.hqzspark svg{width:100%;height:56px;display:block}.hqzspark polyline{stroke-dasharray:600;stroke-dashoffset:600;animation:hqzDraw 1.2s ease forwards}@keyframes hqzDraw{to{stroke-dashoffset:0}}.hqzspark small{color:var(--mute);font-size:12px}
+/* errors and backups */
+.hqzerr{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);margin-top:6px;animation:hqzIn .35s both;animation-delay:calc(var(--i,0)*40ms)}.hqzerr b{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-word}.hqzerr small{display:block;color:var(--mute);font-size:11.5px}
+.hqzcnt{font-weight:900;color:#ff8a8a;padding:3px 9px;border-radius:999px;background:rgba(255,95,109,.12)}
+.hqzskel{height:44px;border-radius:12px;margin-top:6px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:hqzShim 1.2s linear infinite}@keyframes hqzShim{to{background-position:-200% 0}}
+.hqzhist{display:flex;flex-direction:column;margin-top:10px;position:relative}.hqzhist::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--ca),transparent)}
+.hqzhr{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:8px 0;animation:hqzIn .35s both;animation-delay:calc(var(--i)*40ms)}.hqzhr small{display:block;color:var(--mute);font-size:12px}.hqzdot{width:14px;height:14px;border-radius:50%;background:#0b1020;border:3px solid var(--ca);z-index:1}
+/* help center admin */
+.hqzrf{display:grid;grid-template-columns:1.2fr 1.6fr auto auto;gap:8px;margin:10px 0}.hqzrf input,.hqzrf select{padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font:600 13.5px Inter,system-ui,sans-serif}
+#hqzFaqF{grid-template-columns:1fr 2fr auto}
+.hqzroad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hqzcol{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:rgba(255,255,255,.025);min-height:90px}
+.hqzrc{padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:3px;animation:hqzIn .3s both}.hqzrc small{color:var(--mute);font-size:12px}.hqzra{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.hqzfaq{display:flex;flex-direction:column;gap:6px}
+.hqzroadb{margin-left:auto}
+/* mod and support dashboards pick up the same motion */
+.hqz .cslatt,.hqz .cslmsg,.hqz .csltr,.hqz .cslempty{animation:hqzIn .45s cubic-bezier(.2,.8,.2,1) both}
+.hqz .cslmsg.them{border-radius:16px 16px 16px 4px}.hqz .cslmsg.us{border-radius:16px 16px 4px 16px}
+@media (max-width:1100px){.hqzneed{grid-template-columns:repeat(3,minmax(0,1fr))}.hqzhealth{grid-template-columns:1fr}}
+@media (max-width:820px){.hqzaur{inset:64px 0 0 0}.hqzhero{grid-template-columns:1fr}.hqzring{display:none}.hqzneed{grid-template-columns:repeat(2,minmax(0,1fr))}.hqzroad{grid-template-columns:1fr}.hqzrf,#hqzFaqF{grid-template-columns:1fr}.hqzck{grid-template-columns:14px 1fr}.hqzck span{grid-column:2}.hqzclock{display:none}.hqzkg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hqz *,.hqzaur i{animation:none!important;transition:none!important}}
+.hqz .cslcols{display:block;columns:2 360px;column-gap:12px}.hqz .cslcols>*{break-inside:avoid;margin:0 0 12px;display:block;width:100%}
+.hqz .cslkpi{position:relative;overflow:hidden;border-radius:16px!important;transition:transform .2s,border-color .2s;animation:hqzIn .45s cubic-bezier(.2,.8,.2,1) both}.hqz .cslkpi:nth-child(2){animation-delay:50ms}.hqz .cslkpi:nth-child(3){animation-delay:100ms}.hqz .cslkpi:nth-child(4){animation-delay:150ms}
+.hqz .cslkpi:hover{transform:translateY(-3px);border-color:var(--ca)!important}.hqz .cslkpi::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,var(--cag),transparent)}
+.hqz .cslkpi b{font-size:28px;font-variant-numeric:tabular-nums}
+/* ===== HQ 2: rail + section panel, switches, one-screen overview ===== */
+.csl-admin.hqz{grid-template-columns:292px minmax(0,1fr)}
+.hqz .hqz2side{display:grid;grid-template-columns:64px 1fr;gap:0;padding:0;overflow:hidden}
+.hqzrail{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;border-right:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.22);overflow-y:auto;scrollbar-width:none}
+.hqzrbrand{width:42px;height:42px;border-radius:13px;border:0;display:grid;place-items:center;margin-bottom:8px;cursor:pointer;color:#0b1020;background:linear-gradient(135deg,var(--ca),#ff5f78);box-shadow:0 8px 20px -6px var(--ca);transition:transform .2s}.hqzrbrand:hover{transform:rotate(-6deg) scale(1.06)}
+.hqzrs{position:relative;width:52px;padding:8px 0 6px;border-radius:12px;border:0;background:none;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 9.5px Inter,system-ui,sans-serif;letter-spacing:.02em;transition:color .2s,background .2s}
+.hqzrs:hover{color:#fff;background:rgba(255,255,255,.06)}.hqzrs.on{color:#fff;background:var(--cag)}.hqzrs.on::before{content:"";position:absolute;left:-6px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--ca);animation:hqzPop .3s both}
+.hqzrs svg{transition:transform .2s}.hqzrs:hover svg{transform:translateY(-1px) scale(1.08)}
+.hqzrs>i{position:absolute;right:4px;top:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#ff5f6d;color:#fff;font:800 9.5px/16px Inter,sans-serif;font-style:normal;animation:hqzPop .4s both}
+.hqzrsp{flex:1}.hqzrs.sw{opacity:.75}
+.hqzpanel{display:flex;flex-direction:column;gap:8px;padding:14px 10px;overflow-y:auto;scrollbar-width:thin}.hqzpanel.flash .hqzlist{animation:hqzIn .3s both}
+.hqzpt{display:flex;flex-direction:column;padding:2px 6px 4px}.hqzpt b{font-size:16px}.hqzpt small{color:var(--mute);font-size:11.5px;display:flex;align-items:center;gap:5px}.hqzpt small i{width:7px;height:7px;border-radius:50%;background:#ff5f6d}.hqzpt small i.ok{background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.2)}
+.hqzpins{display:grid;grid-template-columns:1fr 1fr;gap:4px}.hqzpins button{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);color:var(--mute);font:600 12px Inter,system-ui,sans-serif;cursor:pointer;min-width:0;transition:all .2s}
+.hqzpins button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hqzpins button:hover,.hqzpins button.on{color:#fff;border-color:color-mix(in srgb,var(--ca) 45%,transparent)}.hqzpins svg{flex:none;color:#ffd25a}
+.hqzsect{display:flex;align-items:center;gap:8px;padding:8px 6px 2px;font:800 10.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ca)}.hqzsect::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--ca) 40%,transparent),transparent)}
+.hqzlist{display:flex;flex-direction:column;gap:1px;animation:hqzIn .3s both}.hqzlist.rec .cslnb{font-size:12.5px;padding:6px 10px;opacity:.85}
+.hqzswbtn{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ca) 40%,transparent);background:linear-gradient(135deg,var(--cag),transparent);color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;transition:transform .2s}.hqzswbtn:hover{transform:translateY(-2px)}.hqzswbtn span{flex:1;text-align:left}.hqzswbtn kbd{font:700 10px ui-monospace,monospace;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.1)}
+.hqz.csl-admin .hqzaur{left:292px}
+/* header: slimmer, one row */
+.hqz .cslhead{padding-block:10px}.hqz .cslcrumb h1{font-size:clamp(22px,2.4vw,28px);margin:0}.hqz .cslcrumb p{margin:2px 0 0;font-size:13px}
+.hqzhb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ca) 45%,transparent);background:var(--cag);color:#fff;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer;transition:transform .2s}.hqzhb:hover{transform:translateY(-1px)}
+/* jump bar and folding */
+.hqztoc{position:sticky;top:132px;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px;margin:0 0 2px;border-radius:14px;background:rgba(10,14,26,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.07)}.hqztoc::-webkit-scrollbar{display:none}
+.hqztoc button{flex:none;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:none;color:var(--mute);font:700 12px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:all .2s}.hqztoc button:hover{color:#fff}.hqztoc button.on{color:#0b1020;background:var(--ca);border-color:var(--ca)}
+.hqzfoldable{position:relative}.hqzfold{position:absolute;right:10px;top:10px;z-index:2;width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:all .2s}.hqzfold:hover{color:#fff;border-color:var(--ca)}
+.hqzcol>*:not(.hqzfold):not(.label):not(h3):not(.admthemehd):not(.hqzhh):not(.mphd){display:none!important}.hqzcol .hqzfold svg{transform:rotate(-90deg)}.hqzcol{padding-block:12px!important;opacity:.85}
+.hqzhl{animation:hqzGlow 1.2s ease}@keyframes hqzGlow{0%{box-shadow:0 0 0 0 var(--ca)}30%{box-shadow:0 0 0 3px var(--ca)}100%{box-shadow:0 0 0 0 transparent}}
+/* compact density */
+.csl.dense .card{padding:12px!important}.csl.dense .cslbody,.csl.dense .cslmain{gap:8px}.csl.dense .cslnb{padding:5px 10px}.csl.dense .kpi{padding:10px}.csl.dense .hqzhero{padding:14px 16px}.csl.dense .hqzneed button{padding:10px}
+/* overview: one screen */
+.hqzkrow{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.hqzkrow .kpi{padding:10px 12px;background:rgba(0,0,0,.22)!important;border-radius:12px}.hqzkrow .kpi .label{font-size:10px}.hqzkrow .kpi b{font-size:22px}
+.hqzbento{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:max(400px,calc(100vh - 500px))}
+.hqzbento>.card{display:flex;flex-direction:column;min-height:0;overflow:hidden;margin:0}
+.hqzqa .qact{flex:1;overflow-y:auto;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));align-content:start;scrollbar-width:thin;padding-right:2px}.hqzqa .qact button{padding:10px}.hqzqa .qact button b{font-size:13px}.hqzqa .qact button small{font-size:11px}
+.hqzch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hqzlinkb{border:0;background:none;color:var(--ca);font:700 12px Inter,system-ui,sans-serif;cursor:pointer;padding:0}
+#hqzSwO,.hqzmtb{flex:1;overflow-y:auto;scrollbar-width:thin;min-height:0}
+.hqzmtab{display:flex;gap:2px;padding:3px;border-radius:10px;background:rgba(255,255,255,.05)}.hqzmtab button{padding:6px 11px;border-radius:8px;border:0;background:none;color:var(--mute);font:700 12px Inter,system-ui,sans-serif;cursor:pointer;transition:all .2s}.hqzmtab button.on{background:#fff;color:#0b1020}
+.hqzmtp{animation:hqzIn .3s both}.hqzmtp .actlist{max-height:none!important}.hqzmtp .hqztodo{max-height:none}
+/* switches */
+.hqzsw{display:flex;flex-direction:column;gap:6px}
+.hqzswr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:border-color .25s,background .25s}
+.hqzswr>div:first-child{display:flex;flex-direction:column;min-width:0;flex:1 1 140px}.hqzswr b{font-size:13.5px}.hqzswr small{color:var(--mute);font-size:11.5px}
+.hqzswr.on{border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.06)}.hqzswr.danger{border-color:rgba(255,95,109,.45);background:rgba(255,95,109,.08)}
+.hqztg{position:relative;width:44px;height:24px;border-radius:999px;border:0;background:rgba(255,255,255,.16);cursor:pointer;flex:none;transition:background .25s}.hqztg i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.hqztg.on{background:#3ddc84}.hqztg.on i{transform:translateX(20px)}.hqzswr[data-row=maint] .hqztg.on{background:#ff5f6d}.hqztg[data-arm="1"]{animation:hczShake .4s;background:#ffb43a}
+.hqzsg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.hqzsg button{padding:5px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;font:700 11.5px Inter,system-ui,sans-serif;cursor:pointer;transition:all .15s}
+.hqzsg button:hover{border-color:var(--ca)}.hqzsg button.on{background:#3ddc84;border-color:#3ddc84;color:#0b1020}.hqzsg button.sel{border-color:#ffd25a;color:#ffd25a}.hqzsg button.off{border-color:rgba(255,95,109,.5);color:#ff8a8a}.hqzsg button.arm{background:#ffb43a;color:#0b1020}
+.hqzsg.sm button{padding:4px 7px;font-size:10.5px}.hqzsg.sm button.on.off{background:#ff5f6d;color:#fff;border-color:#ff5f6d}.hqzsg.sm button.on.sup{background:#ffd25a;border-color:#ffd25a}.hqzsg.sm button.on.owner{background:#9b8cff;border-color:#9b8cff}
+.hqzshout{display:flex;gap:6px;flex:1 1 220px}.hqzshout input{flex:1;min-width:0;padding:7px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font:600 12.5px Inter,system-ui,sans-serif}
+.hqzswr select{padding:7px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:#0d1222;color:#fff;font:600 12.5px Inter,system-ui,sans-serif}
+.hqzsw.compact .hqzswr{padding:8px 10px}
+.hqzswh{display:flex;flex-direction:column;padding:10px 4px 2px}.hqzswh b{font-size:13px}.hqzswh small{color:var(--mute);font-size:11.5px}
+.hqzacc{display:grid;grid-template-columns:1fr 1fr;gap:4px}.hqzaccr{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.03);font-size:12.5px}
+.hqzdep{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.hqzdep button{display:flex;align-items:center;gap:6px;justify-content:center;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;font:700 12px Inter,system-ui,sans-serif;cursor:pointer;transition:all .2s}.hqzdep button:hover{border-color:var(--ca);transform:translateY(-1px)}.hqzdep button.danger{border-color:rgba(255,95,109,.4);color:#ff8a8a}.hqzdep button.arm{background:#ff5f6d;color:#fff}
+/* switches drawer */
+.hqzdraw{position:fixed;inset:0;z-index:300;background:rgba(3,5,12,0);transition:background .25s}.hqzdraw.on{background:rgba(3,5,12,.55);backdrop-filter:blur(3px)}
+.hqzdrawb{position:absolute;right:0;top:0;bottom:0;width:min(560px,100vw);display:flex;flex-direction:column;background:linear-gradient(180deg,#0f1426,#0a0e1c);border-left:1px solid rgba(255,255,255,.08);box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hqzdraw.on .hqzdrawb{transform:none}.hqzdrawb header{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px 10px;border-bottom:1px solid rgba(255,255,255,.06)}.hqzdrawb h3{margin:2px 0 0;font-size:20px}
+.hqzdrawc{flex:1;overflow-y:auto;padding:12px 14px 20px}.hqzdraw.on .hqzswr{animation:hqzIn .35s both}.hqzdraw.on .hqzswr:nth-child(2){animation-delay:40ms}.hqzdraw.on .hqzswr:nth-child(3){animation-delay:80ms}.hqzdraw.on .hqzswr:nth-child(4){animation-delay:120ms}.hqzdraw.on .hqzswr:nth-child(5){animation-delay:160ms}.hqzdraw.on .hqzswr:nth-child(6){animation-delay:200ms}
+@media (max-width:1200px){.hqzbento{grid-template-columns:1fr 1fr;height:auto}.hqzbento>.card{max-height:460px}.hqzbento>.hqztabc{grid-column:1/-1}.hqzkrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.csl-admin.hqz{grid-template-columns:minmax(0,1fr)}.hqz .hqz2side{width:min(320px,86vw)}.hqzbento{grid-template-columns:1fr}.hqzacc,.hqzdep{grid-template-columns:1fr}.hqzhb span{display:none}.hqztoc{top:118px}.hqzkrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.hqzhero:has(.hqzkrow){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);padding:16px 18px}
+.hqzhero .hqzkrow{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.hqzhero h2{font-size:clamp(22px,2.4vw,30px)}
+.hqzqa .qact{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:min-content;gap:6px}
+.hqzqa .qact button{flex-direction:row!important;align-items:center!important;gap:9px!important;padding:9px 10px!important;min-height:44px}.hqzqa .qact button small{display:none}.hqzqa .qact button svg{flex:none}
+.hqzqa .qact button b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hqzbento{height:max(380px,calc(100vh - 430px))}
+@media (max-width:1100px){.hqzhero:has(.hqzkrow){grid-template-columns:1fr}}
+
+.hqzlist,.hqzlist.rec{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.hqzacc{grid-template-columns:1fr}.hqzaccr{padding:6px 10px}.hqzaccr span{font-weight:600}.hqzsg.sm{flex-wrap:nowrap}.hqzsg.sm button.on.beta{background:#5ee0ff;border-color:#5ee0ff}
+.hqz .acclist{display:grid;grid-template-columns:1fr;gap:5px}.hqz .accrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px!important;border-radius:12px;margin:0!important}.hqz .accrow b{font-size:13.5px}.hqz .accrow .chips{gap:4px;flex-wrap:nowrap}.hqz .accrow .cbtn{padding:5px 9px;font-size:11.5px}
+@media (max-width:820px){.hqz .accrow{flex-wrap:wrap}.hqz .accrow .chips{flex-wrap:wrap}}
+
+/* ===== Help & feedback ===== */
+.hczv .wrap{max-width:1180px}
+.hczhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px;flex-wrap:wrap}
+.hczhl{display:flex;align-items:center;gap:12px}.hczhl h1{margin:0;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em}.hczback{width:42px;height:42px;padding:0;justify-content:center}
+.hczhr{display:flex;gap:8px;align-items:center}
+.hczstand{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;font:700 12.5px Inter,system-ui,sans-serif;background:rgba(61,220,132,.12);color:#3ddc84;border:1px solid rgba(61,220,132,.3)}.hczstand i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 25%,transparent)}
+.hczstand.warn{background:rgba(255,210,90,.12);color:#ffd25a;border-color:rgba(255,210,90,.3)}.hczstand.bad{background:rgba(255,95,109,.12);color:#ff8a8a;border-color:rgba(255,95,109,.35)}
+.hczmine{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}.hczmine b{min-width:18px;height:18px;border-radius:9px;background:#ff5f6d;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.hcznotice{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:14px;margin-bottom:12px;background:rgba(255,180,58,.1);border:1px solid rgba(255,180,58,.3);color:#ffd9a0;font-size:13.5px}
+.hcztabs{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:5px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:14px}
+.hcztabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 8px;border:0;border-radius:12px;background:none;color:var(--mute);font:700 13.5px Inter,system-ui,sans-serif;cursor:pointer;transition:color .25s;white-space:nowrap}
+.hcztabs button:hover{color:var(--text)}.hcztabs button.on{color:#0b1020}
+.hczink{position:absolute;left:0;top:5px;bottom:5px;border-radius:12px;background:linear-gradient(135deg,#ffd25a,#ffb43a);box-shadow:0 8px 24px -8px rgba(255,180,58,.7);transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .35s;z-index:0}
+.hczbody{animation:hczIn .35s cubic-bezier(.2,.8,.2,1)}@keyframes hczIn{from{opacity:0;transform:translateY(8px)}}
+.hczgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:14px;align-items:start}
+.hczcard{padding:18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));animation:hczIn .4s both;animation-delay:calc(var(--i,0)*50ms)}
+.hczmain{display:flex;flex-direction:column;gap:12px}
+.hczsec{display:flex;align-items:center;gap:10px;transition:opacity .3s}.hczsec h3{margin:0;font-size:16px}.hczsec.dim,.dim{opacity:.4;pointer-events:none}
+.hczn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:900 12px Inter,system-ui,sans-serif;background:rgba(255,180,58,.16);color:#ffd25a;border:1px solid rgba(255,180,58,.4)}
+.hczkinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hczkind{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;text-align:left;transition:transform .2s,border-color .2s,background .2s}
+.hczkind span{font-size:24px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.hczkind b{font-size:14px}.hczkind small{font-size:11.5px;color:var(--mute)}
+.hczkind:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}.hczkind.on{border-color:#ffb43a;background:rgba(255,180,58,.1);box-shadow:0 0 0 1px #ffb43a inset}.hczkind.on span{transform:scale(1.2) rotate(-8deg)}
+.hczchips{display:flex;flex-wrap:wrap;gap:6px;transition:opacity .3s}.hczchips button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;transition:all .2s}.hczchips button:hover{border-color:rgba(255,255,255,.25)}.hczchips button.on{background:#fff;color:#0b1020;border-color:#fff}
+.hczf{position:relative;transition:opacity .3s}.hczf input,.hczf textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);font:500 14.5px Inter,system-ui,sans-serif;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.hczf input:focus,.hczf textarea:focus{outline:0;border-color:#ffb43a;box-shadow:0 0 0 4px rgba(255,180,58,.14)}
+.hczcc{position:absolute;right:12px;bottom:9px;font-size:11px;color:var(--mute);pointer-events:none}.hczcc.hi{color:#ffb43a}.hczf input~.hczcc{bottom:auto;top:50%;transform:translateY(-50%)}
+.hczsend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hczsend .btn{min-width:170px;justify-content:center}.btn.busy{position:relative;color:transparent!important}.btn.busy::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;border:2px solid #fff;border-top-color:transparent;animation:hqzSpin .7s linear infinite}
+@keyframes hqzSpin{to{transform:rotate(360deg)}}
+.hczmsg{font-size:13px;color:var(--mute)}.hczmsg.err{color:#ff8a8a;animation:hczShake .4s}@keyframes hczShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.hczlink{align-self:flex-start;border:0;background:none;color:#ffb43a;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer;padding:0}
+.hczside{display:flex;flex-direction:column;gap:12px}.hczside .label{display:block;margin-bottom:8px}
+.hczsteps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}.hczsteps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:2px 10px}.hczsteps li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-weight:900;font-size:12px}.hczsteps small{color:var(--mute);font-size:12px}
+.hczri{display:flex;gap:9px;align-items:center;padding:6px 0;font-size:13.5px}.hczri i{width:8px;height:8px;border-radius:50%;flex:none;background:#7a8094}.hczri i.s-build{background:#ffb43a}.hczri i.s-done{background:#3ddc84}.hczri i.s-plan{background:#5ee0ff}
+.hczalt{display:flex;flex-direction:column;gap:4px;align-items:flex-start;background:linear-gradient(135deg,rgba(255,95,120,.1),rgba(255,180,58,.06))}.hczalt small{color:var(--mute);margin-bottom:6px}
+.hczwide{margin-top:14px;flex-direction:row;align-items:center;gap:12px}.hczwide small{margin:0;flex:1}
+.hczreasons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hczr{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;text-align:left;font:700 13px Inter,system-ui,sans-serif;transition:all .2s}
+.hczr svg{width:30px;height:30px;padding:6px;border-radius:9px;background:rgba(255,255,255,.06);color:var(--mute);transition:all .25s}
+.hczr:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}.hczr.on{border-color:#ff5f78;background:rgba(255,95,120,.1)}.hczr.on svg{background:#ff5f78;color:#fff;transform:rotate(-6deg) scale(1.08)}
+.hczsug{display:flex;flex-direction:column;gap:2px;margin-top:4px}.hczsug button{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:10px;border:0;background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;text-align:left;animation:hczIn .2s both}.hczsug button:hover{background:rgba(255,255,255,.09)}.hczsug small{color:var(--mute);margin-left:auto}
+.hczpick{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.hczpick .hczlink{margin-left:auto}
+.hczq{margin:0;padding:10px 14px;border-left:3px solid #ff5f78;background:rgba(255,95,120,.06);border-radius:0 12px 12px 0;color:var(--mute);font-style:italic}
+.hczst b{display:block;font-size:18px}.hczst small{color:var(--mute)}.hczst.good{border-color:rgba(61,220,132,.35)}.hczst.good b{color:#3ddc84}.hczst.warn b{color:#ffd25a}.hczst.bad b{color:#ff8a8a}
+.hczul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+.hczrulehd h3{margin:2px 0 0}
+.hczrules,.hczfaq{display:flex;flex-direction:column;gap:8px}
+.hczrule{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);animation:hczIn .35s both;animation-delay:calc(var(--i)*40ms);overflow:hidden}
+.hczrule summary{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none}.hczrule summary::-webkit-details-marker{display:none}.hczrule summary svg:first-child{color:#ffb43a;flex:none}.hczrule summary b{flex:1}
+.hczchev{transition:transform .25s;color:var(--mute)}.hczrule[open] .hczchev{transform:rotate(180deg)}.hczrule[open]{border-color:rgba(255,180,58,.35)}
+.hczrule ul,.hczrule p{margin:0;padding:0 16px 14px 44px;color:var(--mute);font-size:13.5px;line-height:1.55}.hczrule ul{display:flex;flex-direction:column;gap:5px}.hczfaq .hczrule p{padding-left:16px}
+.hczsearch{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25)}.hczsearch input{border:0;background:none;padding:12px 0;box-shadow:none!important}
+.hczroad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hczrcol{display:flex;flex-direction:column;gap:8px;min-height:160px}.hczrch{display:flex;align-items:center;gap:8px;margin-bottom:4px}.hczrch i{width:10px;height:10px;border-radius:50%}.hczrch small{color:var(--mute);font-size:12px;flex:1}.hczrch span{font-weight:900;color:var(--mute)}
+.c-plan .hczrch i{background:#5ee0ff;box-shadow:0 0 10px #5ee0ff}.c-build .hczrch i{background:#ffb43a;box-shadow:0 0 10px #ffb43a;animation:hczPulse 1.6s infinite}.c-done .hczrch i{background:#3ddc84;box-shadow:0 0 10px #3ddc84}@keyframes hczPulse{50%{opacity:.4}}
+.hczrc{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;animation:hczIn .35s both;animation-delay:calc(var(--i)*50ms + 120ms);transition:transform .2s}.hczrc:hover{transform:translateY(-2px)}.hczrc small{color:var(--mute);font-size:12px}
+.hczmlist{display:flex;flex-direction:column;gap:10px}.hczm header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hczm header b{flex:1}.hczm p{margin:8px 0;color:var(--mute);white-space:pre-wrap}
+.hczkb{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06)}.hczstat{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,210,90,.14);color:#ffd25a}.hczstat.st-answered{background:rgba(61,220,132,.14);color:#3ddc84}.hczstat.st-closed{background:rgba(255,255,255,.08);color:var(--mute)}
+.hczrep{padding:10px 12px;border-radius:12px;background:rgba(61,220,132,.07);border:1px solid rgba(61,220,132,.25)}.hczrep p{color:var(--text);margin:4px 0 0}
+.hczempty,.hczdone{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:34px 18px}.hczempty h3,.hczdone h3{margin:4px 0 0}.hczempty p,.hczdone p{margin:0;color:var(--mute)}.hczempty svg{color:var(--mute)}
+.hczok{width:72px;height:72px}.hczok circle{fill:none;stroke:#3ddc84;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:hczDraw .6s ease forwards}.hczok path{fill:none;stroke:#3ddc84;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:hczDraw .4s .5s ease forwards}@keyframes hczDraw{to{stroke-dashoffset:0}}
+.hczskel{height:60px;border-radius:14px;margin-bottom:8px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:hczShim 1.2s linear infinite}@keyframes hczShim{to{background-position:-200% 0}}
+/* the footer: clear buttons, not tiny links */
+.foot{padding-block:14px 26px}
+.hczfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.hczft{display:flex;flex-direction:column;margin-right:8px}.hczft b{color:var(--text);font-size:14px}.hczft small{font-size:11.5px;color:var(--mute)}
+.hczfoot button{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.hczfoot button svg{width:16px;height:16px;fill:none;stroke:#ffb43a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.hczfoot button:hover{transform:translateY(-2px);border-color:rgba(255,180,58,.5);background:rgba(255,180,58,.08)}.hczfoot button:hover svg{transform:scale(1.15) rotate(-6deg)}
+.hczdisc{margin:0;font-size:11.5px;color:var(--mute);line-height:1.5}
+@media (max-width:900px){.hczgrid{grid-template-columns:1fr}.hczkinds,.hczreasons{grid-template-columns:repeat(2,1fr)}.hczroad{grid-template-columns:1fr}.hczwide{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){.hcztabs{grid-template-columns:repeat(6,auto);overflow-x:auto;scrollbar-width:none}.hcztabs::-webkit-scrollbar{display:none}.hcztabs button span{display:none}.hcztabs button.on span{display:inline}.hczft{width:100%;flex-direction:row;gap:8px;align-items:baseline}.hczfoot button{flex:1 1 calc(50% - 8px);justify-content:center;padding:9px 8px;font-size:12.5px}.hczcard{padding:14px}}
+@media (prefers-reduced-motion:reduce){.hczv *,.hczfoot *{animation:none!important;transition:none!important}}
+.hczroad{align-items:start}.hczrcol{min-height:0}
+
 </style>
 
 </head>
@@ -5678,7 +5940,14 @@ body.gamefs .gfgame .gfbelow{display:none}
 
 <div id="liveStrip" class="wrap"></div>
 <main id="app"></main>
-<footer class="foot"><div class="wrap">Hall Pass is an unofficial fan project, not affiliated with or endorsed by any professional league or team. Player names are historical public record; ratings are fan estimates for entertainment. <button class="linkbtn" onclick="openRules()">Community Rules & Terms</button> · <button class="linkbtn" onclick="openReport({})">Report a problem</button> · <button class="linkbtn" onclick="openFeedback('send')">Ideas & questions</button> · <button class="linkbtn" onclick="openA11y()">Accessibility</button> · <button class="linkbtn" onclick="openMusic()">Music & credits</button></div></footer>
+<footer class="foot"><div class="wrap"><nav class="hczfoot" aria-label="Help and feedback"><span class="hczft"><b>Help &amp; feedback</b><small>We read every message</small></span>
+<button onclick="hczOpen('suggest')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Suggest an idea</span></button>
+<button onclick="hczOpen('report',{})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg><span>Report a problem</span></button>
+<button onclick="hczOpen('rules')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg><span>Community rules</span></button>
+<button onclick="hczOpen('road')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span>Roadmap</span></button>
+<button onclick="openA11y()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8l8 2 8-2M12 10v5l-3 7M12 15l3 7"/></svg><span>Accessibility</span></button>
+<button onclick="openMusic()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span>Music &amp; credits</span></button></nav>
+<p class="hczdisc">Hall Pass is an unofficial fan project, not affiliated with or endorsed by any professional league or team. Player names are historical public record; ratings are fan estimates for entertainment.</p></div></footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Your account"></aside>
@@ -8693,6 +8962,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "16.1", "d": "2026-12-02", "t": "Help & feedback, and a faster connection", "b": "There is now one place for help. Open Help & feedback from the buttons at the bottom of any page to suggest an idea, ask a question or report a bug, report a player or appeal a decision, read the Community Rules with your standing, see the Roadmap of what is planned, being built and recently shipped, search common questions, and follow your messages and our replies. Suggestions let you pick what kind of message it is and which part of Hall Pass it is about, and reports walk you through what happened, who it was and where. The game also connects to your cloud save faster when it opens, and reconnects on its own when your internet comes back."},
  {"v": "16.0", "d": "2026-12-02", "t": "Football: a brand new player creator", "b": "Your football player has been rebuilt from the ground up as a painted, lifelike portrait. Faces have real modelling: shaped jaw, chin, cheekbones, nose and lips you can adjust with sliders, eye shapes and colours, eyebrows that look like hair, expressions and teeth (gold or diamond grills too). Twenty hairstyles drawn strand by strand, including locs, box braids, cornrows, twists, 360 waves, a high-top, an afro, a man bun and a flow, with fades, dyed tips and nine kinds of facial hair. Tattoos wrap around the arm in eight designs with forearm, upper arm or full-sleeve coverage, plus neck and hand ink and your own script. Gear includes the helmet on, off or in your hand, five facemasks, shell finishes, visors from clear to iridescent and mirror, mouthguards, gloves, sleeves, bands, elbow pads, a neck roll, towel, hand warmer, chains, earrings, eye black and headwear. Your player breathes, blinks, looks around and strikes poses on a stadium stage, the camera moves to whatever you are editing, and every player card and your team page use the new portraits."},
  {"v": "15.9", "d": "2026-12-02", "t": "Football: position grades and online play calling", "b": "Every position you play now gets graded after each snap, with a TV-style grade chip that says what you did: a completion or an interception at quarterback, separation, catches and yards after contact for runners and receivers, clean pockets, pressures and pancake blocks on the line, and sacks, run stops, broken-up passes and coverage on defense. After every game you get an overall grade and a grade for each position you played, and your created player grows his rating from good games at his position. Online, both teams now call a play before every snap. The offense picks from the full playbook and the defense picks a coverage, each with a 15-second play clock, and if time runs out the coach makes the call. While your opponent has the ball, your camera now sits behind your own defense with the same fixed view as offline, set by the position you play."},
  {"v": "15.8", "d": "2026-12-02", "t": "Football: new cameras, catches and replays", "b": "Every side of the ball now has its own fixed camera. On offense the view changes with the play you call: lower and tighter for runs, higher and wider for passes so you can see the routes. On defense the camera now sits behind your defense looking into the offense, set by where you play: low for the line, higher for linebackers and a tall view for corners and safeties that keeps the whole route tree and your player on screen. You can pick Standard, Close or Wide in Settings. Receivers now track the ball with their eyes and hands together, go up to high-point high throws and lay out for balls just out of reach, then pull the catch in and tuck it. Ball carriers lean into their acceleration and cover the ball with both hands in traffic. Big-play replays add a third angle, a reverse view from field level, with an angle counter, a quarter-speed marker and a highlight banner naming the play and the player."},
@@ -10355,7 +10625,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796229390';
+const BUILD='1796244734';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -24744,6 +25014,351 @@ if(typeof H5_QUICK!=='undefined'&&Array.isArray(H5_QUICK)&&!H5_QUICK.includes('g
 if(typeof TC_COACH!=='undefined')TC_COACH.golf={n:'Golf',tip:'Thirty holes across five worlds, plus live online rounds.',s:[['Aim','Press anywhere, pull back like a slingshot'],['Power','The further you pull, the harder you hit'],['Keyboard','← → aim · ↑ ↓ power · Space to putt']]};
 if(typeof TC_Q!=='undefined'&&!TC_Q.some(q=>q.k==='golf'))TC_Q.splice(TC_Q.length-1,0,{k:'golf',n:'Finish a golf round',r:40,ok:()=>((P.golf||{}).rounds||0)>0,go:()=>gfHub()});
 {const _h=gfHub;gfHub=function(){const r=_h.apply(this,arguments);try{if(!document.querySelector('.tcamp,#introOv')&&typeof tcCoach==='function')tcCoach('golf')}catch(e){}return r}}
+
+/* ===== HQ: a faster database connection, and the Control Room rebuilt (owner, mods and support only) ===== */
+/* ---------- connect faster ---------- */
+if(/^https?:/.test(location.protocol)&&!(window.claude&&window.claude.use)){try{loadSB().catch(()=>{})}catch(e){}}
+const HQZ={ping:null,pings:[],pingT:0,boot:performance.now(),readyAt:0,steps:[]};
+function hqzStep(s){HQZ.steps.push([s,Math.round(performance.now()-HQZ.boot)])}
+dbInit=async function(){if(!/^https?:/.test(location.protocol)||(window.claude&&window.claude.use))return;if(DB.ok||DB.connecting)return;DB.connecting=1;HQZ.steps=[];
+  try{await loadSB();hqzStep('library');const c=DB.c||window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:SB_SKEY}});DB.c=c;
+    let{data:{session}}=await c.auth.getSession();if(!session){const r=await c.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}hqzStep('signed in');
+    DB.uid=session.user.id;
+    /* the live config and the owner check don't depend on the profile, so they start now */
+    const feedP=c.from('config').select('v').eq('k','feed').maybeSingle().then(f=>{if(f.data&&f.data.v)dbFeedApply(f.data.v)}).catch(()=>{});
+    const admP=store.get('hp_admin','')?dbClaimAdmin():null;
+    let r2=await c.rpc('ensure_profile');
+    if(r2.error&&/jwt|token|auth|401|sub claim/i.test(r2.error.message+' '+(r2.error.code||''))){try{await c.auth.signOut()}catch(e){}const r3=await c.auth.signInAnonymously();if(r3.error)throw r3.error;session=r3.data.session;DB.uid=session.user.id;r2=await c.rpc('ensure_profile')}
+    if(r2.error)throw r2.error;DB.pid=r2.data;hqzStep('profile');
+    await dbPull();DB.ok=true;DB.connecting=0;HQZ.readyAt=performance.now();hqzStep('ready');dbEvent('session',{v:CHANGELOG[0].v});
+    meLoad();try{dbPresence()}catch(e){}try{dbLiveMe()}catch(e){}memLoad().catch(()=>{});dbInboxCheck().catch(()=>{});nameReconcile().catch(()=>{});safetySync();clearInterval(DB.safeT);DB.safeT=setInterval(safetySync,120000);try{growDB()}catch(e){}
+    c.channel('hp-config').on('postgres_changes',{event:'*',schema:'public',table:'config'},p=>{if(p.new&&p.new.k==='feed')dbFeedApply(p.new.v)}).subscribe();
+    await Promise.all([feedP,admP]);try{dispatchEvent(new Event('hp-db'))}catch(e){}
+  }catch(e){DB.connecting=0;DB.err=(e&&e.message)||String(e);DB.ok=false;DB.tries=(DB.tries||0)+1;if(DB.tries<6)setTimeout(dbInit,Math.min(8000,DB.tries*1500))}};
+/* owners get the connection right away instead of after the boot delay */
+if(store.get('hp_admin','')||/^#admin|^#adm=/.test(location.hash))setTimeout(()=>dbInit(),0);
+/* coming back online or to the tab reconnects at once */
+addEventListener('online',()=>{if(!DB.ok){DB.tries=0;dbInit()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!DB.ok&&!DB.connecting){DB.tries=0;dbInit()}});
+async function hqzPing(){if(!DB.ok||!DB.c)return null;const t=performance.now();const r=await DB.c.from('config').select('k').limit(1);const ms=Math.round(performance.now()-t);if(r.error)return null;HQZ.ping=ms;HQZ.pings.push(ms);if(HQZ.pings.length>24)HQZ.pings.shift();return ms}
+function hqzReconnect(){DB.ok=false;DB.connecting=0;DB.tries=0;toastLite('Reconnecting…');dbInit().then(()=>{if(DB.ok){toastLite('Connected');hqzRefresh()}})}
+/* publishing goes to every relay and the database at the same time, with a time limit, instead of one after another */
+adminPublish=async function(feed){feed.ts=Date.now();hqzHistAdd(feed);const msg=await signFeed(feed);const lim=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('slow')),ms))]);
+  const relays=ADM.conns.map(c=>lim(new Promise((r,j)=>c.publish('hallpass/v3/_live/feed',msg,{retain:true,qos:1},e=>e?j(e):r())),4000).then(()=>1,()=>0));
+  const [ok,saved]=await Promise.all([Promise.all(relays).then(a=>a.reduce((x,y)=>x+y,0)),lim(dbSaveFeed(msg),6000).catch(()=>false)]);
+  liveApply(feed,{quiet:true});ADM.pubRes=(ok||saved)?`Published${ok?` to ${ok} of ${ADM.conns.length} relays`:''}${saved?`${ok?' and':''} to the database (permanent)`:''}. Players see it within seconds.`:'Could not reach the relays or the database. Check your connection and publish again.';sfx((ok||saved)?'chime':'lose');if(location.hash==='#admin')renderAdmin()};
+/* ---------- every player's errors get logged (a few per session, never the same one twice) ---------- */
+const HQZ_ERR={n:0,seen:new Set()};
+function hqzErr(msg,src,line){try{msg=String(msg||'').slice(0,240);if(!msg||/ResizeObserver|Script error|extension|chrome-extension/i.test(msg))return;const k=msg+'|'+line;if(HQZ_ERR.seen.has(k)||HQZ_ERR.n>=6)return;HQZ_ERR.seen.add(k);HQZ_ERR.n++;
+  const rec={msg,src:String(src||'').split('/').pop().slice(0,60),line:line||0,v:(CHANGELOG[0]||{}).v,view:CURV||'home',ua:/Mobi/.test(navigator.userAgent)?'mobile':'desktop',t:Date.now()};
+  const L=store.get('hp_errlog',[]);L.unshift(rec);store.set('hp_errlog',L.slice(0,40));if(DB.c&&DB.uid)dbEvent('client_err',rec)}catch(e){}}
+addEventListener('error',e=>hqzErr(e.message||(e.error&&e.error.message),e.filename,e.lineno));addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&/offline|lib|Failed to fetch|NetworkError|AbortError/i.test(String(r.message||r)))return;hqzErr('Promise: '+(r&&r.message||r),'',0)});
+/* ---------- config history: every publish is kept so you can roll back ---------- */
+function hqzHistAdd(feed){try{const H=store.get('hp_cfghist',[]);const prev=feedCopy();H.unshift({t:Date.now(),cfg:prev.cfg||{},anns:(prev.anns||[]).length});store.set('hp_cfghist',H.slice(0,20))}catch(e){}}
+/* ---------- the Control Room, rearranged ---------- */
+const HQZ_I={health:'M22 12h-4l-3 9L9 3l-3 9H2',backups:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',helpadm:'M9 9a3 3 0 1 1 3 3v2M12 17h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',errors:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',pin:'M12 17v5M9 3h6l-1 7 4 3v2H6v-2l4-3z',star:'M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z'};
+ADM_NAV.push(['Tools',[['health','System health',HQZ_I.health],['errors','Error log',HQZ_I.errors],['backups','Backups & history',HQZ_I.backups],['helpadm','Help Center',HQZ_I.helpadm]]]);
+CSL_ADM_GROUPS.length=0;CSL_ADM_GROUPS.push(
+  ['Command',['overview','inbox','health']],
+  ['Live ops',['post','events','fnl','gamenight','themes','music']],
+  ['Players',['players','online','supporters','codes','me']],
+  ['Community',['chatadm','safety','anticheat','tickets','helpadm','crews']],
+  ['Game setup',['access','quests','ranked','street','boards','market','shopadm','sharecfg','volley']],
+  ['Insights',['growth','activity','db','errors']],
+  ['Team & system',['staff','backups','tools','device']]);
+Object.assign(CSL_DESC,{overview:'Mission control: what needs you, how the game is doing and one-tap actions.',health:'Live checks on the database, relays, your version and errors.',errors:'Crashes and errors players hit, newest first.',backups:'Every change you publish is saved here. Roll back in one tap, or export and import.',helpadm:'Your roadmap and FAQ on the Help & feedback page, and what players can send.'});
+function hqzPins(){return store.get('hp_hqpins',['overview','inbox','players'])}
+function hqzCollapsed(){return new Set(store.get('hp_hqcol',[]))}
+{const _g=cslAdmGroups;cslAdmGroups=function(){const out=_g.apply(this,arguments);const all=out.flatMap(g=>g[1]);const pins=hqzPins().map(k=>all.find(x=>x[0]===k)).filter(Boolean);return pins.length?[['Pinned',pins],...out]:out}}
+/* the shell gets a live clock, a connection meter, a pin button, collapsible groups and page-change animation */
+{const _s=cslShell;cslShell=function(o){let h=_s.apply(this,arguments);h=h.replace('<main class="cslmain">','<div class="hqzaur" aria-hidden="true"><i></i><i></i><i></i></div><main class="cslmain">');return h}}
+{const _w=cslAdminWrap;cslAdminWrap=function(){const r=_w.apply(this,arguments);try{hqzDecorate('admin')}catch(e){console.error(e)}return r}}
+{const _m=openModPanel;openModPanel=async function(){const r=await _m.apply(this,arguments);try{hqzDecorate('mod')}catch(e){}return r}}
+{const _p=openSupport;openSupport=async function(){const r=await _p.apply(this,arguments);try{hqzDecorate('support')}catch(e){}return r}}
+function hqzDecorate(kind){const sec=$('#app > section.csl');if(!sec)return;sec.classList.add('hqz');
+  /* collapsible groups */const col=hqzCollapsed();sec.querySelectorAll('.cslgrp').forEach(g=>{const l=g.querySelector('.cslgl');if(!l||g.dataset.hqz)return;g.dataset.hqz=1;const name=l.textContent;if(col.has(name)&&!g.querySelector('.cslnb.on'))g.classList.add('shut');l.setAttribute('role','button');l.tabIndex=0;l.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>');
+    const tg=()=>{g.classList.toggle('shut');const c=hqzCollapsed();g.classList.contains('shut')?c.add(name):c.delete(name);store.set('hp_hqcol',[...c])};l.onclick=tg;l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}});
+  /* nav: stagger in */sec.querySelectorAll('.cslnb').forEach((b,i)=>b.style.setProperty('--i',Math.min(i,24)));
+  /* header: clock, pin, shortcuts */const head=sec.querySelector('.cslhead');if(head&&!head.querySelector('.hqzhx')){const cur=kind==='admin'?(ADM.meSel?'me':ADM.tab):null;const pinned=cur&&hqzPins().includes(cur);
+    head.insertAdjacentHTML('beforeend',`<div class="hqzhx">${cur?`<button class="hqzpin ${pinned?'on':''}" data-hqzpin="${cur}" title="${pinned?'Unpin from':'Pin to'} the sidebar" aria-label="Pin this page">${icon(HQZ_I.star,15)}</button>`:''}<button class="hqzkeys" data-hqzkeys title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button><span class="hqzclock" id="hqzClock"></span></div>`);
+    const pb=head.querySelector('[data-hqzpin]');if(pb)pb.onclick=()=>{const k=pb.dataset.hqzpin;let p=hqzPins();p=p.includes(k)?p.filter(x=>x!==k):[...p,k].slice(-8);store.set('hp_hqpins',p);sfx('ui');renderAdmin()};head.querySelector('[data-hqzkeys]').onclick=hqzKeys}
+  hqzClockTick();clearInterval(HQZ.clk);HQZ.clk=setInterval(()=>{if(!$('#hqzClock'))return clearInterval(HQZ.clk);hqzClockTick()},1000);
+  hqzStat();clearInterval(HQZ.pingT);hqzPing().then(hqzStat);HQZ.pingT=setInterval(()=>{if(!$('#app > .csl'))return clearInterval(HQZ.pingT);hqzPing().then(hqzStat)},20000);
+  /* every number counts up */hqzCountUp(sec);sec.querySelectorAll('.qact button').forEach(b=>b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  /* cards come in one after another */sec.querySelectorAll('.cslbody > *, .cslbody .card, .cslbody .kpi').forEach((c,i)=>{c.classList.add('hqzin');c.style.setProperty('--d',Math.min(i,14)*40+'ms')})}
+function hqzClockTick(){const c=$('#hqzClock');if(!c)return;const d=new Date();c.textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})}
+function hqzStat(){const st=$('#cslStat');if(!st)return;st.innerHTML=cslStatHTML(cslKind())}
+{const _st=cslStatHTML;cslStatHTML=function(kind){let h=_st.apply(this,arguments);const p=HQZ.ping;const q=p==null?'':p<120?'good':p<350?'ok':'slow';
+  const bars=HQZ.pings.slice(-12).map(v=>`<i style="height:${Math.max(3,Math.min(16,v/25))}px" class="${v<120?'g':v<350?'o':'s'}"></i>`).join('');
+  h=h.replace(/<span class="cslpill (ok|bad)"><i><\/i>(Live|Offline)<\/span>/,DB.ok?`<button class="cslpill ok hqzconn" data-hqzconn title="Database connected${p!=null?' · '+p+' ms':''}. Click to reconnect."><i></i>Live${p!=null?`<b class="${q}">${p} ms</b>`:''}<span class="hqzbars">${bars}</span></button>`
+    :`<button class="cslpill bad hqzconn" data-hqzconn title="Click to connect now"><i></i>${DB.connecting?'Connecting…':'Offline · connect'}</button>`);return h}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hqzconn]');if(b){e.preventDefault();hqzReconnect()}});
+addEventListener('hp-db',()=>{if($('#app > .csl')){hqzStat();if(typeof cslCounts==='function')cslCounts().then(()=>{if(cslKind()==='admin'&&ADM.tab==='overview')renderAdmin()})}});
+function hqzRefresh(){const k=cslKind();if(k==='admin')renderAdmin();else if(k==='mod')openModPanel();else if(k==='support')openSupport()}
+function hqzCountUp(root){root.querySelectorAll('.kpi b, .cslatt b, .cslkpi b, .hqzneed b').forEach(b=>{if(b._hqz)return;b._hqz=1;const run=()=>{const t=b.textContent.trim();const m=t.match(/^([^\d-]*)([\d,]+)(.*)$/);if(!m)return;const to=+m[2].replace(/,/g,'');if(!(to>0)||to>1e7)return;const t0=performance.now();const D=700;
+    const f=n=>{const k=Math.min(1,(n-t0)/D);const e=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(to*e).toLocaleString()+m[3];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};run();
+    const mo=new MutationObserver(()=>{if(b._busy)return;b._busy=1;mo.disconnect();run();setTimeout(()=>{b._busy=0;mo.observe(b,{childList:true,characterData:true,subtree:true})},800)});mo.observe(b,{childList:true,characterData:true,subtree:true})})}
+/* ---------- mission control: the new overview ---------- */
+{const _o=cslOverviewTop;cslOverviewTop=function(body){_o.apply(this,arguments);try{hqzMission(body)}catch(e){console.error(e)}}}
+function hqzMission(body){const old=body.querySelector('.cslattn');const n=CSL.counts||store.get('hp_hqcounts',null)||{};if(CSL.counts)store.set('hp_hqcounts',CSL.counts);const h=new Date().getHours();const hi=h<5?'Up late':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const tot=(n.reports||0)+(n.tickets||0)+(n.flags||0)+(n.disputes||0);const c=(LIVE.feed||{}).cfg||{};
+  const need=[['inbox','reports','Reports',CSL_IC.inbox,n.reports],['tickets','tickets','Tickets','M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',n.tickets],['anticheat','flags','Anti-cheat','M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',n.flags],['fnl','disputes','Disputes',CSL_IC.fnl,n.disputes],['errors','err','Errors (24h)',HQZ_I.errors,HQZ.err24]];
+  const el=document.createElement('div');el.className='hqzmc';
+  el.innerHTML=`<div class="hqzhero"><div class="hqzhl"><span class="hqzeyebrow"><i class="${DB.ok?'ok':'bad'}"></i>${DB.ok?'All systems live':'Connecting to the database…'}</span><h2>${hi}${P.name?', '+esc(P.name):''}.</h2>
+      <p>${CSL.counts||store.get('hp_hqcounts',null)?(tot?`<b>${tot}</b> thing${tot===1?'':'s'} need${tot===1?'s':''} you.`:'Nothing needs you right now. Nice.'):'Checking what needs you…'}${c.maint&&c.maint.on?' <span class="hqzwarn">Maintenance is on.</span>':''}${c.xp>1&&Date.now()<c.xpUntil?` <span class="hqzgood">${c.xp}× XP live.</span>`:''}</p>
+      <div class="hqzqk"><button data-hqzgo="post">${icon('M4 4h16v12H5.2L4 17.2z',15)} Post</button><button data-hqzgo="events">${icon('M13 2L3 14h8l-1 8 10-12h-8z',15)} Events</button><button data-hqzgo="players">${icon('M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',15)} Find player</button><button data-hqzgo="health">${icon(HQZ_I.health,15)} Health</button><button data-hqzpal>${icon(CSL_IC.search,15)} Search <kbd>Ctrl K</kbd></button></div></div>
+    <div class="hqzring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="t"/><circle cx="60" cy="60" r="50" class="v" style="--p:${Math.min(1,(n.online||0)/Math.max(10,(n.online||0)*1.4))}"/></svg><div><b>${n.online??'–'}</b><small>online now</small></div></div></div>
+   <div class="hqzneed">${need.map(([go,k,t,ic,v])=>`<button class="${v?'hot':''}" data-hqzgo="${go}">${icon(ic,18)}<span><b>${v==null?'–':v}</b><small>${t}</small></span></button>`).join('')}</div>`;
+  if(old)old.replaceWith(el);else body.prepend(el);
+  el.querySelectorAll('[data-hqzgo]').forEach(b=>b.onclick=()=>cslAdmGo(b.dataset.hqzgo));el.querySelector('[data-hqzpal]').onclick=()=>cslPalette();
+  /* notes and to-dos live with the live panel */const stack=body.querySelector('.stack');if(stack&&!$('#hqzNotes')){stack.insertAdjacentHTML('afterbegin',`<div class="card hqznotes" id="hqzNotes"><div class="hqznh"><span class="label">Your notes and to-dos</span><small>Only on your devices</small></div><div class="hqztodo" id="hqzTodo"></div><form class="hqzadd" id="hqzAdd"><input id="hqzAddI" maxlength="120" placeholder="Add a to-do and press Enter" autocomplete="off"></form></div>`);hqzTodoPaint()}
+  if(DB.ok&&HQZ.err24==null)hqzErrLoad().then(L=>{HQZ.err24=L.filter(e=>Date.now()-new Date(e.created_at||e.meta&&e.meta.t||0)<864e5).length;const b=el.querySelector('[data-hqzgo="errors"] b');if(b){b.textContent=HQZ.err24;b.closest('button').classList.toggle('hot',HQZ.err24>0)}})}
+function hqzTodoPaint(){const L=store.get('hp_hqtodo',[]);const el=$('#hqzTodo');if(!el)return;el.innerHTML=L.length?L.map((t,i)=>`<label class="hqzti ${t.d?'done':''}"><input type="checkbox" data-hqzt="${i}" ${t.d?'checked':''}><span>${esc(t.s)}</span><button type="button" data-hqzx="${i}" aria-label="Delete">${icon(CSL_IC.x,12)}</button></label>`).join(''):'<p class="hint">Nothing yet. Jot down what you want to remember.</p>';
+  el.querySelectorAll('[data-hqzt]').forEach(c=>c.onchange=()=>{const L2=store.get('hp_hqtodo',[]);L2[+c.dataset.hqzt].d=c.checked;store.set('hp_hqtodo',L2);hqzTodoPaint()});
+  el.querySelectorAll('[data-hqzx]').forEach(c=>c.onclick=()=>{const L2=store.get('hp_hqtodo',[]);L2.splice(+c.dataset.hqzx,1);store.set('hp_hqtodo',L2);hqzTodoPaint()});
+  const f=$('#hqzAdd');if(f)f.onsubmit=e=>{e.preventDefault();const i=$('#hqzAddI');const v=i.value.trim();if(!v)return;const L2=store.get('hp_hqtodo',[]);L2.unshift({s:v,d:0,t:Date.now()});store.set('hp_hqtodo',L2.slice(0,40));i.value='';hqzTodoPaint();$('#hqzAddI').focus()}}
+/* ---------- keyboard: ? for help, g then a letter to jump ---------- */
+const HQZ_KEYS=[['o','overview','Overview'],['i','inbox','Needs attention'],['p','players','Players'],['u','post','Updates & posts'],['e','events','Live events'],['c','chatadm','Chat & moderation'],['t','tickets','Tickets'],['h','health','System health'],['b','backups','Backups'],['a','access','Mode access'],['s','db','Stats']];
+function hqzKeys(){if($('#hqzKeysOv'))return;const el=document.createElement('div');el.id='hqzKeysOv';el.className='cslpal';el.innerHTML=`<div class="cslpalbox hqzkb" role="dialog" aria-label="Keyboard shortcuts"><h3>Keyboard shortcuts</h3><div class="hqzkg"><div><kbd>Ctrl</kbd><kbd>K</kbd><span>Search everything</span></div><div><kbd>/</kbd><span>Search everything</span></div><div><kbd>?</kbd><span>This list</span></div><div><kbd>R</kbd><span>Refresh this page</span></div>${HQZ_KEYS.map(([k,,n])=>`<div><kbd>G</kbd><kbd>${k.toUpperCase()}</kbd><span>${n}</span></div>`).join('')}</div><p class="hint">Shortcuts work anywhere in the Control Room, except while you're typing.</p></div>`;document.body.appendChild(el);el.onclick=e=>{if(e.target===el)el.remove()}}
+addEventListener('keydown',e=>{if(!cslKind())return;const tg=e.target;if(tg&&(/INPUT|TEXTAREA|SELECT/.test(tg.tagName)||tg.isContentEditable))return;if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(e.key==='Escape'){const o=$('#hqzKeysOv');if(o)o.remove();return}if(e.key==='?'){e.preventDefault();hqzKeys();return}if(k==='/'){e.preventDefault();cslPalette();return}if(k==='r'&&!HQZ.g){hqzRefresh();return}
+  if(HQZ.g&&Date.now()-HQZ.g<1200){HQZ.g=0;const m=HQZ_KEYS.find(x=>x[0]===k);if(m&&cslCan('admin')){e.preventDefault();cslAdmGo(m[1])}return}if(k==='g'){HQZ.g=Date.now()}});
+/* ---------- System health ---------- */
+async function hqzErrLoad(){let r=await admRpc('admin_events_kind',{p_kind:'client_err',p_limit:300});if(r.error)r=await admRpc('admin_events',{p_limit:400});return(r.data||[]).filter(e=>e.kind==='client_err')}
+CSL_ADM_PAGES.health={html:()=>`<div class="hqzhealth"><div class="card"><div class="hqzhh"><div><span class="label">Checks</span><h3>Everything that keeps Hall Pass running</h3></div><button class="btn btn-go" id="hqzRun">${icon('M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',15)} Run again</button></div><div class="hqzchecks" id="hqzChecks"></div></div>
+  <div class="card"><span class="label">How fast you connected</span><div class="hqzsteps">${(HQZ.steps.length?HQZ.steps:[['not connected yet',0]]).map(([s,ms],i)=>`<div style="--i:${i}"><b>${ms} ms</b><span>${esc(s)}</span></div>`).join('')}</div><p class="hint">Measured from when this page opened. The library now starts loading the moment the page does, and the owner check runs alongside your profile.</p>
+   <div class="hqzping"><span class="label">Database latency</span><div class="hqzspark" id="hqzSpark"></div></div></div></div>`,
+  bind:b=>{const run=async()=>{const C=$('#hqzChecks');if(!C)return;const rows=[['db','Database connection'],['ping','Database latency'],['admin','Owner access'],['feed','Live config'],['relay','Relays'],['ver','Your site version'],['sw','Offline cache'],['err','Player errors (24 hours)'],['store','This device\'s storage']];
+    C.innerHTML=rows.map(([k,n],i)=>`<div class="hqzck run" id="hqzck-${k}" style="--i:${i}"><i></i><b>${n}</b><span>Checking…</span></div>`).join('');
+    const set=(k,ok,txt)=>{const r=$('#hqzck-'+k);if(!r)return;r.className='hqzck '+(ok===true?'ok':ok===false?'bad':'warn');r.querySelector('span').innerHTML=txt};
+    set('db',DB.ok,DB.ok?'Connected'+(HQZ.readyAt?` in ${Math.round(HQZ.readyAt-HQZ.boot)} ms`:''):esc(DB.err||'Not connected')+` <button class="mini" data-hqzconn>Connect now</button>`);
+    const p=await hqzPing();set('ping',p==null?false:p<350?true:'w',p==null?'No answer':p+' ms');hqzSpark();
+    const ad=DB.ok?await dbClaimAdmin():false;set('admin',ad,ad?'This device can publish':'This device can\'t publish. Re-enter your admin code in This device.');
+    const f=LIVE.feed||{};const age=f.ts?Date.now()-f.ts:0;set('feed',!!f.ts,f.ts?`Last published ${cmAgo(new Date(f.ts).toISOString())} ago`:'Nothing published yet');
+    set('relay',ADM.conns.length?true:'w',ADM.conns.length?`${ADM.conns.length} relay${ADM.conns.length>1?'s':''} connected`:'Relays not connected. The database still works.');
+    try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});const j=await r.json();const mine=(CHANGELOG[0]||{}).v;set('ver',j.v===mine,j.v===mine?`Up to date (${esc(mine)})`:`Server has ${esc(j.v)}, this tab runs ${esc(mine)}. <button class="mini" onclick="location.reload()">Reload</button>`)}catch(e){set('ver','w','Couldn\'t read version.json from here')}
+    try{const ks=await caches.keys();set('sw',ks.length>0,ks.length?esc(ks.filter(k=>/hallpass/.test(k)).join(', ')||ks[0]):'No cache yet')}catch(e){set('sw','w','Not available in this browser')}
+    if(DB.ok){const L=await hqzErrLoad();const d=L.filter(e=>Date.now()-new Date(e.created_at).getTime()<864e5).length;HQZ.err24=d;set('err',d===0?true:d<10?'w':false,d?`${d} error${d>1?'s':''} · <button class="mini" onclick="cslAdmGo('errors')">See them</button>`:'None. Smooth sailing.')}else set('err','w','Needs the database');
+    try{const e=await navigator.storage.estimate();set('store',true,`${(e.usage/1048576).toFixed(1)} MB used`)}catch(e){set('store','w','Not available')}};
+    $('#hqzRun').onclick=()=>{sfx('ui');run()};run()}};
+function hqzSpark(){const el=$('#hqzSpark');if(!el)return;const P2=HQZ.pings;if(!P2.length){el.innerHTML='<p class="hint">Waiting for a reading…</p>';return}const mx=Math.max(200,...P2);el.innerHTML=`<svg viewBox="0 0 240 48" preserveAspectRatio="none"><polyline points="${P2.map((v,i)=>`${i/(Math.max(1,P2.length-1))*240},${46-v/mx*42}`).join(' ')}" fill="none" stroke="#5ee0ff" stroke-width="2"/></svg><small>${P2[P2.length-1]} ms now · best ${Math.min(...P2)} ms</small>`}
+/* ---------- Error log ---------- */
+CSL_ADM_PAGES.errors={html:()=>`<div class="card"><div class="hqzhh"><div><span class="label">From every player's game</span><h3>Errors</h3></div><button class="btn btn-ghost" id="hqzErrR">Refresh</button></div><div id="hqzErrL"><div class="hqzskel"></div><div class="hqzskel"></div><div class="hqzskel"></div></div></div>
+  <div class="card"><span class="label">On this device</span><div id="hqzErrMe"></div></div>`,
+  bind:b=>{const load=async()=>{const el=$('#hqzErrL');if(!el)return;if(!DB.ok){el.innerHTML='<p class="hint">Connect to the database to see players\' errors.</p>';return}const L=await hqzErrLoad();const g={};L.forEach(e=>{const m=e.meta||{};const k=(m.msg||'?')+'|'+(m.line||0);(g[k]=g[k]||{m,n:0,last:0,views:new Set(),vs:new Set()}).n++;const t=new Date(e.created_at).getTime();if(t>g[k].last)g[k].last=t;g[k].views.add(m.view);g[k].vs.add(m.v)});
+      const G=Object.values(g).sort((a,b2)=>b2.last-a.last);el.innerHTML=G.length?G.map((x,i)=>`<div class="hqzerr" style="--i:${i}"><div><b>${esc(x.m.msg)}</b><small>${esc(x.m.src||'')}${x.m.line?':'+x.m.line:''} · in ${esc([...x.views].join(', '))} · version ${esc([...x.vs].join(', '))}</small></div><span class="hqzcnt">${x.n}×</span><small class="hint">${cmAgo(new Date(x.last).toISOString())} ago</small></div>`).join(''):'<div class="cslempty">'+icon('M5 12l5 5L20 7',28)+'<p>No errors reported. 🎉</p></div>'};
+    const me=store.get('hp_errlog',[]);$('#hqzErrMe').innerHTML=me.length?me.slice(0,10).map(e=>`<div class="hqzerr"><div><b>${esc(e.msg)}</b><small>${esc(e.view)} · ${new Date(e.t).toLocaleString()}</small></div></div>`).join('')+`<button class="mini" id="hqzErrClr">Clear</button>`:'<p class="hint">None on this device.</p>';
+    const c=$('#hqzErrClr');if(c)c.onclick=()=>{store.set('hp_errlog',[]);renderAdmin()};$('#hqzErrR').onclick=load;load()}};
+/* ---------- Backups & history ---------- */
+CSL_ADM_PAGES.backups={html:()=>{const H=store.get('hp_cfghist',[]);const cf=(LIVE.feed||{}).cfg||{};return`<div class="card"><div class="hqzhh"><div><span class="label">Right now</span><h3>Live settings</h3><p class="hint">${Object.keys(cf).length} setting groups · last published ${LIVE.feed&&LIVE.feed.ts?cmAgo(new Date(LIVE.feed.ts).toISOString())+' ago':'never'}</p></div>
+   <div class="actrow"><button class="btn btn-ghost" id="hqzExp">${icon('M12 3v12M7 10l5 5 5-5M5 21h14',15)} Export</button><label class="btn btn-ghost">${icon('M12 21V9M7 14l5-5 5 5M5 3h14',15)} Import<input type="file" accept="application/json" id="hqzImp" hidden></label></div></div></div>
+  <div class="card"><span class="label">Before each change you published</span>${H.length?`<div class="hqzhist">${H.map((h,i)=>{const keys=Object.keys(h.cfg||{});const diff=keys.filter(k=>JSON.stringify(h.cfg[k])!==JSON.stringify(cf[k])).concat(Object.keys(cf).filter(k=>!(k in h.cfg)));return`<div class="hqzhr" style="--i:${i}"><span class="hqzdot"></span><div><b>${new Date(h.t).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</b><small>${diff.length?'Differs from now in: '+esc([...new Set(diff)].slice(0,6).join(', '))+(diff.length>6?'…':''):'Same as now'}</small></div><button class="mini" data-hqzrb="${i}" ${diff.length?'':'disabled'}>Roll back</button></div>`}).join('')}</div>`:'<p class="hint">Nothing yet. Every time you publish a change, the settings from just before it are saved here.</p>'}</div>`},
+  bind:b=>{$('#hqzExp').onclick=()=>{const blob=new Blob([JSON.stringify(feedCopy(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hallpass-settings-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+    $('#hqzImp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j||typeof j.cfg!=='object')throw new Error('That file isn\'t a Hall Pass settings export.');admPub((cf,fd)=>{Object.keys(cf).forEach(k=>delete cf[k]);Object.assign(cf,j.cfg);if(Array.isArray(j.anns))fd.anns=j.anns});toastLite('Imported and published')}catch(err){toastLite(err.message||'Couldn\'t read that file')}};
+    $$('[data-hqzrb]').forEach(x=>x.onclick=()=>{const h=store.get('hp_cfghist',[])[+x.dataset.hqzrb];if(!h)return;if(x.dataset.arm!=='1'){x.dataset.arm='1';x.textContent='Tap again to confirm';setTimeout(()=>{if(x.isConnected){x.dataset.arm='';x.textContent='Roll back'}},3000);return}admPub(cf=>{Object.keys(cf).forEach(k=>delete cf[k]);Object.assign(cf,h.cfg)});toastLite('Rolled back and published')})}};
+/* ---------- Help Center settings: roadmap, FAQ, intake ---------- */
+function hczCfg(){const c=((LIVE.feed||{}).cfg||{}).help||{};return{road:c.road||[],faq:c.faq||[],ideas:c.ideas!==0,notice:c.notice||''}}
+CSL_ADM_PAGES.helpadm={html:()=>{const H=hczCfg();const col=[['plan','Planned'],['build','Building'],['done','Shipped']];return`<div class="card"><div class="hqzhh"><div><span class="label">What players see on Help & feedback</span><h3>Roadmap</h3></div><button class="btn btn-ghost" onclick="hczOpen('road')">${icon('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z',15)} Preview</button></div>
+   <form class="hqzrf" id="hqzRoadF"><input id="hqzRoadT" maxlength="60" placeholder="What are you working on?" required><input id="hqzRoadD" maxlength="140" placeholder="One line about it (optional)"><select id="hqzRoadS">${col.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><button class="btn btn-go">Add</button></form>
+   <div class="hqzroad">${col.map(([k,n])=>`<div class="hqzcol"><span class="label">${n} · ${H.road.filter(r=>r.s===k).length}</span>${H.road.map((r,i)=>[r,i]).filter(([r])=>r.s===k).map(([r,i])=>`<div class="hqzrc"><b>${esc(r.t)}</b>${r.d?`<small>${esc(r.d)}</small>`:''}<div class="hqzra">${col.filter(([k2])=>k2!==k).map(([k2,n2])=>`<button class="mini" data-hqzmv="${i}" data-to="${k2}">→ ${n2}</button>`).join('')}<button class="mini" data-hqzrm="${i}" aria-label="Remove">${icon(CSL_IC.x,11)}</button></div></div>`).join('')||'<p class="hint">Empty</p>'}</div>`).join('')}</div></div>
+  <div class="card"><span class="label">Frequently asked</span><h3>FAQ</h3><form class="hqzrf" id="hqzFaqF"><input id="hqzFaqQ" maxlength="100" placeholder="Question" required><input id="hqzFaqA" maxlength="400" placeholder="Answer" required><button class="btn btn-go">Add</button></form>
+   <div class="hqzfaq">${H.faq.map((f,i)=>`<div class="hqzrc"><b>${esc(f.q)}</b><small>${esc(f.a)}</small><div class="hqzra"><button class="mini" data-hqzfu="${i}" ${i?'':'disabled'}>↑</button><button class="mini" data-hqzfr="${i}" aria-label="Remove">${icon(CSL_IC.x,11)}</button></div></div>`).join('')||'<p class="hint">No custom questions yet, so players see the built-in ones.</p>'}</div></div>
+  <div class="card"><span class="label">Intake</span><h3>What players can send</h3><label class="tgl"><input type="checkbox" id="hqzIdeas" ${H.ideas?'checked':''}><span>Accept ideas, questions and bug reports</span></label>
+   <div class="field"><label class="label" for="hqzNotice">Notice at the top of Help & feedback (optional)</label><input id="hqzNotice" maxlength="140" value="${esc(H.notice)}" placeholder="e.g. Replies are slower this week while we ship football"></div><div class="actrow"><button class="btn btn-go" id="hqzNoticeS">Save</button></div></div>`},
+  bind:b=>{const pub=fn=>admPub(cf=>{const h=cf.help=Object.assign({road:[],faq:[]},cf.help||{});h.road=(h.road||[]).slice();h.faq=(h.faq||[]).slice();fn(h)});
+    $('#hqzRoadF').onsubmit=e=>{e.preventDefault();const t=$('#hqzRoadT').value.trim();if(!t)return;pub(h=>h.road.push({t,d:$('#hqzRoadD').value.trim(),s:$('#hqzRoadS').value,at:Date.now()}))};
+    $$('[data-hqzmv]').forEach(x=>x.onclick=()=>pub(h=>{const r=h.road[+x.dataset.hqzmv];if(r){r.s=x.dataset.to;r.at=Date.now()}}));$$('[data-hqzrm]').forEach(x=>x.onclick=()=>pub(h=>h.road.splice(+x.dataset.hqzrm,1)));
+    $('#hqzFaqF').onsubmit=e=>{e.preventDefault();pub(h=>h.faq.push({q:$('#hqzFaqQ').value.trim(),a:$('#hqzFaqA').value.trim()}))};$$('[data-hqzfr]').forEach(x=>x.onclick=()=>pub(h=>h.faq.splice(+x.dataset.hqzfr,1)));$$('[data-hqzfu]').forEach(x=>x.onclick=()=>pub(h=>{const i=+x.dataset.hqzfu;[h.faq[i-1],h.faq[i]]=[h.faq[i],h.faq[i-1]]}));
+    $('#hqzNoticeS').onclick=()=>pub(h=>{h.ideas=$('#hqzIdeas').checked?1:0;h.notice=$('#hqzNotice').value.trim()})}};
+/* an idea in the support inbox can go straight onto the roadmap */
+{const _r=cslSupRead;cslSupRead=function(B){const r=_r.apply(this,arguments);try{const t=SUPI.list.find(x=>x.id===SUPI.sel);const R=$('#spRead');if(t&&R&&ME.admin&&t.kind==='idea'&&!R.querySelector('.hqzroadb')){const h=R.querySelector('.cslth');h&&h.insertAdjacentHTML('beforeend',`<button class="mini hqzroadb">${icon(HQZ_I.pin,12)} Add to roadmap</button>`);
+  R.querySelector('.hqzroadb').onclick=()=>{admPub(cf=>{const h2=cf.help=Object.assign({road:[],faq:[]},cf.help||{});h2.road=(h2.road||[]).concat([{t:(t.subject||t.body).slice(0,60),d:'',s:'plan',at:Date.now(),from:t.id}])});toastLite('Added to the roadmap as Planned')}}}catch(e){}return r}}
+
+/* ===== HQ 2: the Control Room rearranged around sections, switches and one-screen pages ===== */
+const HQZ_SEC=[['Command','M3 12l9-9 9 9M5 10v10h14V10'],['Live ops','M13 2L3 14h8l-1 8 10-12h-8z'],['Players','M17 20a5 5 0 0 0-10 0M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],['Community','M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'],['Game setup','M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'],['Insights','M3 3v18h18M7 15l4-4 3 3 6-6'],['Team & system','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z']];
+/* soccer and golf join the modes you can open or close */
+if(!ACC_MODES.some(m=>m[0]==='soccer'))ACC_MODES.push(['soccer','Soccer']);if(!ACC_MODES.some(m=>m[0]==='golf'))ACC_MODES.push(['golf','Mini golf']);
+{const _s=socHub;socHub=function(){if(typeof accGate==='function'&&!accGate('soccer'))return;return _s.apply(this,arguments)}}
+{const _g=gfHub;gfHub=function(){if(typeof accGate==='function'&&!accGate('golf'))return;return _g.apply(this,arguments)}}
+/* a quick message that pops up on every open game ("shout") */
+{const _la=liveApply;liveApply=function(f,opt){const r=_la.apply(this,arguments);try{const s=f&&f.cfg&&f.cfg.shout;if(s&&s.id&&Date.now()<s.until&&store.get('hp_shout','')!==s.id){store.set('hp_shout',s.id);if(!(opt&&opt.quiet))toast(s.title||'From Hall Pass',s.msg||'','M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14')}}catch(e){}return r}}
+/* ---------- the sidebar: a rail of sections, and only that section's pages ---------- */
+function hqzSecOf(k){const g=CSL_ADM_GROUPS.find(g=>g[1].includes(k));return g?g[0]:'Command'}
+function hqzRecent(k){if(!k)return store.get('hp_hqrec',[]);let r=store.get('hp_hqrec',[]).filter(x=>x!==k);r.unshift(k);store.set('hp_hqrec',r.slice(0,6));return r}
+function hqzSide(){const sec=$('#app > section.csl-admin');if(!sec)return;const side=sec.querySelector('.cslside');if(!side)return;const cur=ADM.meSel?'me':ADM.tab;hqzRecent(cur);
+  const groups=cslAdmGroups().filter(g=>g[0]!=='Pinned');const all=groups.flatMap(g=>g[1]);const find=k=>all.find(x=>x[0]===k);const B=cslBadges();
+  HQZ.sec=HQZ.sec&&HQZ.secFor===cur?HQZ.sec:hqzSecOf(cur);HQZ.secFor=cur;const S=HQZ.sec;const secBadge=g=>(groups.find(x=>x[0]===g)||[0,[]])[1].reduce((a,i)=>a+(B[i[0]]||0),0);
+  const pins=hqzPins().map(find).filter(Boolean);const rec=hqzRecent().filter(k=>k!==cur).map(find).filter(Boolean).slice(0,4);
+  const item=([k,n,ic],cls)=>`<button class="cslnb ${cls||''} ${k===cur?'on':''}" data-hqzgo2="${k}" title="${esc(CSL_DESC[k]||n)}">${icon(ic||CSL_IC.home,16)}<span>${esc(n)}</span>${B[k]?`<i class="cslbd">${B[k]>99?'99+':B[k]}</i>`:''}</button>`;
+  side.classList.add('hqz2side');side.innerHTML=`<div class="hqzrail"><button class="hqzrbrand" data-hqzgo2="overview" title="Mission control">${icon('M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z',18)}</button>
+    ${HQZ_SEC.map(([g,ic])=>{const n=secBadge(g);return`<button class="hqzrs ${g===S?'on':''}" data-hqzsec="${esc(g)}" title="${esc(g)}" aria-label="${esc(g)}">${icon(ic,19)}${n?`<i>${n>99?'99+':n}</i>`:''}<span>${esc(g.split(' ')[0])}</span></button>`}).join('')}
+    <div class="hqzrsp"></div>${cslCan('mod')?`<button class="hqzrs sw" data-cslsw="mod" title="Mod panel">${icon('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',17)}<span>Mod</span></button>`:''}${cslCan('support')?`<button class="hqzrs sw" data-cslsw="support" title="Support">${icon('M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',17)}<span>Help</span></button>`:''}<button class="hqzrs sw" onclick="go('home')" title="Back to the game">${icon('M19 12H5M11 18l-6-6 6-6',17)}<span>Game</span></button></div>
+   <div class="hqzpanel"><div class="hqzpt"><b>Control Room</b><small>${DB.ok?'<i class="ok"></i>Live':'<i></i>Offline'} · ${CSL.counts&&CSL.counts.online!=null?CSL.counts.online+' online':'admin'}</small></div>
+    <button class="cslsearch" data-cslk>${icon(CSL_IC.search,15)}<span>Search…</span><kbd>Ctrl K</kbd></button>
+    ${pins.length?`<div class="hqzpins">${pins.map(p=>`<button class="${p[0]===cur?'on':''}" data-hqzgo2="${p[0]}" title="${esc(p[1])}">${icon(p[2]||CSL_IC.home,14)}<span>${esc(p[1])}</span></button>`).join('')}</div>`:''}
+    <div class="hqzsect"><span>${esc(S)}</span></div><nav class="hqzlist">${((groups.find(g=>g[0]===S)||[0,[]])[1]).map(t=>item(t)).join('')}</nav>
+    ${rec.length?`<div class="hqzsect"><span>Recent</span></div><nav class="hqzlist rec">${rec.map(t=>item(t,'sm')).join('')}</nav>`:''}
+    <button class="hqzswbtn" data-hqzsw>${icon('M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',16)}<span>Live switches</span><kbd>S</kbd></button></div>`;
+  side.querySelectorAll('[data-hqzsec]').forEach(b=>b.onclick=()=>{HQZ.sec=b.dataset.hqzsec;HQZ.secFor=cur;sfx('ui');hqzSide();const s2=$('#app > section.csl-admin .hqzpanel');s2&&s2.classList.add('flash')});
+  side.querySelectorAll('[data-hqzgo2]').forEach(b=>b.onclick=()=>{const k=b.dataset.hqzgo2;$('#app > .csl')&&$('#app > .csl').classList.remove('navopen');cslAdmGo(k);window.scrollTo({top:0})});
+  side.querySelectorAll('[data-cslsw]').forEach(b=>b.onclick=()=>cslSwitch(b.dataset.cslsw));side.querySelector('[data-cslk]').onclick=()=>cslPalette();side.querySelector('[data-hqzsw]').onclick=hqzSwOpen}
+{const _d=hqzDecorate;hqzDecorate=function(kind){const r=_d.apply(this,arguments);try{if(kind==='admin'){hqzSide();hqzHead();hqzToc();hqzCollapse();const sec=$('#app > section.csl');if(store.get('hp_hqdense',0))sec.classList.add('dense')}}catch(e){console.error(e)}return r}}
+/* the header gets a switches button and a density toggle */
+function hqzHead(){const hx=$('#app > section.csl-admin .hqzhx');if(!hx||hx.querySelector('[data-hqzsw]'))return;hx.insertAdjacentHTML('afterbegin',`<button class="hqzhb" data-hqzsw title="Live switches (S)">${icon('M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',15)}<span>Switches</span></button><button class="hqzpin" data-hqzdense title="Compact layout" aria-label="Compact layout">${icon('M4 6h16M4 12h16M4 18h16',14)}</button>`);
+  hx.querySelector('[data-hqzsw]').onclick=hqzSwOpen;const d=hx.querySelector('[data-hqzdense]');d.classList.toggle('on',!!store.get('hp_hqdense',0));d.onclick=()=>{const v=store.get('hp_hqdense',0)?0:1;store.set('hp_hqdense',v);$('#app > section.csl').classList.toggle('dense',!!v);d.classList.toggle('on',!!v);toastLite(v?'Compact layout on':'Comfortable layout')}}
+/* long pages get a sticky "jump to" bar built from their card titles */
+function hqzToc(){const body=$('#app > section.csl-admin .cslbody');if(!body||ADM.tab==='overview'||body.querySelector('.hqztoc'))return;const cards=[...body.querySelectorAll('.card')].filter(c=>!c.parentElement.closest('.card')&&c.offsetHeight>0);if(cards.length<4)return;
+  const items=cards.map((c,i)=>{const h=c.querySelector('h3')||c.querySelector('.label');const t=h?h.textContent.trim().slice(0,32):'Section '+(i+1);c.id=c.id||'hqzc'+i;return[c.id,t]});
+  const bar=document.createElement('nav');bar.className='hqztoc';bar.innerHTML=items.map(([id,t])=>`<button data-hqzto="${id}">${esc(t)}</button>`).join('');body.prepend(bar);
+  bar.querySelectorAll('[data-hqzto]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.hqzto);if(!el)return;el.classList.remove('hqzcol');window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'smooth'});el.classList.add('hqzhl');setTimeout(()=>el.classList.remove('hqzhl'),1200)});
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.hqzto===e.target.id))}})},{rootMargin:'-160px 0px -60% 0px'});cards.forEach(c=>io.observe(c))}
+/* any card can fold away; it stays folded next time */
+function hqzCollapse(){const body=$('#app > section.csl-admin .cslbody');if(!body||ADM.tab==='overview')return;const key='hp_hqfold_'+ADM.tab;const fold=new Set(store.get(key,[]));
+  [...body.querySelectorAll('.card')].filter(c=>!c.parentElement.closest('.card')).forEach((c,i)=>{if(c.querySelector(':scope > .hqzfold'))return;const b=document.createElement('button');b.className='hqzfold';b.setAttribute('aria-label','Fold this card');b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';c.classList.add('hqzfoldable');c.prepend(b);if(fold.has(i))c.classList.add('hqzcol');
+    b.onclick=e=>{e.stopPropagation();c.classList.toggle('hqzcol');const f=new Set(store.get(key,[]));c.classList.contains('hqzcol')?f.add(i):f.delete(i);store.set(key,[...f])}})}
+/* ---------- Live switches: every big lever in one panel, from any page ---------- */
+function hqzSwHTML(compact){const c=(LIVE.feed||{}).cfg||{};const xpOn=c.xp>1&&Date.now()<c.xpUntil;const mt=c.maint&&c.maint.on;const ch=CSL.chat||{};const tn=themeNow();const gl=typeof giftLive==='function'&&giftLive(c.gift);const sh=c.shout&&Date.now()<c.shout.until;
+  const row=(k,title,sub,on,ctl,danger)=>`<div class="hqzswr ${on?'on':''} ${danger&&on?'danger':''}" data-row="${k}"><div><b>${title}</b><small>${sub}</small></div>${ctl}</div>`;
+  const tg=(k,on)=>`<button class="hqztg ${on?'on':''}" data-hqzsw-t="${k}" role="switch" aria-checked="${!!on}"><i></i></button>`;
+  return`<div class="hqzsw ${compact?'compact':''}">
+   ${row('maint','Maintenance mode',mt?'The game is locked for players':'Lock the game while you update',mt,tg('maint',mt),1)}
+   ${row('xp','XP event',xpOn?`${c.xp}× until ${new Date(c.xpUntil).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}`:'Boost XP for everyone',xpOn,`<div class="hqzsg">${[2,3].map(m=>`<button class="${xpOn&&c.xp===m?'on':''}" data-hqzxp="${m}">${m}×</button>`).join('')}${['1h','6h','24h','3d'].map(d=>`<button data-hqzxpd="${d}">${d}</button>`).join('')}${xpOn?`<button class="off" data-hqzxp="0">End</button>`:''}</div>`)}
+   ${row('chat','Global chat',ch.paused?'Paused for everyone':ch.slow?`Slow mode · ${ch.slow}s`:'Open',ch.paused,`<div class="hqzsg">${tg('chat',!ch.paused).replace('data-hqzsw-t="chat"','data-hqzsw-t="chat" title="Chat open"')}${[0,10,30].map(v=>`<button class="${(+ch.slow||0)===v?'on':''}" data-hqzslow="${v}">${v?v+'s':'No slow'}</button>`).join('')}</div>`,1)}
+   ${row('gift','Gift XP to everyone',gl?`Live: +${c.gift.xp} XP`:'Everyone gets a claim pop-up',gl,`<div class="hqzsg">${[250,500,1000,2500].map(v=>`<button data-hqzgift="${v}">+${v}</button>`).join('')}${gl?`<button class="off" data-hqzgift="0">Stop</button>`:''}</div>`)}
+   ${row('shout','Shout to every open game',sh?`Showing: "${esc(c.shout.msg)}"`:'A pop-up on every screen right now',sh,`<form class="hqzshout" data-hqzshout><input maxlength="120" placeholder="Type a message" aria-label="Message"><button class="btn btn-go sm">Send</button></form>`)}
+   ${compact?'':row('theme','Theme',esc(TPACKS[tn][0])+(c.theme?' · set by you':' · automatic'),!!c.theme,`<select data-hqztheme aria-label="Theme"><option value="">Automatic by date</option>${Object.keys(TPACKS).map(k=>`<option value="${k}" ${c.theme===k?'selected':''}>${esc(TPACKS[k][0])}</option>`).join('')}</select>`)}
+   ${compact?'':`<div class="hqzswh"><b>Who can play each mode</b><small>Owners and devs can always play everything</small></div><div class="hqzacc">${ACC_MODES.map(([k,n])=>{const l=accLevel(k);return`<div class="hqzaccr"><span>${esc(n)}</span><div class="hqzsg sm">${Object.entries(ACC_LV).map(([lv,[nm]])=>`<button class="${l===lv?'on':''} ${lv}" data-hqzacc="${k}" data-v="${lv}" title="${esc(nm)}">${({all:'All',beta:'Beta',sup:'Sup',owner:'Dev',off:'Off'})[lv]||esc(nm.split(' ')[0])}</button>`).join('')}</div></div>`}).join('')}</div>
+   <div class="hqzswh"><b>Deploy</b><small>Right after you upload a new version</small></div><div class="hqzdep"><button data-hqzdep="push">${icon('M12 19V5M5 12l7-7 7 7',15)} Push update to players</button><button data-hqzdep="upd">${icon('M12 3v12M7 10l5 5 5-5M5 21h14',15)} Reload this device</button><button class="danger" data-hqzdep="reset">${icon('M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8',15)} Reset servers</button></div>`}
+   ${compact?`<button class="hqzlinkb" data-hqzsw>All switches and mode access →</button>`:''}</div>`}
+function hqzSwBind(root){const pub=fn=>admPub(fn).then(()=>{hqzSwRefresh()});const arm=(b,msg)=>{if(b.dataset.arm==='1')return true;b.dataset.arm='1';const t=b.innerHTML;b.innerHTML=msg;b.classList.add('arm');setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.innerHTML=t;b.classList.remove('arm')}},3200);return false};
+  root.querySelectorAll('[data-hqzsw-t]').forEach(b=>b.onclick=async()=>{const k=b.dataset.hqzswT;const c=(LIVE.feed||{}).cfg||{};
+    if(k==='maint'){if(c.maint&&c.maint.on){maintOff();setTimeout(hqzSwRefresh,600);return}if(!arm(b,''))return toastLite('Tap again to lock the game for everyone');return pub(cf=>{cf.maint={on:true,msg:'',until:0}})}
+    if(k==='chat'){const s=await socRpc('chat_state');const r=await socRpc('mod_chat_cfg',{p_cfg:{paused:!(s.data||{}).paused},p_words:null});if(r.error)return toastLite(r.error.message);CSL.chat=Object.assign({},s.data,{paused:!(s.data||{}).paused});toastLite(CSL.chat.paused?'Chat paused':'Chat open');hqzSwRefresh()}});
+  root.querySelectorAll('[data-hqzslow]').forEach(b=>b.onclick=async()=>{const r=await socRpc('mod_chat_cfg',{p_cfg:{slow:+b.dataset.hqzslow},p_words:null});if(r.error)return toastLite(r.error.message);CSL.chat=Object.assign({},CSL.chat,{slow:+b.dataset.hqzslow});hqzSwRefresh()});
+  const dur={'1h':36e5,'6h':216e5,'24h':864e5,'3d':2592e5};let xpd=HQZ.xpd||864e5;
+  root.querySelectorAll('[data-hqzxpd]').forEach(b=>{b.classList.toggle('sel',dur[b.dataset.hqzxpd]===xpd);b.onclick=()=>{HQZ.xpd=xpd=dur[b.dataset.hqzxpd];root.querySelectorAll('[data-hqzxpd]').forEach(x=>x.classList.toggle('sel',x===b));toastLite('Pick 2× or 3× to start it for '+b.dataset.hqzxpd)}});
+  root.querySelectorAll('[data-hqzxp]').forEach(b=>b.onclick=()=>{const m=+b.dataset.hqzxp;pub(cf=>{if(!m){cf.xp=1;cf.xpUntil=0}else{cf.xp=m;cf.xpUntil=Date.now()+(HQZ.xpd||864e5)}})});
+  root.querySelectorAll('[data-hqzgift]').forEach(b=>b.onclick=()=>{const v=+b.dataset.hqzgift;if(v&&!arm(b,'Sure?'))return;pub(cf=>{cf.gift=v?{id:rid(),at:Date.now(),xp:v,msg:'A gift from the developer',until:Date.now()+7*864e5}:null})});
+  root.querySelectorAll('[data-hqzshout]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input');const v=i.value.trim();if(!v)return;const chk=amCheck(v,'chat');if(chk.level==='block'&&chk.why!=='a link')return toastLite('That contains '+chk.why);pub(cf=>{cf.shout={id:rid(),msg:v,title:'From Hall Pass',until:Date.now()+10*6e4}});i.value='';toastLite('Sent to every open game')});
+  const th=root.querySelector('[data-hqztheme]');if(th)th.onchange=()=>pub(cf=>{cf.theme=th.value;if(!th.value)cf.themeAuto=true});
+  root.querySelectorAll('[data-hqzacc]').forEach(b=>b.onclick=()=>pub(cf=>{cf.access=Object.assign({},cf.access||{},{[b.dataset.hqzacc]:b.dataset.v})}));
+  root.querySelectorAll('[data-hqzdep]').forEach(b=>b.onclick=()=>{const k=b.dataset.hqzdep;if(k==='upd')return updManual();if(k==='push'){toastLite('Update pushed. Open games reload as soon as the new version is live.');return pub(cf=>{cf.push={ts:Date.now(),from:BUILD}})}if(k==='reset'){if(!arm(b,'Tap again: every open game reloads'))return;return pub(cf=>{cf.reset={ts:Date.now(),msg:''}})}});
+  root.querySelectorAll('[data-hqzsw]').forEach(b=>b.onclick=hqzSwOpen)}
+function hqzSwOpen(){if($('#hqzSwD')){hqzSwClose();return}const d=document.createElement('div');d.id='hqzSwD';d.className='hqzdraw';d.innerHTML=`<div class="hqzdrawb" role="dialog" aria-label="Live switches"><header><div><span class="label">Changes go live for everyone in seconds</span><h3>Live switches</h3></div><button class="cslx" data-hqzx aria-label="Close">${icon(CSL_IC.x,16)}</button></header><div class="hqzdrawc">${hqzSwHTML(false)}</div></div>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));hqzSwBind(d);d.onclick=e=>{if(e.target===d)hqzSwClose()};d.querySelector('[data-hqzx]').onclick=hqzSwClose;if(DB.ok&&!CSL.chat)socRpc('chat_state').then(r=>{if(r.data){CSL.chat=r.data;hqzSwRefresh()}})}
+function hqzSwClose(){const d=$('#hqzSwD');if(!d)return;d.classList.remove('on');setTimeout(()=>d.remove(),260)}
+function hqzSwRefresh(){const d=$('#hqzSwD .hqzdrawc');if(d){const y=d.scrollTop;d.innerHTML=hqzSwHTML(false);hqzSwBind(d);d.scrollTop=y}const o=$('#hqzSwO');if(o){o.innerHTML=hqzSwHTML(true);hqzSwBind(o)}}
+addEventListener('keydown',e=>{if(cslKind()!=='admin')return;const t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='s'||e.key==='S'){if(HQZ.g&&Date.now()-HQZ.g<1200)return;e.preventDefault();hqzSwOpen()}if(e.key==='Escape')hqzSwClose()});
+/* ---------- the overview fits on one screen: hero with numbers, needs-you strip, then a bento of four panels ---------- */
+{const _m=hqzMission;hqzMission=function(body){_m.apply(this,arguments);try{hqzBento(body)}catch(e){console.error(e)}}}
+function hqzBento(body){const k=body.querySelector('#admKpis'),hero=body.querySelector('.hqzhero'),grid=body.querySelector('.lg-grid');if(!hero||!grid||body.querySelector('.hqzbento'))return;
+  if(k){const ring=hero.querySelector('.hqzring');if(ring)ring.remove();k.classList.add('hqzkrow');hero.appendChild(k)}
+  const qa=grid.querySelector('.qact')&&grid.querySelector('.qact').closest('.card');const stack=grid.querySelector('.stack');const live=stack&&[...stack.querySelectorAll('.card')].find(c=>c.querySelector('.admlive'));const act=stack&&[...stack.querySelectorAll('.card')].find(c=>c.querySelector('#admOvAct'));const notes=body.querySelector('#hqzNotes');
+  const B=document.createElement('div');B.className='hqzbento';
+  const sw=document.createElement('div');sw.className='card hqzswc';sw.innerHTML=`<div class="hqzch"><span class="label">Live switches</span><button class="hqzlinkb" data-hqzsw>Open all</button></div><div id="hqzSwO">${hqzSwHTML(true)}</div>`;
+  const tabs=document.createElement('div');tabs.className='card hqztabc';tabs.innerHTML=`<div class="hqzch"><div class="hqzmtab"><button class="on" data-hqzmt="live">Live now</button><button data-hqzmt="act">Activity</button><button data-hqzmt="notes">Notes</button></div></div><div class="hqzmtb"></div>`;const tb=tabs.querySelector('.hqzmtb');
+  const P2={live:live&&live.querySelector('.admlive'),act:act&&act.querySelector('#admOvAct'),notes:notes};Object.entries(P2).forEach(([key,n])=>{if(!n)return;const w=document.createElement('div');w.dataset.p=key;w.className='hqzmtp';if(key==='notes'){const inner=[...n.childNodes].filter(x=>!(x.classList&&x.classList.contains('hqznh')));inner.forEach(x=>w.appendChild(x))}else w.appendChild(n);w.hidden=key!=='live';tb.appendChild(w)});
+  tabs.querySelectorAll('[data-hqzmt]').forEach(b=>b.onclick=()=>{tabs.querySelectorAll('[data-hqzmt]').forEach(x=>x.classList.toggle('on',x===b));tb.querySelectorAll('.hqzmtp').forEach(p=>p.hidden=p.dataset.p!==b.dataset.hqzmt);store.set('hp_hqmt',b.dataset.hqzmt)});
+  if(qa){qa.classList.add('hqzqa');qa.querySelectorAll('.qact button').forEach(b=>{const sm=b.querySelector('small');if(sm)b.title=sm.textContent});B.appendChild(qa)}B.appendChild(sw);B.appendChild(tabs);grid.replaceWith(B);if(notes)notes.remove();if(live)live.remove();if(act)act.remove();
+  const mt=store.get('hp_hqmt','live');const mb=tabs.querySelector(`[data-hqzmt="${mt}"]`);if(mb)mb.click();hqzSwBind(B);
+  if(DB.ok&&!CSL.chat)socRpc('chat_state').then(r=>{if(r.data){CSL.chat=r.data;hqzSwRefresh()}})}
+/* the palette can flip switches too */
+{const _pi=cslPalItems;cslPalItems=function(){const I=_pi.apply(this,arguments);if(cslCan('admin')){I.unshift({n:'Live switches',sub:'Maintenance, XP, chat, gifts, mode access',run:hqzSwOpen,ic:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3'});I.push({n:'Shout to every open game',sub:'Action',run:hqzSwOpen,ic:'M11 5L6 9H2v6h4l5 4z'},{n:'Toggle compact layout',sub:'Action',run:()=>{const v=store.get('hp_hqdense',0)?0:1;store.set('hp_hqdense',v);const s=$('#app > section.csl');s&&s.classList.toggle('dense',!!v)},ic:'M4 6h16M4 12h16M4 18h16'})}return I}}
+
+/* ===== Help & feedback: one page for ideas, reports, rules, the roadmap and answers ===== */
+const HCZ={tab:'suggest',kind:'idea',area:'',reason:'',where:'',o:{},mine:null,faqQ:''};
+const HCZ_TABS=[['suggest','Suggest','M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'],['report','Report','M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7'],['rules','Rules','M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z'],['road','Roadmap','M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'],['faq','FAQ','M9 9a3 3 0 1 1 3 3v2M12 17h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z'],['mine','My messages','M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z']];
+const HCZ_KINDS=[['idea','💡','Idea','Something new or better'],['question','❓','Question','How does something work?'],['bug','🐞','Bug','Something broke or looks wrong'],['other','💬','Other','Anything else']];
+const HCZ_AREAS=['Basketball','Football','Soccer','Golf','Street','Online','Locker & shop','Stock market','Something else'];
+const HCZ_RS=[['name','Bad name or title','M20 7h-9M14 17H5M17 17a3 3 0 1 0 0-.01M7 7a3 3 0 1 0 0-.01'],['harass','Harassment or hate','M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'],['cheat','Cheating','M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6zM9 12l2 2 4-4'],['spam','Spam or scams','M4 4h16v16H4zM4 9h16M9 4v16'],['personal','Sharing personal info','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],['other','Something else','M12 12h.01M19 12h.01M5 12h.01'],['appeal','Appeal a decision','M3 6h18M7 12h10M10 18h4'],['bug','Bug or data request','M8 2l1.5 1.5M16 2l-1.5 1.5M9 7h6a3 3 0 0 1 3 3v5a6 6 0 0 1-12 0v-5a3 3 0 0 1 3-3zM12 7v14M3 13h3M18 13h3']];
+const HCZ_WHERE=['Chat','Online game','Leaderboard','Name or profile','Crew','Somewhere else'];
+const HCZ_FAQ=[['Does my progress save?','Yes. While you\'re online it saves to the cloud automatically. To play the same profile on another device, open your profile and use Sync devices.'],
+  ['How do I play with friends?','Open Play online, make a room and share the code. Your friend types it in and you\'re both in.'],
+  ['Will I get a reply?','Yes. Replies land in your inbox and under My messages on this page. Ideas that get picked up show on the Roadmap.'],
+  ['Why was my message blocked?','AutoMod blocks slurs, links and personal info. A strike clears after 7 days. If you think it got it wrong, send an appeal from the Report tab.'],
+  ['How do I report someone?','Use the Report tab, or the report button on their message, profile or leaderboard row. Reports are private, and the player never finds out who sent one.'],
+  ['I found a bug. What should I send?','Choose Suggest, then Bug. Say what you were doing, what you expected and what happened instead. The game you were in helps a lot.']];
+function hczCfg2(){return typeof hczCfg==='function'?hczCfg():{road:[],faq:[],ideas:true,notice:''}}
+function hczOpen(tab,o){if(tab)HCZ.tab=tab;if(o){HCZ.o=o;if(o.reason)HCZ.reason=o.reason;if(o.where)HCZ.where=o.where}try{closeAll()}catch(e){}goTo('helpc');hczRender()}
+function hczStanding(){const st=MODS||{};const strikes=(st.strikes||[]).filter(x=>Date.now()-x.t<7*864e5).length;const mute=modLeft('mute_until'),ban=modLeft('online_ban_until');
+  return{cls:mute||ban?'bad':strikes?'warn':'good',t:mute||ban?'Restricted':strikes?`${strikes} strike${strikes>1?'s':''} this week`:'Good standing',s:`${ban?'Online play paused for '+modMins(ban)+'. ':''}${mute?'Chat muted for '+modMins(mute)+'. ':''}${!mute&&!ban?(strikes?'Strikes clear after 7 days.':'No strikes. Thanks for keeping it friendly.'):''}`}}
+function hczRender(){const H=hczCfg2();const S=hczStanding();const t=HCZ.tab;
+  $('#app').innerHTML=`<section class="view hczv"><div class="wrap">
+   <header class="hczhd"><div class="hczhl"><button class="btn btn-ghost hczback" onclick="go('home')" aria-label="Back to the game">${icon('M19 12H5M11 18l-6-6 6-6',16)}</button><div><span class="label">We read every one</span><h1>Help &amp; feedback</h1></div></div>
+     <div class="hczhr"><span class="hczstand ${S.cls}" title="${esc(S.s)}"><i></i>${esc(S.t)}</span>${P.signed?`<button class="hczmine" data-hczt="mine">${icon(HCZ_TABS[5][2],15)} My messages${HCZ.mine&&HCZ.mine.filter(x=>x.reply).length?`<b>${HCZ.mine.filter(x=>x.reply).length}</b>`:''}</button>`:''}</div></header>
+   ${H.notice?`<div class="hcznotice">${icon('M12 9v4M12 17h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',16)}<span>${esc(H.notice)}</span></div>`:''}
+   <nav class="hcztabs" role="tablist">${HCZ_TABS.map(([k,n,ic])=>`<button role="tab" aria-selected="${t===k}" class="${t===k?'on':''}" data-hczt="${k}">${icon(ic,17)}<span>${n}</span></button>`).join('')}<i class="hczink"></i></nav>
+   <div class="hczbody" id="hczBody">${hczTab(t,H,S)}</div></div></section>`;
+  $$('[data-hczt]').forEach(b=>b.onclick=()=>{HCZ.tab=b.dataset.hczt;sfx('ui');hczRender()});hczInk();hczBind(t,H);
+  if(P.signed&&HCZ.mine==null&&DB.ok){HCZ.mine=[];socRpc('my_tickets').then(r=>{HCZ.mine=r.data||[];if(CURV==='helpc'&&(HCZ.tab==='mine'||HCZ.mine.some(x=>x.reply)))hczRender()})}}
+function hczInk(){const n=$('.hcztabs');if(!n)return;const on=n.querySelector('button.on');const ink=n.querySelector('.hczink');if(on&&ink){ink.style.width=on.offsetWidth+'px';ink.style.transform=`translateX(${on.offsetLeft}px)`}}
+addEventListener('resize',()=>{if(CURV==='helpc')hczInk()});
+function hczTab(t,H,S){
+  if(t==='suggest'){if(!H.ideas)return`<div class="hczcard hczempty">${icon('M10 9v6M14 9v6M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',28)}<h3>Suggestions are paused for a moment</h3><p>We're catching up on what you've sent. Reports still work.</p><button class="btn btn-go" data-hczt="report">Report a problem</button></div>`;
+    const k=HCZ_KINDS.find(x=>x[0]===HCZ.kind);
+    return`<div class="hczgrid"><div class="hczcard hczmain"><div class="hczsec"><span class="hczn">1</span><h3>What is it?</h3></div><div class="hczkinds">${HCZ_KINDS.map(([v,e,n,d])=>`<button class="hczkind ${HCZ.kind===v?'on':''}" data-hczk="${v}"><span>${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+      <div class="hczsec"><span class="hczn">2</span><h3>Which part of Hall Pass?</h3></div><div class="hczchips">${HCZ_AREAS.map(a=>`<button class="${HCZ.area===a?'on':''}" data-hcza="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+      <div class="hczsec"><span class="hczn">3</span><h3>Tell us about it</h3></div>
+      <div class="hczf"><input id="hczS" maxlength="80" placeholder="${HCZ.kind==='idea'?'A dunk contest mode':HCZ.kind==='question'?'How do I unlock the gold jersey?':HCZ.kind==='bug'?'The ball freezes after a field goal':'A short summary'}" aria-label="Subject"><small class="hczcc" data-for="hczS">0/80</small></div>
+      <div class="hczf"><textarea id="hczB" rows="5" maxlength="2000" placeholder="${HCZ.kind==='bug'?'What were you doing? What did you expect? What happened instead?':'Tell us more. The more detail, the better.'}" aria-label="Details"></textarea><small class="hczcc" data-for="hczB">0/2000</small></div>
+      ${HCZ.kind==='bug'?`<button class="hczlink" id="hczTpl">Use the bug template</button>`:''}
+      <div class="hczsend"><button class="btn btn-go" id="hczGo">${icon('M22 2L11 13M22 2l-7 20-4-9-9-4z',16)} Send ${esc(k[2].toLowerCase())}</button><span class="hczmsg" id="hczMsg" role="status"></span></div></div>
+     <aside class="hczside"><div class="hczcard"><span class="label">What happens next</span><ol class="hczsteps"><li><b>We read it</b><small>Every message lands with the team.</small></li><li><b>You hear back</b><small>Replies show in your inbox and My messages.</small></li><li><b>It ships</b><small>Picked-up ideas go on the Roadmap.</small></li></ol></div>
+      ${H.road.length?`<div class="hczcard"><span class="label">On the roadmap</span>${H.road.slice(-4).reverse().map(r=>`<div class="hczri"><i class="s-${r.s}"></i><span>${esc(r.t)}</span></div>`).join('')}<button class="hczlink" data-hczt="road">See the roadmap</button></div>`:''}
+      <div class="hczcard hczalt"><b>Someone breaking the rules?</b><small>That's a report, not a suggestion.</small><button class="btn btn-ghost" data-hczt="report">Report a problem</button></div></aside></div>`}
+  if(t==='report'){const o=HCZ.o||{};const needWho=!['appeal','bug'].includes(HCZ.reason);
+    return`<div class="hczgrid"><div class="hczcard hczmain"><div class="hczsec"><span class="hczn">1</span><h3>What's going on?</h3></div><div class="hczreasons">${HCZ_RS.map(([v,n,ic])=>`<button class="hczr ${HCZ.reason===v?'on':''}" data-hczr="${v}">${icon(ic,18)}<span>${n}</span></button>`).join('')}</div>
+      <div class="hczsec ${HCZ.reason&&needWho?'':'dim'}"><span class="hczn">2</span><h3>Who is it?</h3></div>
+      <div class="hczf hczwho ${HCZ.reason&&needWho?'':'dim'}">${o.name?`<div class="hczpick"><span class="socav">${esc(o.name[0]||'?')}</span><b>${esc(o.name)}</b><button class="hczlink" id="hczClr">Change</button></div>`:`<input id="hczN" maxlength="25" placeholder="Their username or #ID" value="${esc(o.typed||'')}" autocomplete="off" aria-label="Username" ${HCZ.reason&&needWho?'':'disabled'}><div class="hczsug" id="hczSug"></div>`}</div>
+      ${o.quote?`<blockquote class="hczq">“${esc(o.quote)}”</blockquote>`:''}
+      <div class="hczsec ${HCZ.reason?'':'dim'}"><span class="hczn">${needWho?3:2}</span><h3>Where, and what happened?</h3></div>
+      <div class="hczchips ${HCZ.reason?'':'dim'}">${HCZ_WHERE.map(w=>`<button class="${HCZ.where===w?'on':''}" data-hczw="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+      <div class="hczf ${HCZ.reason?'':'dim'}"><textarea id="hczT" rows="4" maxlength="300" placeholder="${HCZ.reason==='appeal'?'What happened, and why do you think it was wrong?':HCZ.reason==='bug'?'What broke, or what data do you need?':'What happened? Anything that helps us find it.'}" aria-label="Details">${esc(o.note||'')}</textarea><small class="hczcc" data-for="hczT">0/300</small></div>
+      <div class="hczsend"><button class="btn btn-go" id="hczRGo" ${HCZ.reason?'':'disabled'}>${icon('M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',16)} Send report</button><span class="hczmsg" id="hczRMsg" role="status"></span></div></div>
+     <aside class="hczside"><div class="hczcard hczst ${S.cls}"><span class="label">Your standing</span><b>${esc(S.t)}</b><small>${esc(S.s)}</small></div>
+      <div class="hczcard"><span class="label">Good to know</span><ul class="hczul"><li>Reports are private. The player never learns who sent it.</li><li>Moderators look at every report, usually within a day.</li><li>False reports can earn strikes.</li><li>In danger or being threatened? Tell a trusted adult right away.</li></ul></div>
+      <div class="hczcard hczalt"><b>Just an idea?</b><small>Ideas and questions go to Suggest.</small><button class="btn btn-ghost" data-hczt="suggest">Suggest something</button></div></aside></div>`}
+  if(t==='rules')return`<div class="hczgrid"><div class="hczcard hczmain"><div class="hczrulehd"><div><span class="label">Version ${esc(typeof termsV==='function'?termsV():'')}${P.terms?' · you agreed '+new Date(P.terms.t).toLocaleDateString():''}</span><h3>Community Rules &amp; Terms</h3></div></div>
+      <div class="hczrules">${RULES.map(([title,ic,list],i)=>`<details class="hczrule" ${i<2?'open':''} style="--i:${i}"><summary>${icon(ic,18)}<b>${i+1}. ${esc(title)}</b><svg viewBox="0 0 24 24" width="16" height="16" class="hczchev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><ul>${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div></div>
+     <aside class="hczside"><div class="hczcard hczst ${S.cls}"><span class="label">Your standing</span><b>${esc(S.t)}</b><small>${esc(S.s)}</small></div><div class="hczcard hczalt"><b>See someone breaking these?</b><small>Let us know privately.</small><button class="btn btn-ghost" data-hczt="report">Report a problem</button></div></aside></div>`;
+  if(t==='road'){const col=[['plan','Planned','Coming up'],['build','Building','Being made now'],['done','Shipped','Out now']];const R=H.road;
+    return`<div class="hczroad">${col.map(([k,n,s],ci)=>`<div class="hczcard hczrcol c-${k}" style="--i:${ci}"><div class="hczrch"><i></i><b>${n}</b><small>${s}</small><span>${R.filter(r=>r.s===k).length||''}</span></div>${R.filter(r=>r.s===k).reverse().map((r,i)=>`<div class="hczrc" style="--i:${i}"><b>${esc(r.t)}</b>${r.d?`<small>${esc(r.d)}</small>`:''}</div>`).join('')||(k==='done'?(CHANGELOG||[]).slice(0,4).map((c,i)=>`<div class="hczrc" style="--i:${i}"><b>${esc(c.t)}</b><small>Version ${esc(c.v)} · ${esc(c.d)}</small></div>`).join(''):`<p class="hint">Nothing here yet.</p>`)}</div>`).join('')}</div>
+      <div class="hczcard hczalt hczwide"><b>Got an idea for the roadmap?</b><small>The best ideas from players end up here.</small><button class="btn btn-go" data-hczt="suggest">Suggest an idea</button></div>`}
+  if(t==='faq'){const F=(H.faq.length?H.faq.map(f=>[f.q,f.a]):HCZ_FAQ);return`<div class="hczgrid"><div class="hczcard hczmain"><div class="hczf hczsearch">${icon('M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',16)}<input id="hczFQ" placeholder="Search questions" value="${esc(HCZ.faqQ)}" aria-label="Search questions"></div>
+      <div class="hczfaq" id="hczFaq">${F.map(([q,a],i)=>`<details class="hczrule" style="--i:${i}" data-q="${esc((q+' '+a).toLowerCase())}"><summary><b>${esc(q)}</b><svg viewBox="0 0 24 24" width="16" height="16" class="hczchev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>${esc(a)}</p></details>`).join('')}</div></div>
+     <aside class="hczside"><div class="hczcard hczalt"><b>Didn't find it?</b><small>Ask us directly. We answer every question.</small><button class="btn btn-go" id="hczAsk">Ask a question</button></div></aside></div>`}
+  /* mine */if(!P.signed)return`<div class="hczcard hczempty"><h3>Sign in to see your messages</h3><button class="btn btn-go" onclick="openSignIn()">Sign in</button></div>`;
+  const M=HCZ.mine;if(!M||!DB.ok&&!M.length)return`<div class="hczcard"><div class="hczskel"></div><div class="hczskel"></div><p class="hint">${DB.ok?'Loading…':'Your messages need an internet connection.'}</p></div>`;
+  return M.length?`<div class="hczmlist">${M.map((x,i)=>{const k=HCZ_KINDS.find(y=>y[0]===x.kind)||HCZ_KINDS[3];return`<article class="hczcard hczm" style="--i:${i}"><header><span class="hczkb">${k[1]} ${k[2]}</span><b>${esc(x.subject||x.body.slice(0,50))}</b><span class="hczstat st-${x.status}">${x.status==='open'?'Waiting':x.status==='answered'?'Answered':'Closed'}</span></header><p>${esc(x.body)}</p>${x.reply?`<div class="hczrep"><span class="label">Reply from the team</span><p>${esc(x.reply)}</p></div>`:''}<small class="hint">${new Date(x.created_at).toLocaleString()}</small></article>`}).join('')}</div>`
+   :`<div class="hczcard hczempty">${icon(HCZ_TABS[5][2],28)}<h3>Nothing sent yet</h3><p>Ideas, questions and bug reports you send show up here with our replies.</p><button class="btn btn-go" data-hczt="suggest">Suggest something</button></div>`}
+function hczCount(){$$('.hczcc').forEach(c=>{const i=$('#'+c.dataset.for);if(!i)return;const f=()=>{c.textContent=i.value.length+'/'+i.maxLength;c.classList.toggle('hi',i.value.length>i.maxLength*.9)};i.addEventListener('input',f);f()})}
+function hczBind(t,H){hczCount();$$('#hczBody [data-hczt]').forEach(b=>b.onclick=()=>{HCZ.tab=b.dataset.hczt;sfx('ui');hczRender();window.scrollTo({top:0,behavior:'smooth'})});
+  if(t==='suggest'){$$('[data-hczk]').forEach(b=>b.onclick=()=>{const s=$('#hczS'),d=$('#hczB');HCZ.keep=[s&&s.value,d&&d.value];HCZ.kind=b.dataset.hczk;sfx('ui');hczRender();hczRestore()});
+    $$('[data-hcza]').forEach(b=>b.onclick=()=>{HCZ.area=HCZ.area===b.dataset.hcza?'':b.dataset.hcza;$$('[data-hcza]').forEach(x=>x.classList.toggle('on',x.dataset.hcza===HCZ.area));sfx('ui')});
+    const tp=$('#hczTpl');if(tp)tp.onclick=()=>{const d=$('#hczB');d.value='What I was doing:\n\nWhat I expected:\n\nWhat happened instead:\n';d.focus();d.dispatchEvent(new Event('input'))};
+    const go=$('#hczGo');if(go)go.onclick=async()=>{if(!P.signed)return openSignIn();const s=$('#hczS').value.trim(),bd=$('#hczB').value.trim();const m=$('#hczMsg');if(bd.length<5){m.textContent='Tell us a bit more.';m.className='hczmsg err';$('#hczB').focus();return}
+      const chk=amCheck(s+' '+bd,'chat');if(chk.level==='block'&&chk.why!=='a link'){m.textContent='Please keep it friendly: that contains '+chk.why+'.';m.className='hczmsg err';return}
+      go.disabled=true;go.classList.add('busy');const subj=(HCZ.area?'['+HCZ.area+'] ':'')+s;const r=await socRpc('send_ticket',{p_kind:HCZ.kind,p_subject:subj.slice(0,80),p_body:bd});go.classList.remove('busy');
+      if(r.error){go.disabled=false;m.textContent=r.error.message==='offline'?'You\'re offline. Try again when you\'re connected.':r.error.message;m.className='hczmsg err';return}
+      sfx('chime');HCZ.mine=null;hczDone('Sent! Thanks for helping make Hall Pass better.','We\'ll reply in your inbox. You can follow it under My messages.','mine')}}
+  if(t==='report'){$$('[data-hczr]').forEach(b=>b.onclick=()=>{const n=$('#hczN'),d=$('#hczT');if(n)HCZ.o.typed=n.value;if(d)HCZ.o.note=d.value;HCZ.reason=b.dataset.hczr;sfx('ui');hczRender();const f=$(['appeal','bug'].includes(HCZ.reason)?'#hczT':'#hczN')||$('#hczT');if(f)f.focus({preventScroll:true})});
+    $$('[data-hczw]').forEach(b=>b.onclick=()=>{HCZ.where=HCZ.where===b.dataset.hczw?'':b.dataset.hczw;$$('[data-hczw]').forEach(x=>x.classList.toggle('on',x.dataset.hczw===HCZ.where));sfx('ui')});
+    const cl=$('#hczClr');if(cl)cl.onclick=()=>{HCZ.o={};hczRender()};
+    const n=$('#hczN');if(n){n.oninput=()=>{clearTimeout(n.t);const v=n.value.trim();const S=$('#hczSug');if(v.length<2||!DB.ok){S.innerHTML='';return}n.t=setTimeout(async()=>{const r=await socRpc('search_players',{p_q:v});if(n.value.trim()!==v)return;const L=(r.data||[]).slice(0,5);S.innerHTML=L.map(p=>`<button data-hczp="${esc(p.name)}"><span class="socav ${p.online?'on':''}">${esc((p.name||'?')[0])}</span><b>${esc(p.name)}</b><small>ID ${p.no||'–'}</small></button>`).join('');S.querySelectorAll('[data-hczp]').forEach(b=>b.onclick=()=>{HCZ.o.name=b.dataset.hczp;HCZ.o.note=($('#hczT')||{}).value;hczRender()})},220)}}
+    const go=$('#hczRGo');if(go)go.onclick=async()=>{if(!P.signed)return openSignIn();const o=HCZ.o;const m=$('#hczRMsg');const name=o.name||($('#hczN')?$('#hczN').value.trim():'');const needWho=!['appeal','bug'].includes(HCZ.reason);
+      if(needWho&&!name){m.textContent='Who is it? Add their username.';m.className='hczmsg err';const i=$('#hczN');i&&i.focus();return}
+      let note=$('#hczT').value.trim().slice(0,300);const nr=amCheck(note,'chat');if(nr.level==='block'&&!/personal|link/.test(nr.why))note='[removed by AutoMod]';
+      const day=store.get('hp_rpts',[]).filter(x=>Date.now()-x<864e5);if(day.length>=10){m.textContent='You\'ve sent a lot of reports today. Thanks! Try again tomorrow.';m.className='hczmsg err';return}
+      go.disabled=true;go.classList.add('busy');const where=HCZ.where||o.where||'';let err='';
+      if(DB.ok){const r=await DB.c.rpc('report_player',{p_name:needWho?name:'',p_uid:o.uid||null,p_reason:HCZ.reason,p_note:note,p_ctx:Object.assign({quote:o.quote||'',where},o.ctx||{})});if(r.error)err=r.error.message}else dbEvent('report',{name,reason:HCZ.reason,note,where});
+      go.classList.remove('busy');if(err&&!/function|schema/i.test(err)){go.disabled=false;m.textContent=err;m.className='hczmsg err';return}if(err)dbEvent('report',{name,reason:HCZ.reason,note,where});
+      day.push(Date.now());store.set('hp_rpts',day);sfx('chime');HCZ.o={};HCZ.reason='';HCZ.where='';hczDone('Report sent','Thanks for helping keep Hall Pass friendly. A moderator will take a look.','rules')}}
+  if(t==='faq'){const q=$('#hczFQ');const f=()=>{HCZ.faqQ=q.value;const v=q.value.trim().toLowerCase();$$('#hczFaq details').forEach(d=>{const ok=!v||v.split(/\s+/).every(w=>d.dataset.q.includes(w));d.hidden=!ok;if(v&&ok)d.open=true})};q.oninput=f;f();const a=$('#hczAsk');if(a)a.onclick=()=>{HCZ.kind='question';HCZ.tab='suggest';hczRender()}}}
+function hczRestore(){const k=HCZ.keep;if(!k)return;const s=$('#hczS'),d=$('#hczB');if(s&&k[0])s.value=k[0];if(d&&k[1])d.value=k[1];HCZ.keep=null;$$('#hczS,#hczB').forEach(i=>i.dispatchEvent(new Event('input')))}
+function hczDone(title,sub,next){const b=$('#hczBody');if(!b)return;b.innerHTML=`<div class="hczcard hczdone"><svg class="hczok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><h3>${esc(title)}</h3><p>${esc(sub)}</p><div class="actrow"><button class="btn btn-go" data-hczt="${next}">${next==='mine'?'See my messages':'Back to the rules'}</button><button class="btn btn-ghost" onclick="go('home')">Back to the game</button></div></div>`;b.querySelectorAll('[data-hczt]').forEach(x=>x.onclick=()=>{HCZ.tab=x.dataset.hczt;hczRender()});try{if(typeof confetti==='function')confetti()}catch(e){}window.scrollTo({top:0,behavior:'smooth'})}
+/* every way into feedback, reports and the rules now lands here */
+openFeedback=async function(tab){hczOpen(tab==='mine'?'mine':'suggest')};
+openReport=function(o){o=o||{};if(!P.signed)return openSignIn();HCZ.reason=o.reason||'';HCZ.where=o.where||'';hczOpen('report',Object.assign({},o))};
+openRules=function(){hczOpen('rules')};
 
 /* ============ ROUTING ============ */
 function go(v){SIM=null;RUN++;leaveOnline();CURV=v;if(v==='home')renderHome();window.scrollTo({top:0})}
