@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796273729">
+<meta name="hp-build" content="1796274762">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -9171,6 +9171,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "16.5", "d": "2026-12-02", "t": "Steady profile card", "b": "Your profile card no longer flickers and redraws itself every few seconds. It now only updates when something about your Supporter pass actually changes."},
  {"v": "16.4", "d": "2026-12-02", "t": "A brand-new Supporter page", "b": "Supporter has a new home: a gold Get Supporter button sits at the top of every page, and the Supporter page shows everything side by side, from what each plan is worth in tickets every month to a full Free vs Supporter vs Supporter+ table and quick answers to common questions. Supporters now get better rebounding in Street against the computer (never online or in Ranked). Changing or cancelling your plan takes a tap: Change plan and Cancel subscription sit right on the page, and switching never charges you twice. The game also spots a new pass faster, even if you paid in another tab."},
  {"v": "16.3", "d": "2026-12-02", "t": "Soccer: clean pitch lines", "b": "Pitch lines in Soccer stay their real width from one end to the other. Before, a line running toward the camera, like the halfway line, could turn into a wide white band, and on closer camera settings the touchlines could flood the edge of the screen."},
  {"v": "16.2", "d": "2026-12-02", "t": "Soccer goes real: 20 clubs, real squads, throw-ins fixed", "b": "Soccer is now a full Premier League 2025–26 season with all 20 clubs, their real players and fan ratings, and 38 matchdays. Every club has its starting XI and bench. The new Squad tab shows your lineup on a pitch: tap two players to swap them, and you can browse any other club's squad too. Throw-ins work again on both touchlines, with a proper two-handed throw. Players look a lot more detailed: shaped arms and legs, boots in different colors, shin pads and sock stripes, names and numbers on the back, a captain's armband, and different hair, faces and beards. There's also a new Camera setting (Wide, Normal or Close), and Normal now sits a little closer to the action."},
@@ -10709,9 +10710,10 @@ const ME={no:null,owner:false};
 function ownerBadge(sm){return `<span class="ownb ${sm?'sm':''}" title="Hall Pass owner">${icon('M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 15.6 6.6 18.5l1.2-6L3.3 8.3l6.1-.7z',sm?10:12)}Owner</span>`}
 async function meLoad(){await meLoad2();try{chatConnect()}catch(e){}}
 async function memLoad(){if(!DB.ok)return;try{const r=await DB.c.rpc('my_membership');if(r.error)return;memSet(r.data)}catch(e){}}
-function memSet(m){const was=SUP();DB.mem=m&&m.tier?m:null;P.mem=DB.mem?{tier:m.tier,until:m.until,plan:m.plan}:null;memApply();saveP();
+function memSet(m){const was=SUP();const sig0=JSON.stringify(DB.mem||null);DB.mem=m&&m.tier?m:null;P.mem=DB.mem?{tier:m.tier,until:m.until,plan:m.plan}:null;memApply();saveP();
   const now=SUP();if(now&&!was){toast(`Welcome to ${SUP_NAME[now]}!`,'Your perks are live. Thank you for supporting Hall Pass.','M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z');confetti();sfx('win')}
-  refreshNav();if($('#drawer.on'))openDrawer()}
+  /* only redraw when the pass really changed: the game checks often, and redrawing every time made the profile flicker */
+  if(JSON.stringify(DB.mem||null)!==sig0){refreshNav();if($('#drawer.on'))openDrawer()}}
 function memApply(){/* exclusive items only while active; yearly bonus once per subscription */
   LG_SLOTS=isPlus()?20:isSup()?10:5;
   const c=COS();ITEMS.forEach(i=>{if(i.sub&&!(i.sub==='plus'?isPlus():isSup())){if(i.cat==='emb'?c.mode==='emb'&&c.emb===i.v:c[i.cat]===i.v){if(i.cat==='emb')c.mode='init';else c[i.cat]=''}}});
@@ -10837,7 +10839,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796273729';
+const BUILD='1796274762';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -25890,7 +25892,7 @@ openSupporter=function(){const t=SUP();const m=DB.mem||P.mem;const plan=SUPV.pla
 {const _c=closeAll;closeAll=function(){try{$('#modal').classList.remove('supxm')}catch(e){}return _c.apply(this,arguments)}}
 /* a button everyone can see: gold for players without a pass, their badge for Supporters */
 function supNavPaint(){const tools=$('.navtools');if(!tools)return;let b=$('#supNav');if(!b){b=document.createElement('button');b.id='supNav';b.className='nb supnav';b.onclick=()=>{try{sfx('click')}catch(e){}openSupporter()};tools.insertBefore(b,tools.firstChild)}
-  const t=SUP();b.dataset.t=t||'none';b.innerHTML=t?`${supTierIcon(t,16)}<span>${SUP_NAME[t]}</span>`:`${supTierIcon('plus',16)}<span>Get Supporter</span>`;b.title=t?'Your Supporter pass':'Become a Supporter: double tickets, free packs, exclusive looks'}
+  const t=SUP();if(b.dataset.t===(t||'none')&&b.innerHTML)return;b.dataset.t=t||'none';b.innerHTML=t?`${supTierIcon(t,16)}<span>${SUP_NAME[t]}</span>`:`${supTierIcon('plus',16)}<span>Get Supporter</span>`;b.title=t?'Your Supporter pass':'Become a Supporter: double tickets, free packs, exclusive looks'}
 {const _r=refreshNav;refreshNav=function(){const r=_r.apply(this,arguments);try{supNavPaint()}catch(e){}return r}}
 setTimeout(()=>{try{supNavPaint()}catch(e){}},50);
 /* making sure the game notices a purchase, a renewal, a cancellation or a pass running out:
@@ -25900,7 +25902,7 @@ const SUPW={last:0,tier:null,poll:null};
 async function supCheck(why){if(typeof DB==='undefined'||!DB.ok||!P.signed)return;const now=Date.now();if(now-SUPW.last<4000)return;SUPW.last=now;const was=SUP();await memLoad();const is=SUP();
   if(is!==was){try{localStorage.setItem('hp_supok',JSON.stringify({t:now,tier:is}))}catch(e){}try{supNavPaint()}catch(e){}if($('#modal.on.supxm'))openSupporter()}return is}
 function supWatchPurchase(){const t=+store.get('hp_buying',0);if(!t||Date.now()-t>30*60*1000)return;if(SUPW.poll)return;let n=0;const was=SUP();
-  try{toastLite('Checking for your new pass…')}catch(e){}
+  if(!SUPW.told){SUPW.told=1;try{toastLite('Checking for your new pass…')}catch(e){}}
   SUPW.poll=setInterval(async()=>{n++;SUPW.last=0;await supCheck('buy');if(SUP()&&SUP()!==was||n>=40){clearInterval(SUPW.poll);SUPW.poll=null;if(SUP()!==was)store.set('hp_buying',0)}},3000)}
 addEventListener('focus',()=>{supWatchPurchase();supCheck('focus')});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){supWatchPurchase();supCheck('vis')}});
