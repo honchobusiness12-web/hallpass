@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796307569">
+<meta name="hp-build" content="1796308495">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -9265,6 +9265,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "16.7", "d": "2026-12-03", "t": "Stays online after reconnecting", "b": "Fixed a bug where Hall Pass could get stuck showing as offline after your internet dropped or you came back to the tab. Saving, leaderboards, chat and online play now reconnect properly every time."},
  {"v": "16.6", "d": "2026-12-03", "t": "Smoother everywhere, brand-new packs", "b": "Hall Pass runs smoother: animations rest while they're scrolled out of view, the holiday background no longer redraws the whole screen every frame, and the home scene and soccer players take less work to draw. Everything looks the same, just smoother. Mystery packs got a full makeover: the foil pack drops in and shakes harder and harder, glows in the item's rarity color for Epic and up, tears open in a burst of light, and the card rises and flips over. The reveal card keeps every item neatly centered, with a New or Duplicate tag and buttons that fit. Tap anywhere to skip."},
  {"v": "16.5", "d": "2026-12-02", "t": "Steady profile card", "b": "Your profile card no longer flickers and redraws itself every few seconds. It now only updates when something about your Supporter pass actually changes."},
  {"v": "16.4", "d": "2026-12-02", "t": "A brand-new Supporter page", "b": "Supporter has a new home: a gold Get Supporter button sits at the top of every page, and the Supporter page shows everything side by side, from what each plan is worth in tickets every month to a full Free vs Supporter vs Supporter+ table and quick answers to common questions. Supporters now get better rebounding in Street against the computer (never online or in Ranked). Changing or cancelling your plan takes a tap: Change plan and Cancel subscription sit right on the page, and switching never charges you twice. The game also spots a new pass faster, even if you paid in another tab."},
@@ -9508,7 +9509,7 @@ async function dbFeedApply(msg){const f=await verifyFeed(msg);if(f)liveApply(f)}
 async function dbSaveFeed(msg){if(!DB.ok)return false;if(!DB.admin)await dbClaimAdmin();if(!DB.admin)return false;const r=await DB.c.from('config').upsert({k:'feed',v:msg,updated_at:new Date().toISOString()});return!r.error}
 
 /* ---------- who's online (Supabase realtime presence; works on any network) ---------- */
-function dbPresence(){const ch=DB.c.channel('hp-online',{config:{presence:{key:DB.uid}}});DB.pres=ch;DB.online={};
+function dbPresence(){try{if(DB.pres)DB.c.removeChannel(DB.pres)}catch(e){}try{(DB.c.getChannels?DB.c.getChannels():[]).filter(h=>h.topic==='realtime:hp-online').forEach(h=>{try{DB.c.removeChannel(h)}catch(e){}})}catch(e){}const ch=DB.c.channel('hp-online',{config:{presence:{key:DB.uid}}});DB.pres=ch;DB.online={};
   ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState();const o={};for(const k in st)o[k]=((st[k]||[])[0]||{}).m||'menu';DB.online=o;DB.presOk=true;if($('#admOnline'))adminOnlineDraw()})
     .subscribe(status=>{if(status==='SUBSCRIBED'){const t=()=>{try{const r=ch.track({m:ON.st?(ON.st.kind||'game'):'menu'});if(r&&r.catch)r.catch(()=>{})}catch(e){}};t();clearInterval(DB.presT);DB.presT=setInterval(t,20000)}})}
 /* ---------- leaderboards ---------- */
@@ -10934,7 +10935,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796307569';
+const BUILD='1796308495';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -25575,7 +25576,10 @@ dbInit=async function(){if(!/^https?:/.test(location.protocol)||(window.claude&&
     if(r2.error)throw r2.error;DB.pid=r2.data;hqzStep('profile');
     await dbPull();DB.ok=true;DB.connecting=0;HQZ.readyAt=performance.now();hqzStep('ready');dbEvent('session',{v:CHANGELOG[0].v});
     meLoad();try{dbPresence()}catch(e){}try{dbLiveMe()}catch(e){}memLoad().catch(()=>{});dbInboxCheck().catch(()=>{});nameReconcile().catch(()=>{});safetySync();clearInterval(DB.safeT);DB.safeT=setInterval(safetySync,120000);try{growDB()}catch(e){}
-    c.channel('hp-config').on('postgres_changes',{event:'*',schema:'public',table:'config'},p=>{if(p.new&&p.new.k==='feed')dbFeedApply(p.new.v)}).subscribe();
+    /* live config updates: clear the old channel first (a reconnect used to re-add it and throw, which wrongly showed "Database offline"),
+       and a problem with live updates never takes the whole connection down */
+    try{if(DB.cfgCh)c.removeChannel(DB.cfgCh)}catch(e){}try{(c.getChannels?c.getChannels():[]).filter(h=>h.topic==='realtime:hp-config').forEach(h=>{try{c.removeChannel(h)}catch(e){}})}catch(e){}
+    try{DB.cfgCh=c.channel('hp-config').on('postgres_changes',{event:'*',schema:'public',table:'config'},p=>{if(p.new&&p.new.k==='feed')dbFeedApply(p.new.v)}).subscribe()}catch(e){console.warn('live config',e)}
     await Promise.all([feedP,admP]);try{dispatchEvent(new Event('hp-db'))}catch(e){}
   }catch(e){DB.connecting=0;DB.err=(e&&e.message)||String(e);DB.ok=false;DB.tries=(DB.tries||0)+1;if(DB.tries<6)setTimeout(dbInit,Math.min(8000,DB.tries*1500))}};
 /* owners get the connection right away instead of after the boot delay */
