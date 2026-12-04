@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796354127">
+<meta name="hp-build" content="1796355596">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -6427,6 +6427,17 @@ html[data-theme2="coast"] .h5props{display:none}
 .gftb-ot{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.06em;background:linear-gradient(90deg,#ff5f6d,#ffc371);color:#1a0800;animation:gftbPulse 1.2s ease-in-out infinite}
 .gftb-l span.out{opacity:.35}
 .gfotb{font-size:10px;font-weight:900;padding:1px 5px;border-radius:5px;background:linear-gradient(90deg,#ff5f6d,#ffc371);color:#1a0800;margin-left:4px}
+.gfop{max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain}
+.gfop.gfop-top{bottom:auto;top:10px;max-height:calc(100% - 76px)}
+.gfop-s button:disabled{opacity:.35;cursor:not-allowed}
+.gfop-s button.warn{border-color:rgba(255,110,110,.45);color:#ffb0b0}
+.gfop-s button.warn:hover{background:rgba(255,90,90,.18)}
+.gfop-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.gfop-n{margin:0 0 6px;font-size:11.5px;opacity:.7}
+.gfcfg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.gfcfg span{padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--accent,#3ddc84) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent,#3ddc84) 40%,transparent)}
+.gfqmhint{margin:-4px 0 10px}
+@media (min-width:900px){.gfop{width:min(580px,calc(100% - 20px));display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-content:start}.gfop-h,.gfop-n{grid-column:1/-1}}
 
 </style>
 
@@ -9482,7 +9493,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
- {"v": "17.0", "d": "2026-12-03", "t": "Golf: real holes, turns, match play and overtime", "b": "Holing out in Golf finally looks right. The cup is a real hole now, with a lip, an inner wall and depth. The ball rattles off the inside wall, drops to the bottom and bounces, and the flag lifts out as it falls. When a putt is tracking at the hole, the game slips into slow motion, and holing out at par or better sets off a burst of sparkles. Online golf now has three modes the host picks in the room: Take turns (everyone plays the same hole one putt at a time, so nobody can run ahead), Match play (win holes, not strokes) and Speed race (everyone at once). A bar on the course shows whose turn it is, and a shot clock keeps things moving. A tie at the top goes to sudden-death overtime, and if everyone else quits, the match ends and you win. Also fixed: moving on to the next world no longer freezes the game."},
+ {"v": "17.0", "d": "2026-12-03", "t": "Golf: real holes, turns, match play and overtime", "b": "Holing out in Golf finally looks right. The cup is a real hole now, with a lip, an inner wall and depth. The ball rattles off the inside wall, drops to the bottom and bounces, and the flag lifts out as it falls. When a putt is tracking at the hole, the game slips into slow motion, and holing out at par or better sets off a burst of sparkles. Online golf now has three modes the host picks, in a room or right after a quick match pairs you up: Take turns (everyone plays the same hole one putt at a time, so nobody can run ahead), Match play (win holes, not strokes) and Speed race (everyone at once). A bar on the course shows whose turn it is, and a shot clock keeps things moving. When you take turns, your ball can smack into someone else's and send it rolling (into the water goes back with no penalty, and into the cup counts). A tie at the top goes to sudden-death overtime, and if everyone else quits, the match ends and you win. Also fixed: moving on to the next world no longer freezes the game."},
  {"v": "16.9", "d": "2026-12-03", "t": "New theme: Neon Coast", "b": "A brand-new theme, Neon Coast: the sun sets into the sea behind a glowing city skyline, palms sway along a wet beach court, a ferris wheel spins on the pier, headlights stream along the coast road, gulls and a helicopter cross the sky, and a chrome sports car catches the light. Everything else gets the sunset treatment too, with dusk colors, neon edges, a palm-lined garland and a boardwalk along the bottom of the page."},
  {"v": "16.8", "d": "2026-12-03", "t": "Football looks real, plus a new notification center", "b": "Football players are rebuilt from head to toe in the same style as the MyPlayer editor: solid, shaded 3D bodies with real shoulder pads, helmets with facemasks, visors and decals, and your MyPlayer gear on the field (sleeves, gloves, wristbands, towel, tattoos). The picture is sharper too. Catches feel real: receivers leap for high balls, make a window with their hands and pull it in. Tackles are proper wrap-ups, where both players go down together in a burst of turf. Touchdowns get eight new celebrations (spike, flex, point to the sky, dance, salute, leap, bow and the helmet raise), and your player celebrates with the pose you picked in the editor. Notifications got a full revamp: a bell in the top bar keeps everything you've been sent, with filters, mark all read, Do not disturb, sounds and where pop-ups appear. Pop-ups now show the time and an action button, and they stack neatly when several arrive at once."},
  {"v": "16.7", "d": "2026-12-03", "t": "Stays online after reconnecting", "b": "Fixed a bug where Hall Pass could get stuck showing as offline after your internet dropped or you came back to the tab. Saving, leaderboards, chat and online play now reconnect properly every time."},
@@ -11155,7 +11166,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796354127';
+const BUILD='1796355596';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -26037,7 +26048,7 @@ GFO.gm='turns';
 {const _b=gfOnBind;gfOnBind=function(){_b.apply(this,arguments);$$('[data-gfgm]').forEach(b=>b.onclick=()=>{GFO.gm=b.dataset.gfgm;try{sfx('ui')}catch(e){}gfOnRefresh()})}}
 gfOnStartGame=function(w){if(!GFO.host||GFO.started)return;const pl=GFO.pl;if(Object.keys(pl).length<2)return;const W=w!=null?w:GFO.w;const m={w:W,ids:gfWorldMaps(W).map(x=>x.id),pl,at:Date.now(),gm:GFO.quick?'turns':GFO.gm,order:Object.keys(pl)};sbSend(GFO.ch,'start',m);setTimeout(()=>sbSend(GFO.ch,'start',m),500);gfOnBegin(m)};
 /* the turn messages ride on the same room channel: listen before it subscribes */
-{const _s=sbSubscribe;sbSubscribe=function(ch){try{if(ch&&ch===GFO.ch&&!ch._gfTn){ch._gfTn=1;ch.on('broadcast',{event:'tn'},({payload:m})=>{try{gfTnRecv(GFX.S,m)}catch(e){}})}}catch(e){}return _s.apply(this,arguments)}}
+{const _s=sbSubscribe;sbSubscribe=function(ch){try{if(ch&&ch===GFO.ch&&!ch._gfTn){ch._gfTn=1;ch.on('broadcast',{event:'tn'},({payload:m})=>{try{gfTnRecv(GFX.S,m)}catch(e){}});ch.on('broadcast',{event:'own'},({payload:m})=>{try{gfOnOwnRecv(GFX.S,m)}catch(e){}})}}catch(e){}return _s.apply(this,arguments)}}
 {const _g=gfOnBegin;gfOnBegin=function(m){_g.apply(this,arguments);const S=GFX.S;if(!S)return;const gm=m.gm||'race';S.opt.mode.gm=gm;if(gm==='race')return;
   S.turn={order:(m.order||Object.keys(m.pl)).slice(),i:0,holed:{},sc:{},won:{},tot:{},seen:{},since:performance.now(),k:0};gfTnApply(S);gfTnBar(S)}}
 const gfTnOn=S=>!!(S&&S.turn&&S.opt.mode.type==='online');
@@ -26048,9 +26059,9 @@ function gfTnApply(S){const T=S.turn;const who=gfTnWho(S);const me=gfUid();if(wh
   if(who===me){if(S.state==='watch'||S.state==='aim'){S.state='aim';gfSay(S,'Your turn',1.4);try{sfx('ding')}catch(e){}try{vib(25)}catch(e){}}}
   else if(who){if(S.state==='aim')S.state='watch';gfSay(S,gfTnName(S,who)+' is putting',1.3)}gfTnBar(S)}
 /* my stroke is over: either the ball stopped or it dropped */
-function gfTnEnd(S,holed,s){const T=S.turn;const m={u:gfUid(),hi:S.hi,h:holed?1:0,s:holed?s:S.strokes,k:++T.k};gfOnSend('tn',m);setTimeout(()=>gfOnSend('tn',m),450);gfTnRecv(S,m)}
+function gfTnEnd(S,holed,s){const T=S.turn;const m={u:gfUid(),hi:S.hi,h:holed?1:0,s:holed?s:S.strokes,k:++T.k,x:S.turn.who===gfUid()?0:1};gfOnSend('tn',m);setTimeout(()=>gfOnSend('tn',m),450);gfTnRecv(S,m)}
 function gfTnRecv(S,m){if(!S||!m)return;if(!gfTnOn(S)||m.hi!==S.hi){if(m.hi>=S.hi&&S.state!=='over'||!S.turn){(S.tnQ=S.tnQ||[]).push(m);if(S.tnQ.length>40)S.tnQ.shift()}return}const T=S.turn;const key=m.u+'|'+m.hi+'|'+m.k;if(T.seen[key])return;T.seen[key]=1;
-  if(m.u!==gfUid())T.k++;if(m.h){T.holed[m.u]=1;T.sc[m.u]=m.s;if(!T.ot)T.tot[m.u]=(T.tot[m.u]||0)+m.s}const idx=T.order.indexOf(m.u);T.i=(idx<0?T.i:idx)+1;gfTnCheck(S)}
+  if(m.u!==gfUid())T.k++;if(m.h){T.holed[m.u]=1;T.sc[m.u]=m.s;if(!T.ot)T.tot[m.u]=(T.tot[m.u]||0)+m.s}const idx=T.order.indexOf(m.u);if(m.u===T.who||!m.x)T.i=(idx<0?T.i:idx)+1;gfTnCheck(S)}
 function gfTnFlush(S){const q=(S.tnQ||[]).filter(m=>m.hi>=S.hi);S.tnQ=[];for(const m of q)gfTnRecv(S,m)}
 function gfTnCheck(S){const T=S.turn;const alive=T.order.filter(u=>!(S.ghosts[u]&&S.ghosts[u].left)&&!(T.out&&T.out[u]));
   if(T.ot&&alive.length===1&&T.champ==null){T.champ=alive[0];return gfOtFinish(S)}
@@ -26063,7 +26074,7 @@ function gfTnCheck(S){const T=S.turn;const alive=T.order.filter(u=>!(S.ghosts[u]
     setTimeout(()=>{if(GFX.S!==S)return;T.closing=0;T.holed={};T.sc={};T.i=Math.max(0,T.order.indexOf(bu[0]));if(S.hi<S.ids.length-1){S.turnGo=1;gfLoad(S,S.hi+1);S.turnGo=0;gfHole(S);gfCardRender(S);const tee=S.H.tee;for(const u in S.ghosts){S.ghosts[u].x=tee[0];S.ghosts[u].y=tee[1];S.ghosts[u].hi=S.hi}S.state='watch';gfTnApply(S);gfTnFlush(S)}else{S.turnGo=1;gfRoundDone(S);S.turnGo=0}gfTnBar(S)},1900);return}
   gfTnApply(S)}
 /* hook the round: detect my strokes ending, and hold the hole until everyone is done */
-{const _t=gfTick;gfTick=function(S,dt){const prev=S.state;if(S.turn&&S.turn.ot)for(const u in S.ghosts){if(!(S.turn.out&&S.turn.out[u])&&!S.ghosts[u].left)S.ghosts[u].done=0};const r=_t.apply(this,arguments);if(gfTnOn(S)){if(prev==='roll'&&S.state==='aim'){S.state='watch';gfTnEnd(S,false)}
+{const _t=gfTick;gfTick=function(S,dt){const prev=S.state;if(S.turn&&S.turn.ot)for(const u in S.ghosts){if(!(S.turn.out&&S.turn.out[u])&&!S.ghosts[u].left)S.ghosts[u].done=0};const r=_t.apply(this,arguments);if(gfTnOn(S)){if(prev==='roll'&&S.state==='aim'){if(S.knocked){S.knocked=0;S.state=S.turn.who===gfUid()?'aim':'watch';try{gfOnPos(S,1)}catch(e){}}else{S.state='watch';gfTnEnd(S,false)}}
   /* shot clock: 45 seconds, then a gentle putt toward the hole */if(S.state==='aim'&&S.turn.who===gfUid()&&!S.turn.auto&&performance.now()-S.turn.since>45000){S.turn.auto=1;const b=S.ball,c=S.H.cup;gfSay(S,'Shot clock! Auto putt',1.4);gfShoot(S,Math.atan2(c[1]-b.y,c[0]-b.x),.32)}}return r}}
 {const _h=gfHoleDone;gfHoleDone=function(S){const r=_h.apply(this,arguments);if(gfTnOn(S)){const c=S.cards[S.cards.length-1];S.state='watch';gfTnEnd(S,true,c?c.s:S.strokes)}return r}}
 {const _l=gfLoad;gfLoad=function(S,i){if(gfTnOn(S)&&!S.turnGo&&i!==S.hi){S.tnBlk=1;return}return _l.apply(this,arguments)}}
@@ -26084,17 +26095,18 @@ function gfOtFinish(S){if(S.onDone)return;S.state='over';gfTnBar(S);gfOnResults(
 gfOnResults=function(S){const me=gfUid(),T=S.turn,gm=S.opt.mode.gm||'race';
   if(S.nBase){S.cards=S.cards.slice(0,S.nBase);for(const o of Object.values(S.ghosts))if(o.cards.length>S.nBase)o.cards.length=S.nBase}
   const sum=a=>a.reduce((x,c)=>x+(c&&c.s!=null?c.s:(c||0)),0);const mine=sum(S.cards);
-  if(!S.forfeit&&!T){const waiting=Object.values(S.ghosts).filter(o=>!o.fin&&!o.left);if(waiting.length){gfOverlay(`<div class="gfmsg"><span class="label">You're done: ${mine} strokes</span><h3>Waiting for ${waiting.length} player${waiting.length>1?'s':''}…</h3><p class="hint">Their balls are still rolling on the course behind this card.</p><button class="btn btn-ghost" id="gfPeek">Watch</button></div>`);const pk=$('#gfPeek');if(pk)pk.onclick=()=>gfOverlayClose();return}}
+  if(!S.forfeit&&!S.ownEnd&&!T){const waiting=Object.values(S.ghosts).filter(o=>!o.fin&&!o.left);if(waiting.length){gfOverlay(`<div class="gfmsg"><span class="label">You're done: ${mine} strokes</span><h3>Waiting for ${waiting.length} player${waiting.length>1?'s':''}…</h3><p class="hint">Their balls are still rolling on the course behind this card.</p><button class="btn btn-ghost" id="gfPeek">Watch</button></div>`);const pk=$('#gfPeek');if(pk)pk.onclick=()=>gfOverlayClose();return}}
   if(S.onDone)return;const match=gm==='match';
   const rows=[{u:me,n:S.me.n,c:S.me.c,s:mine,me:1},...Object.entries(S.ghosts).map(([u,o])=>({u,n:o.n,c:o.c,s:T&&T.tot[u]!=null&&!S.otRace?T.tot[u]:sum(o.cards),left:o.left}))];for(const r of rows)r.w=T?(T.won[r.u]||0):0;
-  const better=(a,b)=>match?b.w-a.w:a.s-b.s;rows.sort((a,b)=>(a.left?1:0)-(b.left?1:0)||better(a,b));
+  /* ended early: compare against par for the holes each player finished */if(S.ownEnd){const par=i=>(GF_MAPS[S.ids[i]]||{}).par||0;for(const r of rows){const cs=r.me?S.cards.map(c=>c.s):(S.ghosts[r.u].cards||[]);let d=0;cs.forEach((v,i)=>{if(v!=null)d+=v-par(i)});r.d=d}}
+  const better=(a,b)=>S.ownEnd&&!match?a.d-b.d:match?b.w-a.w:a.s-b.s;rows.sort((a,b)=>(a.left?1:0)-(b.left?1:0)||better(a,b));
   const live=rows.filter(r=>!r.left);
-  if(!S.forfeit&&!(T&&T.champ!=null)&&live.length>1){const tied=live.filter(r=>better(r,live[0])===0);if(tied.length>1)return gfOtStart(S,tied.map(r=>r.u))}
-  S.onDone=1;const champ=S.forfeit?me:T&&T.champ!=null?T.champ:live[0]&&live[0].u;const ci=rows.findIndex(r=>r.u===champ);if(ci>0)rows.unshift(rows.splice(ci,1)[0]);
+  if(!S.forfeit&&!S.ownEnd&&!(T&&T.champ!=null)&&live.length>1){const tied=live.filter(r=>better(r,live[0])===0);if(tied.length>1)return gfOtStart(S,tied.map(r=>r.u))}
+  S.onDone=1;const tieTop=S.ownEnd&&live.length>1&&better(live[0],live[1])===0;const champ=S.forfeit?me:T&&T.champ!=null?T.champ:tieTop?null:live[0]&&live[0].u;const ci=rows.findIndex(r=>r.u===champ);if(ci>0)rows.unshift(rows.splice(ci,1)[0]);
   const win=champ===me,ot=T&&T.ot&&!S.forfeit;const G=GFS();G.online++;const paid=win&&(S.cards.length>0);if(win){G.wins++;if(paid)try{addTix(30);gainXP(60)}catch(e){}}try{saveP()}catch(e){}
   const left=rows.filter(r=>r.left).map(r=>r.n);
-  const head=S.forfeit?(left.length===1?esc(left[0])+' left. You win! 🏆':'Everyone else left. You win! 🏆'):win?(ot?'You win in overtime! 🏆':'You win! 🏆'):ot?esc((rows[0]||{}).n||'')+' wins in overtime':'Good round';
-  gfOverlay(`<div class="gfmsg"><span class="label">Online · ${esc((GF_GM[gm]||['Final'])[0])}${ot?' · Overtime':''}</span><h3>${head}</h3><div class="gfres">${rows.map((r,i)=>`<div class="${r.me?'me':''}"><b>${i+1}</b><i style="background:${r.c}"></i><span>${esc(r.n)}${r.left?' (left)':''}${r.u===champ&&ot?' <small class="gfotb">OT</small>':''}</span><em>${r.left?'—':match?r.w+(r.w===1?' hole':' holes'):r.s}</em></div>`).join('')}</div>${paid?'<div class="screw"><span>+30 🎟</span><span>+60 XP</span></div>':''}
+  const head=S.ownEnd?(win?'Match ended early. You win! 🏆':champ==null?'Match ended early. It\'s a tie':'Match ended early'):S.forfeit?(left.length===1?esc(left[0])+' left. You win! 🏆':'Everyone else left. You win! 🏆'):win?(ot?'You win in overtime! 🏆':'You win! 🏆'):ot?esc((rows[0]||{}).n||'')+' wins in overtime':'Good round';
+  gfOverlay(`<div class="gfmsg"><span class="label">Online · ${esc((GF_GM[gm]||['Final'])[0])}${ot?' · Overtime':''}</span><h3>${head}</h3><div class="gfres">${rows.map((r,i)=>`<div class="${r.me?'me':''}"><b>${i+1}</b><i style="background:${r.c}"></i><span>${esc(r.n)}${r.left?' (left)':''}${r.u===champ&&ot?' <small class="gfotb">OT</small>':''}</span><em>${r.left?'—':S.ownEnd&&!match?(r.d>0?'+'+r.d:r.d===0?'E':r.d):match?r.w+(r.w===1?' hole':' holes'):r.s}</em></div>`).join('')}</div>${paid?'<div class="screw"><span>+30 🎟</span><span>+60 XP</span></div>':''}
    <div class="actrow" style="justify-content:center"><button class="btn btn-go" id="gfOnAgain">Find another match</button><button class="btn btn-ghost" id="gfOnHub">Back to Golf</button></div></div>`);
   try{sfx(win?'win':'chime')}catch(e){}if(win)try{confetti()}catch(e){}
   $('#gfOnAgain').onclick=()=>{gfExit('online');setTimeout(gfOnQueue,200)};$('#gfOnHub').onclick=()=>gfExit('online')};
@@ -26110,29 +26122,38 @@ setInterval(()=>{const S=GFX.S;if(gfTnOn(S)&&$('#gfTurn'))gfTnBar(S)},500);
 /* ---------- owner tools (owners only, solo rounds only) ---------- */
 const GFOW={pan:0,pw:0,nowater:0,freeze:0,magnet:0,bak:{}};
 const gfOwn=()=>{try{return lkOwner()}catch(e){return false}};
-{const _p=gfPlay;gfPlay=function(ids,mode){const r=_p.apply(this,arguments);try{GFOW.pan=0;if(gfOwn()&&mode&&mode.type!=='online'){const bar=$('.gfgame .stbar');if(bar&&!$('#gfOwnBtn')){const b=document.createElement('button');b.id='gfOwnBtn';b.className='btn btn-ghost gfownbtn';b.innerHTML=`${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',15)} <span>Owner</span>`;b.onclick=gfOwnPanel;const fs=bar.lastElementChild;bar.insertBefore(b,fs)}}}catch(e){}return r}}
-function gfOwnPanel(){const S=GFX.S;if(!S||!gfOwn()||S.opt.mode.type==='online')return;let el=$('#gfOwnP');if(el){el.remove();GFOW.pan=0;return}GFOW.pan=1;el=document.createElement('div');el.id='gfOwnP';el.className='gfop';($('.gfstage')||document.body).appendChild(el);gfOwnPaint()}
-function gfOwnPaint(){const el=$('#gfOwnP'),S=GFX.S;if(!el||!S)return;const b=(k,l,c)=>`<button data-gq="${k}" class="${c||''}">${l}</button>`;const on=k=>GFOW[k]?'on':'';
-  el.innerHTML=`<div class="gfop-h"><b>${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',13)} Owner</b><small>Hole ${S.hi+1}/${S.ids.length} · stroke ${S.strokes} · par ${S.H.par}</small><button data-gq="x" aria-label="Close owner panel">✕</button></div>
-   <div class="gfop-s"><span>Ball</span>${b('ace','Drop it in','go')}${b('tap','Tap-in')}${b('tee','Back to tee')}</div>
-   <div class="gfop-s"><span>Hole</span>${b('prev','← Previous')}${b('restart','Restart')}${b('skip','Skip (par) →')}</div>
+{const _p=gfPlay;gfPlay=function(ids,mode){const r=_p.apply(this,arguments);try{GFOW.pan=0;if(gfOwn()&&mode){const bar=$('.gfgame .stbar');if(bar&&!$('#gfOwnBtn')){const b=document.createElement('button');b.id='gfOwnBtn';b.className='btn btn-ghost gfownbtn';b.innerHTML=`${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',15)} <span>Owner</span>`;b.onclick=gfOwnPanel;const fs=bar.lastElementChild;bar.insertBefore(b,fs)}}}catch(e){}return r}}
+function gfOwnPanel(){const S=GFX.S;if(!S||!gfOwn())return;let el=$('#gfOwnP');if(el){el.remove();GFOW.pan=0;return}GFOW.pan=1;el=document.createElement('div');el.id='gfOwnP';el.className='gfop'+(S.opt.mode.type==='online'?' gfop-top':'');($('.gfstage')||document.body).appendChild(el);gfOwnPaint()}
+function gfOwnPaint(){const el=$('#gfOwnP'),S=GFX.S;if(!el||!S)return;const b=(k,l,c,dis)=>`<button data-gq="${k}" class="${c||''}" ${dis?'disabled':''}>${l}</button>`;const on=k=>GFOW[k]?'on':'';
+  const onl=S.opt.mode.type==='online',T=S.turn,me=gfUid();const myGo=!onl||S.state==='aim';const live=onl?Object.entries(S.ghosts).filter(([u,o])=>!o.left):[];
+  el.innerHTML=`<div class="gfop-h"><b>${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',13)} Owner${onl?' · online':''}</b><small>Hole ${S.hi+1}/${S.ids.length} · stroke ${S.strokes} · par ${S.H.par}</small><button data-gq="x" aria-label="Close owner panel">✕</button></div>
+   ${onl&&!myGo?`<p class="gfop-n">${T&&T.who&&T.who!==me?'Ball tools unlock on your turn.':'Ball tools unlock while your ball is still.'}</p>`:''}
+   <div class="gfop-s"><span>Ball</span>${b('ace','Drop it in','go',!myGo)}${b('tap','Tap-in','',!myGo)}${b('tee','Back to tee','',!myGo)}</div>
+   <div class="gfop-s"><span>Hole</span>${onl?b('par','Hole out at par','',!myGo):b('prev','← Previous')+b('restart','Restart')+b('skip','Skip (par) →')}</div>
    <div class="gfop-s"><span>Strokes</span>${b('s-','−1')}${b('s0','Reset to 0')}${b('s+','+1')}</div>
    <div class="gfop-s"><span>Powers</span>${b('pw','Super putt',on('pw'))}${b('magnet','Magnet cup',on('magnet'))}${b('nowater','No water',on('nowater'))}${b('freeze','Freeze obstacles',on('freeze'))}</div>
-   <div class="gfop-s"><span>Round</span>${b('win','Finish under par','go')}${b('unl','Unlock all worlds')}</div>`;
-  el.querySelectorAll('[data-gq]').forEach(x=>x.onclick=e=>{e.stopPropagation();gfOwnAct(x.dataset.gq)})}
-function gfOwnAct(k){const S=GFX.S;if(!S)return;const H=S.H,b=S.ball,c=H.cup;const busy=S.state==='roll'||S.done;
+   ${onl?`<div class="gfop-s"><span>Match</span>${T?b('clock','Reset my shot clock','',!(T.who===me)):''}${T&&T.who&&T.who!==me&&T.order.filter(x=>x!==T.who&&!T.holed[x]&&!(T.out&&T.out[x])&&!(S.ghosts[x]&&S.ghosts[x].left)).length?b('pass','Skip '+esc(gfTnName(S,T.who))+"'s turn"):''}${b('end','End match for everyone','warn')}</div>
+   ${live.length?`<div class="gfop-s"><span>Players</span>${live.map(([u,o])=>`<button data-gq="kick" data-u="${esc(u)}" class="warn"><i class="gfop-dot" style="background:${o.c}"></i>Remove ${esc(o.n)}</button>`).join('')}</div>`:''}`
+   :`<div class="gfop-s"><span>Round</span>${b('win','Finish under par','go')}${b('unl','Unlock all worlds')}</div>`}`;
+  el.querySelectorAll('[data-gq]').forEach(x=>x.onclick=e=>{e.stopPropagation();gfOwnAct(x.dataset.gq,x.dataset.u)})}
+setInterval(()=>{if(GFOW.pan&&GFX.S&&GFX.S.opt.mode.type==='online'&&$('#gfOwnP')){const k=GFX.S.state+'|'+(GFX.S.turn&&GFX.S.turn.who)+'|'+GFX.S.hi+'|'+GFX.S.strokes+'|'+Object.values(GFX.S.ghosts).filter(o=>!o.left).length;if(k!==GFOW.pk){GFOW.pk=k;gfOwnPaint()}}},400);
+function gfOwnAct(k,u){const S=GFX.S;if(!S||!gfOwn())return;const H=S.H,b=S.ball,c=H.cup;const onl=S.opt.mode.type==='online';const busy=S.state==='roll'||S.done||(onl&&S.state!=='aim');
   if(k==='x')return gfOwnPanel();
-  if(k==='ace'){if(S.done)return;b.x=c[0]-.6;b.y=c[1];b.vx=8;b.vy=0;S.strokes=Math.max(1,S.strokes||1);S.state='sink';S.drop={t:0,z:0,vz:0,rat:0,bot:0}}
+  if(k==='ace'||k==='par'){if(busy&&!(k==='ace'&&!onl&&S.state==='roll'))return;if(k==='par')S.strokes=H.par;b.x=c[0]-.6;b.y=c[1];b.vx=8;b.vy=0;S.strokes=Math.max(1,S.strokes||1);S.state='sink';S.drop={t:0,z:0,vz:0,rat:0,bot:0}}
   else if(k==='tap'){if(busy)return;const a=Math.atan2(H.tee[1]-c[1],H.tee[0]-c[0]);b.x=c[0]+Math.cos(a)*2.4;b.y=c[1]+Math.sin(a)*2.4;b.vx=b.vy=0;S.aim.a=a+Math.PI;S.aim.p=.18}
   else if(k==='tee'){if(busy)return;b.x=H.tee[0];b.y=H.tee[1];b.vx=b.vy=0}
-  else if(k==='restart'){gfLoad(S,S.hi);gfHole(S)}
-  else if(k==='prev'){if(S.hi>0){S.cards.pop();gfLoad(S,S.hi-1);gfHole(S)}}
-  else if(k==='skip'){if(S.done)return;S.cards.push({id:H.id,s:H.par});if(S.hi<S.ids.length-1){gfLoad(S,S.hi+1);gfHole(S)}else return gfRoundDone(S)}
+  else if(k==='clock'){if(S.turn){S.turn.since=performance.now();S.turn.auto=0}}
+  else if(k==='pass'){const T=S.turn;if(T&&T.who&&T.who!==gfUid())gfOnOwn(S,{a:'pass',v:T.who,hi:S.hi})}
+  else if(k==='end'){if(onl)gfOnOwn(S,{a:'end'});return}
+  else if(k==='kick'){if(onl&&u)gfOnOwn(S,{a:'kick',v:u})}
+  else if(k==='restart'){if(onl)return;gfLoad(S,S.hi);gfHole(S)}
+  else if(k==='prev'){if(!onl&&S.hi>0){S.cards.pop();gfLoad(S,S.hi-1);gfHole(S)}}
+  else if(k==='skip'){if(S.done||onl)return;S.cards.push({id:H.id,s:H.par});if(S.hi<S.ids.length-1){gfLoad(S,S.hi+1);gfHole(S)}else return gfRoundDone(S)}
   else if(k==='s-')S.strokes=Math.max(0,S.strokes-1);else if(k==='s0')S.strokes=0;else if(k==='s+')S.strokes++;
   else if(k==='pw'||k==='magnet')GFOW[k]=GFOW[k]?0:1;
   else if(k==='nowater'){GFOW.nowater=GFOW.nowater?0:1;gfOwnWater(S)}
   else if(k==='freeze'){GFOW.freeze=GFOW.freeze?0:1;gfOwnFreeze(S)}
-  else if(k==='win'){while(S.cards.length<S.ids.length){const id=S.ids[S.cards.length];S.cards.push({id,s:Math.max(1,GF_MAPS[id].par-1)})}return gfRoundDone(S)}
+  else if(k==='win'){if(onl)return;while(S.cards.length<S.ids.length){const id=S.ids[S.cards.length];S.cards.push({id,s:Math.max(1,GF_MAPS[id].par-1)})}return gfRoundDone(S)}
   else if(k==='unl'){const G=GFS();G.unl=GF_W.length;try{saveP()}catch(e){}toastLite('Every world is unlocked')}
   try{gfHud(S);gfCardRender(S)}catch(e){}try{sfx('ui')}catch(e){}gfOwnPaint()}
 function gfOwnWater(S){const H=S.H;if(GFOW.nowater){if(!(H.id in GFOW.bak))GFOW.bak[H.id]=H.water||[];H.water=[]}else gfOwnRestore('water')}
@@ -26140,11 +26161,98 @@ function gfOwnFreeze(S){const H=S.H;if(GFOW.freeze){for(const m of(H.mill||[]))i
 function gfOwnRestore(k){for(const H of GF_MAPS){if(!H)continue;if(k!=='freeze'&&H.id in GFOW.bak){H.water=GFOW.bak[H.id]}if(k!=='water'){for(const m of(H.mill||[]))if(m._spd!=null){m.spd=m._spd;delete m._spd}for(const v of(H.slide||[]))if(v._dy!=null){v.dy=v._dy;delete v._dy}}}if(k!=='freeze')GFOW.bak={}}
 {const _e=gfExit;gfExit=function(){try{gfOwnRestore();Object.assign(GFOW,{pan:0,pw:0,nowater:0,freeze:0,magnet:0})}catch(e){}return _e.apply(this,arguments)}}
 /* the powers */
-{const _s=gfShoot;gfShoot=function(S,ang,pw){const r=_s.apply(this,arguments);if(r!==false&&GFOW.pw&&gfOwn()&&S.opt.mode.type!=='online'){S.ball.vx*=1.6;S.ball.vy*=1.6}return r}}
-{const _t=gfTick;gfTick=function(S,dt){if(GFOW.magnet&&gfOwn()&&S.state==='roll'&&S.opt.mode.type!=='online'){const b=S.ball,c=S.H.cup;const dx=c[0]-b.x,dy=c[1]-b.y,d=Math.hypot(dx,dy);if(d<9&&d>.01){const f=(9-d)*7*dt;b.vx+=dx/d*f;b.vy+=dy/d*f}}return _t.apply(this,arguments)}}
+{const _s=gfShoot;gfShoot=function(S,ang,pw){const r=_s.apply(this,arguments);if(r!==false&&GFOW.pw&&gfOwn()){S.ball.vx*=1.6;S.ball.vy*=1.6}return r}}
+{const _t=gfTick;gfTick=function(S,dt){if(GFOW.magnet&&gfOwn()&&S.state==='roll'){const b=S.ball,c=S.H.cup;const dx=c[0]-b.x,dy=c[1]-b.y,d=Math.hypot(dx,dy);if(d<9&&d>.01){const f=(9-d)*7*dt;b.vx+=dx/d*f;b.vy+=dy/d*f}}return _t.apply(this,arguments)}}
 /* a new hole keeps the owner's water and obstacle settings */
-{const _l=gfLoad;gfLoad=function(S,i){const r=_l.apply(this,arguments);try{if(gfOwn()&&S.H&&S.opt.mode.type!=='online'){if(GFOW.nowater)gfOwnWater(S);if(GFOW.freeze)gfOwnFreeze(S);if(GFOW.pan)gfOwnPaint()}}catch(e){}return r}}
-addEventListener('keydown',e=>{if((e.key==='o'||e.key==='O')&&GFX.S&&$('#gfCv')&&gfOwn()&&GFX.S.opt.mode.type!=='online'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();gfOwnPanel()}});
+{const _l=gfLoad;gfLoad=function(S,i){const r=_l.apply(this,arguments);try{if(gfOwn()&&S.H){if(GFOW.nowater)gfOwnWater(S);if(GFOW.freeze)gfOwnFreeze(S);if(GFOW.pan)gfOwnPaint()}}catch(e){}return r}}
+addEventListener('keydown',e=>{if((e.key==='o'||e.key==='O')&&GFX.S&&$('#gfCv')&&gfOwn()&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();gfOwnPanel()}});
+
+/* owner match controls travel to everyone in the room */
+function gfOnOwn(S,m){m.k=Date.now()+Math.random();gfOnSend('own',m);setTimeout(()=>gfOnSend('own',m),400);gfOnOwnRecv(S,Object.assign({u:gfUid()},m))}
+function gfOnOwnRecv(S,m){if(!S||!m||S.opt.mode.type!=='online')return;S.ownSeen=S.ownSeen||{};if(S.ownSeen[m.k])return;S.ownSeen[m.k]=1;const me=gfUid();
+  if(m.a==='end'){if(S.onDone)return;S.ownEnd=1;S.state='over';gfTnBar(S);gfOnResults(S)}
+  else if(m.a==='kick'){if(m.v===me){toastLite('The host removed you from the match');return gfExit('online')}const o=S.ghosts[m.v];if(o){o.left=1;gfSay(S,o.n+' was removed',1.6);gfCardRender(S);gfOnCheckEnd(S)}}
+  else if(m.a==='pass'){const T=S.turn;if(!T||m.hi!==S.hi||T.who!==m.v)return;if(m.v===me){S.state='watch';gfSay(S,'Your turn was skipped',1.4)}T.k++;T.i=T.order.indexOf(m.v)+1;T.who=undefined;gfTnApply(S)}}
+
+/* ===== Golf: knock other balls, quick match lobby with mode picking, and more owner perks ===== */
+/* ---------- hitting someone's ball (take turns, match play and overtime) ---------- */
+const gfKnOn=S=>gfTnOn(S)&&S.H;
+function gfKnHit(S){const b=S.ball,me=gfUid();for(const u in S.ghosts){const o=S.ghosts[u];if(o.left||o.done||o.hi!==S.hi||(S.turn.holed&&S.turn.holed[u])||(S.turn.out&&S.turn.out[u]))continue;
+  const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy);if(d>=GF_R*2||d<1e-4)continue;const nx=dx/d,ny=dy/d;const vn=b.vx*nx+b.vy*ny;if(vn<=0)continue;
+  const pw=GFOW.smash&&gfOwn()?2.2:1;b.vx-=vn*nx*.92;b.vy-=vn*ny*.92;b.x=o.x-nx*GF_R*2.02;b.y=o.y-ny*GF_R*2.02;const kvx=vn*nx*.95*pw,kvy=vn*ny*.95*pw;o.kvx=kvx;o.kvy=kvy;
+  const m={to:u,hi:S.hi,vx:Math.round(kvx*100)/100,vy:Math.round(kvy*100)/100,k:me+Date.now()+Math.random()};gfOnSend('kn',m);setTimeout(()=>gfOnSend('kn',m),300);
+  S.ev.bump=1;S.shake=Math.max(S.shake||0,.3);S.sq={t:0,nx:-nx,ny:-ny,a:.25};gfFx(S,'ring',b.x+nx*GF_R,b.y+ny*GF_R,{r:.9,L:.45});gfFx(S,'pop',o.x,o.y-3,{txt:vn>30?'SMACK!':'CLACK'});try{vib(20)}catch(e){}
+  if(vn>18)gfSay(S,'You hit '+o.n+'\'s ball!',1.3)}}
+function gfKnRecv(S,m){if(!S||!m||!gfKnOn(S)||m.to!==gfUid()||m.hi!==S.hi)return;S.knSeen=S.knSeen||{};if(S.knSeen[m.k])return;S.knSeen[m.k]=1;
+  if(S.turn.holed[gfUid()]||S.done||(S.state!=='watch'&&S.state!=='aim'))return;const b=S.ball;S.last=[b.x,b.y];b.vx=m.vx;b.vy=m.vy;S.knocked=1;S.state='roll';S.trail=[];S.drag=null;
+  const by=Object.values(S.ghosts).find(o=>Math.hypot(o.x-b.x,o.y-b.y)<GF_R*4);gfSay(S,(by?by.n:'Someone')+' hit your ball!',1.5);S.shake=.35;try{sfx('pop')}catch(e){}try{vib(30)}catch(e){}}
+{const _s=sbSubscribe;sbSubscribe=function(ch){try{if(ch&&ch===GFO.ch&&!ch._gfKn){ch._gfKn=1;
+  ch.on('broadcast',{event:'kn'},({payload:m})=>{try{gfKnRecv(GFX.S,m)}catch(e){}});
+  ch.on('broadcast',{event:'p'},({payload:m})=>{try{const o=GFX.S&&m&&GFX.S.ghosts[m.u];if(o){o.kvx=0;o.kvy=0}}catch(e){}});
+  ch.on('broadcast',{event:'cfg'},({payload:m})=>{if(m&&!GFO.host&&!GFO.started){GFO.cfg=m;gfOnRefresh()}})}}catch(e){}return _s.apply(this,arguments)}}
+{const _t=gfTick;gfTick=function(S,dt){const kn=S.knocked;const r=_t.apply(this,arguments);try{
+  if(kn&&S.ev.splash){S.strokes=Math.max(0,S.strokes-1);S.ev.splash=0;gfSay(S,'Knocked in the water. Back it goes, no penalty',1.6)}
+  if(gfKnOn(S)&&S.state==='roll'&&!S.knocked)gfKnHit(S);
+  /* knocked balls slide on the hitter's screen until the real position arrives */
+  for(const u in S.ghosts){const o=S.ghosts[u];if(o.kvx||o.kvy){o.x+=o.kvx*dt;o.y+=o.kvy*dt;const f=Math.max(0,1-dt*2.4);o.kvx*=f;o.kvy*=f;if(Math.hypot(o.kvx,o.kvy)<.4){o.kvx=o.kvy=0}}}}catch(e){}return r}}
+{const _l=gfLoad;gfLoad=function(S,i){S.knocked=0;for(const u in(S.ghosts||{})){S.ghosts[u].kvx=S.ghosts[u].kvy=0}return _l.apply(this,arguments)}}
+/* ---------- quick match: once paired, the host picks the mode and course ---------- */
+{const _o=gfOnOpen;gfOnOpen=function(code,host,quick){const r=_o.apply(this,arguments);if(quick){GFO.qm=1;GFO.quick=false;GFO.cfg=null;clearTimeout(GFO.qmT);GFO.qmAt=0}return r}}
+{const _c=gfOnClose;gfOnClose=function(){clearTimeout(GFO.qmT);GFO.qm=0;GFO.cfg=null;GFO.qmAt=0;return _c.apply(this,arguments)}}
+{const _p=gfOnPanel;gfOnPanel=function(){let h=_p.apply(this,arguments);if(!(GFO.st==='room'&&!GFO.started))return h;const n=Object.keys(GFO.pl).length;
+  if(GFO.qm){h=h.replace(/Room <b class="gfcode">[^<]*<\/b>/,'Quick match');
+    if(GFO.host){h=h.replace('Share this code with friends',n>=2?'Opponent found! Pick a mode and start':'Setting up your match…');const left=GFO.qmAt?Math.max(0,Math.ceil((GFO.qmAt-Date.now())/1000)):0;if(left)h=h.replace('<div class="actrow"><button class="btn btn-go" id="gfOnStart"',`<p class="hint gfqmhint">Starts on its own in ${left}s if you don't press Start.</p><div class="actrow"><button class="btn btn-go" id="gfOnStart"`)}
+    else h=h.replace('Waiting for the host to start',n>=2?'Opponent found! They\'re picking the mode':'Setting up your match…')}
+  if(!GFO.host&&GFO.cfg){const W=GF_W[GFO.cfg.w];const gm=GF_GM[GFO.cfg.gm];if(W&&gm)h=h.replace('<p class="hint gfmodehint">',`<p class="gfcfg"><span>${esc(gm[0])}</span><span>${esc(W.n)}</span></p><p class="hint gfmodehint">`)}return h}}
+setInterval(()=>{if(GFO.st!=='room'||GFO.started||!GFO.ch)return;const n=Object.keys(GFO.pl).length;
+  if(GFO.host){sbSend(GFO.ch,'cfg',{gm:GFO.gm,w:GFO.w||0});if(GFO.qm&&n>=2){if(!GFO.qmAt){GFO.qmAt=Date.now()+30000;clearTimeout(GFO.qmT);GFO.qmT=setTimeout(()=>{if(GFO.st==='room'&&!GFO.started&&GFO.host&&Object.keys(GFO.pl).length>=2)gfOnStartGame()},30000)}const ae=document.activeElement;if(!(ae&&ae.id==='gfOnW'))gfOnRefresh()}}},1000);
+/* ---------- owner perks (on top of the owner panel) ---------- */
+Object.assign(GFOW,{gold:0,rainbow:0,guide:0,preview:0,tele:0,slow:0,turbo:0,glide:0,free:0,bigcup:0,smash:0,ghost:0});
+const gfOwnOnl=()=>GFX.S&&GFX.S.opt.mode.type==='online';
+{const _p=gfOwnPaint;gfOwnPaint=function(){_p.apply(this,arguments);const el=$('#gfOwnP'),S=GFX.S;if(!el||!S)return;const on=k=>GFOW[k]?'on':'';const onl=gfOwnOnl(),T=S.turn;const myGo=!onl||S.state==='aim';
+  const b=(k,l,c,dis)=>`<button data-gq="${k}" class="${c||''}" ${dis?'disabled':''}>${l}</button>`;
+  const html=`<div class="gfop-s"><span>Aim</span>${b('autoaim','Auto-aim at cup','',!myGo)}${b('guide','Cup guide line',on('guide'))}${b('preview','Shot preview',on('preview'))}</div>
+   <div class="gfop-s"><span>Control</span>${b('tele',GFOW.tele?'Tap the course…':'Teleport ball',on('tele'),!myGo)}${b('brake','Brake','',S.state!=='roll'||S.knocked)}${b('undo','Undo last shot','',(onl&&T)||!S.lastShot||S.state!=='aim')}${b('free','Free strokes',on('free'))}</div>
+   <div class="gfop-s"><span>Physics</span>${b('slow','Slow motion',on('slow'))}${b('turbo','Turbo',on('turbo'))}${b('glide','Long roll',on('glide'))}${b('bigcup','Big cup',on('bigcup'))}${onl&&T?b('smash','Smash hits',on('smash')):''}</div>
+   <div class="gfop-s"><span>Style</span>${b('gold','Golden ball',on('gold'))}${b('rainbow','Rainbow trail',on('rainbow'))}${b('party','Celebrate')}</div>`;
+  const pw=el.querySelector('[data-gq="pw"]');const sec=pw&&pw.closest('.gfop-s');if(sec)sec.insertAdjacentHTML('afterend',html);
+  el.querySelectorAll('[data-gq]').forEach(x=>x.onclick=e=>{e.stopPropagation();gfOwnAct(x.dataset.gq,x.dataset.u)})}}
+{const _a=gfOwnAct;gfOwnAct=function(k,u){const S=GFX.S;if(!S||!gfOwn())return;const H=S.H,b=S.ball;const onl=gfOwnOnl();
+  const tog=['guide','preview','free','slow','turbo','glide','bigcup','smash','gold','rainbow'];
+  if(tog.includes(k)){GFOW[k]=GFOW[k]?0:1;if(k==='slow'&&GFOW.slow)GFOW.turbo=0;if(k==='turbo'&&GFOW.turbo)GFOW.slow=0}
+  else if(k==='autoaim'){if(S.state!=='aim')return;S.aim.a=Math.atan2(H.cup[1]-b.y,H.cup[0]-b.x);S.aim.p=Math.min(1,Math.max(.12,Math.hypot(H.cup[0]-b.x,H.cup[1]-b.y)/64));S.kbAim=1}
+  else if(k==='tele'){if(S.state!=='aim')return;GFOW.tele=GFOW.tele?0:1}
+  else if(k==='brake'){if(S.state!=='roll'||S.knocked)return;b.vx=b.vy=0}
+  else if(k==='undo'){if((onl&&S.turn)||!S.lastShot||S.state!=='aim')return;b.x=S.lastShot.x;b.y=S.lastShot.y;b.vx=b.vy=0;S.strokes=S.lastShot.s;S.lastShot=null;try{gfHud(S)}catch(e){}}
+  else if(k==='party'){const c=H.cup;const cols=['#ffd23f','#ff4f9a','#5ee0ff','#3ddc84','#ffffff'];for(let i=0;i<70;i++){const a=Math.random()*6.283,v=6+Math.random()*20;gfFx(S,'conf',b.x,b.y,{vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:cols[i%5],L:1.2+Math.random()*.6})}gfFx(S,'ring',b.x,b.y,{r:3,L:.8});gfFx(S,'pop',b.x,b.y-3,{txt:'LET\'S GO!',L:1.4,big:1});try{confetti()}catch(e){}try{sfx('win')}catch(e){}}
+  else return _a.apply(this,arguments);try{sfx('ui')}catch(e){}gfOwnPaint()}}
+/* the perks at work */
+{const _s=gfShoot;gfShoot=function(S,ang,pw){const b=S.ball,pre={x:b.x,y:b.y,s:S.strokes};const r=_s.apply(this,arguments);if(r!==false){S.lastShot=pre;if(GFOW.free&&gfOwn())S.strokes=Math.max(0,S.strokes-1);GFOW.tele=0}return r}}
+{const _t=gfTick;gfTick=function(S,dt){if(!gfOwn()||!S.H)return _t.apply(this,arguments);const b=S.ball;
+  if(S.state==='roll'&&!S.knocked){if(GFOW.slow)dt*=.4;else if(GFOW.turbo)dt*=2;
+    if(GFOW.glide){const v=Math.hypot(b.vx,b.vy);if(v>1.2){const add=(13+v*.42)*dt*.45;b.vx+=b.vx/v*add;b.vy+=b.vy/v*add}}
+    if(GFOW.bigcup){const c=S.H.cup;const d=Math.hypot(c[0]-b.x,c[1]-b.y),v=Math.hypot(b.vx,b.vy);if(d<3.4&&v<55){b.x+=(c[0]-b.x)*Math.min(1,dt*14);b.y+=(c[1]-b.y)*Math.min(1,dt*14)}}}
+  return _t.call(this,S,dt)}}
+/* teleport: tap the course to move the ball there */
+{const _p=gfPlay;gfPlay=function(){const r=_p.apply(this,arguments);try{GFOW.tele=0;const cv=$('#gfCv');if(cv)cv.addEventListener('pointerdown',e=>{const S=GFX.S;if(!GFOW.tele||!S||!S.V||S.state!=='aim'||!gfOwn())return;e.stopImmediatePropagation();e.preventDefault();const rc=cv.getBoundingClientRect();const p=gfToT(S.V,e.clientX-rc.left,e.clientY-rc.top);
+  if(!gfInPoly(S.H.poly,p[0],p[1])){gfSay(S,'Tap somewhere on the course',1);return}S.ball.x=p[0];S.ball.y=p[1];S.ball.vx=S.ball.vy=0;S.last=[p[0],p[1]];GFOW.tele=0;gfFx(S,'warp',p[0],p[1]);try{sfx('flip')}catch(x){}if(S.opt.mode.type==='online')try{gfOnPos(S,1)}catch(x){}gfOwnPaint()},true)}catch(e){}return r}}
+/* drawing: guide line, shot preview, golden ball, rainbow trail */
+const gfToS=(V,wx,wy)=>{const k=V.s*(V.z||1);const x=(wx-(V.camX!=null?V.camX:50))*k,y=(wy-(V.camY!=null?V.camY:30))*k;return V.rot?[-y+V.cx,x+V.cy]:[x+V.cx,y+V.cy]};
+function gfOwnPreview(S){const b=S.ball,key=[b.x,b.y,S.aim.a,S.aim.p,S.hi].map(v=>Math.round(v*100)).join('|');if(S.pvK===key)return S.pv;S.pvK=key;
+  const P=Object.assign({},S,{ball:{x:b.x,y:b.y,vx:0,vy:0},fx:[],ev:{},flash:{},trail:[],state:'roll',last:[b.x,b.y],drop:null,done:0,sq:null,pcd:0});const sp=(8+Math.max(0,Math.min(1,S.aim.p))*104)*(GFOW.pw?1.6:1);P.ball.vx=Math.cos(S.aim.a)*sp;P.ball.vy=Math.sin(S.aim.a)*sp;
+  const pts=[[b.x,b.y]];let hole=false;try{for(let i=0;i<900;i++){gfStep(P,1/240);if(i%6===0)pts.push([P.ball.x,P.ball.y]);if(P.state==='sink'){hole=true;pts.push([S.H.cup[0],S.H.cup[1]]);break}if(P.state!=='roll')break;if(Math.hypot(P.ball.vx,P.ball.vy)<.4&&!P.onSlope)break}}catch(e){}
+  pts.push([P.ball.x,P.ball.y]);S.pv={pts,hole};return S.pv}
+{const _d=gfDraw;gfDraw=function(S,x,W,Hh,dpr){const r=_d.apply(this,arguments);try{if(!gfOwn()||!S.V||!S.H)return r;const any=GFOW.guide||GFOW.preview||GFOW.gold||GFOW.rainbow||GFOW.tele;if(!any)return r;const V=S.V,k=V.s*(V.z||1),b=S.ball,t=performance.now()/1000;x.save();x.setTransform(dpr,0,0,dpr,0,0);
+  const B=gfToS(V,b.x,b.y),vis=!S.done;
+  if(GFOW.guide&&S.state==='aim'&&vis){const C=gfToS(V,S.H.cup[0],S.H.cup[1]);x.setLineDash([k*.9,k*.9]);x.lineDashOffset=-t*k*3;x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=Math.max(1.5,k*.22);x.beginPath();x.moveTo(B[0],B[1]);x.lineTo(C[0],C[1]);x.stroke();x.setLineDash([]);x.strokeStyle='rgba(255,230,120,.9)';x.beginPath();x.arc(C[0],C[1],k*(GF_CUP+.7+Math.sin(t*4)*.2),0,7);x.stroke()}
+  if(GFOW.preview&&S.state==='aim'&&vis&&(S.aim.p>.02)){const pv=gfOwnPreview(S);x.fillStyle=pv.hole?'rgba(120,255,170,.95)':'rgba(255,255,255,.8)';pv.pts.forEach((p,i)=>{if(i%2)return;const q=gfToS(V,p[0],p[1]);x.beginPath();x.arc(q[0],q[1],Math.max(1.4,k*.16),0,7);x.fill()});const e=pv.pts[pv.pts.length-1],E=gfToS(V,e[0],e[1]);x.strokeStyle=pv.hole?'#7dffb0':'#fff';x.lineWidth=2;x.beginPath();x.arc(E[0],E[1],k*GF_R,0,7);x.stroke()}
+  if(GFOW.rainbow&&S.trail.length>2&&S.state==='roll'){x.lineCap='round';for(let i=1;i<S.trail.length;i++){const a=i/S.trail.length;const p0=gfToS(V,S.trail[i-1][0],S.trail[i-1][1]),p1=gfToS(V,S.trail[i][0],S.trail[i][1]);x.strokeStyle=`hsla(${(t*240+i*22)%360},95%,62%,${a*.9})`;x.lineWidth=k*GF_R*1.7*a;x.beginPath();x.moveTo(p0[0],p0[1]);x.lineTo(p1[0],p1[1]);x.stroke()}}
+  if(GFOW.gold&&vis){const R=k*GF_R;const g=x.createRadialGradient(B[0],B[1],R*.6,B[0],B[1],R*2.6);g.addColorStop(0,'rgba(255,210,63,.55)');g.addColorStop(1,'rgba(255,210,63,0)');x.fillStyle=g;x.beginPath();x.arc(B[0],B[1],R*2.6,0,7);x.fill();
+    const gg=x.createRadialGradient(B[0]-R*.35,B[1]-R*.35,R*.1,B[0],B[1],R);gg.addColorStop(0,'#fff6c8');gg.addColorStop(.5,'#ffd23f');gg.addColorStop(1,'#c98a00');x.fillStyle=gg;x.beginPath();x.arc(B[0],B[1],R,0,7);x.fill();
+    for(let i=0;i<4;i++){const a=t*2.2+i*1.571,rr=R*1.9;x.fillStyle=`rgba(255,240,170,${.5+.5*Math.sin(t*6+i)})`;x.beginPath();x.arc(B[0]+Math.cos(a)*rr,B[1]+Math.sin(a)*rr,Math.max(1.2,R*.16),0,7);x.fill()}}
+  if(GFOW.tele&&S.state==='aim'){x.fillStyle='rgba(6,10,22,.7)';const tx='Tap anywhere on the course to move your ball';x.font='700 13px Inter,system-ui,sans-serif';const w=x.measureText(tx).width+24;x.fillRect(W/2-w/2,Hh-76,w,30);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(tx,W/2,Hh-61)}
+  x.restore()}catch(e){}return r}}
+{const _e=gfExit;gfExit=function(){Object.assign(GFOW,{tele:0});return _e.apply(this,arguments)}}
 
 /* ===== HQ: a faster database connection, and the Control Room rebuilt (owner, mods and support only) ===== */
 /* ---------- connect faster ---------- */
