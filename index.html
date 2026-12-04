@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796308495">
+<meta name="hp-build" content="1796331270">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -5712,6 +5712,66 @@ body.gamefs .gfgame .gfbelow{display:none}
 @media (max-width:520px){.avtop{gap:8px}.avtt h1{font-size:20px}.avstage{height:50vh}.avseg button{padding:6px 9px;font-size:11px}.avplate b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.avpane{animation:none}}
 
+/* ===== Football owner tools ===== */
+.fbowntab{color:#ffd23f!important;display:inline-flex;align-items:center;gap:5px}
+.fbo-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fbo-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,210,63,.14);border:1px solid rgba(255,210,63,.4);color:#ffd23f;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.fbo-hd small{color:var(--mute,#9aa3b2)}
+.fbo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fbo-c{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fbo-c.wide{grid-column:1/-1}
+.fbo-c>.label{margin:0}
+.fbo-bs{display:flex;flex-wrap:wrap;gap:8px}
+.fbo-b{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:inherit;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+.fbo-b:hover{background:rgba(255,255,255,.11);transform:translateY(-1px)}
+.fbo-b.go{background:rgba(61,220,132,.16);border-color:rgba(61,220,132,.4);color:#3ddc84}
+.fbo-b.warn{background:rgba(255,92,92,.12);border-color:rgba(255,92,92,.35);color:#ff8a8a}
+.fbo-pms{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.fbo-pm{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;padding:8px 10px;border-radius:11px;background:rgba(0,0,0,.2)}
+.fbo-pm small{grid-column:1/-1;color:var(--mute,#9aa3b2);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.fbo-pm b{font-size:17px}
+.fbo-pm span{display:flex;gap:4px}
+.fbo-pm button,.fbo-tbl button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;font-weight:800;cursor:pointer}
+.fbo-pm button:hover,.fbo-tbl button:hover{background:rgba(255,255,255,.14)}
+.fbo-sl{display:grid;grid-template-columns:120px 1fr 40px;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.fbo-sl b{text-align:right}
+.fbo-note{margin:0;color:var(--mute,#9aa3b2);font-size:13px}
+.fbo-ros{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 14px;max-height:330px;overflow:auto;padding-right:4px}
+.fbo-ros label{display:grid;grid-template-columns:30px 1fr 90px 30px;align-items:center;gap:8px;font-size:13px;padding:3px 0}
+.fbo-ros label.me span{color:#ffd23f;font-weight:800}
+.fbo-ros em{font-style:normal;font-size:11px;font-weight:800;color:var(--mute,#9aa3b2)}
+.fbo-ros span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbo-ros b{text-align:right}
+.fbo-look{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.fbo-look label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute,#9aa3b2)}
+.fbo-look input[type=text]{width:130px;padding:8px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font:600 14px Inter,sans-serif}
+.fbo-look input[type=color]{width:54px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:none;padding:2px;cursor:pointer}
+.fbo-sw{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--a) 55%,var(--b) 55%);font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.fbo-tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.fbo-tbl>div{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.2);font-size:13px}
+.fbo-tbl span{display:flex;align-items:center;gap:6px;font-weight:800}
+.fbo-tbl span i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.fbo-tbl em{font-style:normal;color:var(--mute,#9aa3b2);font-size:12px}
+.fbo-tbl button{width:auto;padding:0 6px;font-size:11px}
+.fbo-tg{display:flex;gap:8px;flex-wrap:wrap}
+.fbo-tg select{flex:1;min-width:180px;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font:600 14px Inter,sans-serif}
+/* in-game panel */
+.fbownbtn{color:#ffd23f!important;border-color:rgba(255,210,63,.45)!important}
+.fbop{position:absolute;top:12px;right:12px;z-index:30;width:min(330px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:rgba(10,14,28,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,210,63,.35);border-radius:16px;padding:10px 12px 12px;box-shadow:0 18px 50px rgba(0,0,0,.5);animation:fbopIn .25s cubic-bezier(.2,.9,.2,1)}
+@keyframes fbopIn{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.fbop-h{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;margin-bottom:6px}
+.fbop-h b{display:inline-flex;align-items:center;gap:6px;color:#ffd23f;font-size:14px}
+.fbop-h small{grid-column:1;color:rgba(255,255,255,.6);font-size:12px}
+.fbop-h button{grid-row:1/3;grid-column:2;width:30px;height:30px;border-radius:9px;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.fbop-s{display:flex;flex-wrap:wrap;gap:5px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+.fbop-s>span{flex-basis:100%;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.fbop-s button{padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font:700 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
+.fbop-s button:hover{background:rgba(255,255,255,.13)}
+.fbop-s button.on{background:rgba(255,210,63,.2);border-color:rgba(255,210,63,.6);color:#ffd23f}
+.fbop-s button.go{background:rgba(61,220,132,.18);border-color:rgba(61,220,132,.45);color:#3ddc84}
+.fbop-s button.warn{background:rgba(255,92,92,.14);border-color:rgba(255,92,92,.4);color:#ff8a8a}
+@media (min-width:980px){.fbo-c.w2{grid-column:span 2}}
+
 /* ===== HQ: the Control Room, mod panel and support panel, rebuilt ===== */
 .csl.hqz{position:relative;isolation:isolate;background:radial-gradient(1200px 600px at 85% -10%,color-mix(in srgb,var(--ca) 10%,transparent),transparent 60%),#070a14}
 .hqzaur{position:fixed;inset:64px 0 0 256px;pointer-events:none;z-index:-1;overflow:hidden}
@@ -6210,6 +6270,82 @@ html[data-theme2] .topbar::after{will-change:opacity}
 .pk2.done .pk2-skip{opacity:0}
 @media (max-height:640px){.pk2-stage{transform:scale(.82);margin:-30px 0}.pk2{gap:10px}}
 @media (prefers-reduced-motion:reduce){.pk2 *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== Notifications 3 ===== */
+/* the bell */
+.nb.ncbell{position:relative;width:40px;padding:0;display:grid;place-items:center}
+.nb.ncbell svg{transition:transform .3s}
+.nb.ncbell.has svg{animation:ncRing 2.4s ease-in-out 1}
+@keyframes ncRing{0%,60%,100%{transform:none}8%{transform:rotate(16deg)}16%{transform:rotate(-14deg)}24%{transform:rotate(10deg)}32%{transform:rotate(-6deg)}40%{transform:rotate(3deg)}}
+.ncbadge{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#ff4d5e;color:#fff;font:800 10.5px/17px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg,#0b0f1d);animation:ncPop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ncPop{from{transform:scale(0)}}
+/* the panel */
+.ncp{position:fixed;top:72px;right:16px;z-index:170;width:min(400px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 90px));display:flex;flex-direction:column;background:rgba(12,16,30,.97);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;transform:translateY(-10px) scale(.98);transform-origin:top right;transition:opacity .22s,transform .26s cubic-bezier(.2,.9,.2,1);overflow:hidden}
+.ncp.on{opacity:1;transform:none}
+@media (max-width:600px){.ncp{top:auto;bottom:0;right:0;left:0;width:100%;max-height:82vh;border-radius:20px 20px 0 0;transform:translateY(30px);transform-origin:bottom center}}
+.ncp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 10px}
+.ncp-h b{display:block;font-size:18px;font-family:var(--f-display,inherit)}
+.ncp-h small{color:var(--mute,#9aa3b2);font-size:12.5px}
+.ncp-ha{display:flex;gap:6px;align-items:center}
+.ncp-ha button{border:0;background:rgba(255,255,255,.06);color:inherit;font:700 12.5px Inter,system-ui,sans-serif;padding:7px 10px;border-radius:10px;cursor:pointer}
+.ncp-ha button:hover:not([disabled]){background:rgba(255,255,255,.12)}
+.ncp-ha button[disabled]{opacity:.4;cursor:default}
+.ncp-gear{width:32px;height:32px;padding:0!important;display:grid;place-items:center}
+.ncp-gear.on{background:rgba(124,196,255,.18)!important;color:#7cc4ff}
+.ncp-set{margin:0 16px 10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:8px;animation:ncIn .25s ease}
+.ncsw{display:flex;align-items:center;gap:10px;cursor:pointer}
+.ncsw input{width:18px;height:18px;accent-color:#7cc4ff;flex:none}
+.ncsw b{display:block;font-size:13.5px}.ncsw small{color:var(--mute,#9aa3b2);font-size:12px}
+.ncpos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--mute,#9aa3b2)}
+.ncpos span{margin-right:4px}
+.ncpos button{border:1px solid rgba(255,255,255,.12);background:none;color:inherit;font:700 12px Inter,sans-serif;padding:5px 9px;border-radius:999px;cursor:pointer}
+.ncpos button.on{background:#7cc4ff;color:#0b1020;border-color:#7cc4ff}
+.ncp-tabs{display:flex;gap:4px;padding:0 12px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ncp-tabs button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute,#9aa3b2);font:700 13px Inter,system-ui,sans-serif;padding:8px 10px;border-radius:10px;cursor:pointer;transition:background .15s,color .15s}
+.ncp-tabs button:hover{color:#fff}
+.ncp-tabs button.on{background:rgba(255,255,255,.08);color:#fff}
+.ncp-tabs i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.1)}
+.ncp-list{overflow:auto;padding:6px 8px 8px;flex:1;min-height:120px}
+.ncg>span{display:block;padding:10px 8px 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute,#9aa3b2)}
+.ncr{position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:start;padding:10px 32px 10px 10px;border-radius:14px;transition:background .15s,opacity .2s,transform .2s;animation:ncIn .3s cubic-bezier(.2,.9,.2,1) both}
+@keyframes ncIn{from{opacity:0;transform:translateY(6px)}}
+.ncr:hover{background:rgba(255,255,255,.05)}
+.ncr.act{cursor:pointer}
+.ncr.gone{opacity:0;transform:translateX(30px)}
+.ncr.new::before{content:"";position:absolute;left:3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--nk);box-shadow:0 0 8px var(--nk)}
+.ncr-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--nk) 16%,transparent);color:var(--nk);border:1px solid color-mix(in srgb,var(--nk) 40%,transparent)}
+.ncr-ic svg{width:18px;height:18px}
+.ncr-t{min-width:0}
+.ncr-t b{display:block;font-size:14px;line-height:1.3}
+.ncr-t b em{font-style:normal;font-size:11px;color:var(--mute,#9aa3b2);font-weight:800}
+.ncr-t small{display:block;color:rgba(255,255,255,.65);font-size:12.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
+.ncr time{font-size:11.5px;color:var(--mute,#9aa3b2);white-space:nowrap;padding-top:2px}
+.ncr-x{position:absolute;right:6px;top:8px;width:24px;height:24px;border:0;border-radius:8px;background:none;color:var(--mute,#9aa3b2);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s,background .15s}
+.ncr:hover .ncr-x,.ncr-x:focus-visible{opacity:1}.ncr-x:hover{background:rgba(255,255,255,.1);color:#fff}
+@media (hover:none){.ncr-x{opacity:.7}}
+.ncp-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:36px 20px;color:var(--mute,#9aa3b2)}
+.ncp-empty svg{opacity:.5;margin-bottom:4px}.ncp-empty b{color:#fff}
+.ncp-f{padding:8px 12px 12px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:center}
+.ncp-f button{border:0;background:none;color:var(--mute,#9aa3b2);font:700 12.5px Inter,sans-serif;padding:6px 10px;border-radius:8px;cursor:pointer}
+.ncp-f button:hover{color:#ff8a8a;background:rgba(255,92,92,.08)}
+/* toasts: a time stamp, an action button, and a neat deck when several stack up */
+.toast.nfy .nft b{display:inline}
+.nctime{margin-left:8px;font-size:11px;font-weight:700;color:var(--mute,#9aa3b2);vertical-align:1px}
+.ncact{display:inline-flex;margin-top:7px;padding:5px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--nk) 50%,transparent);background:color-mix(in srgb,var(--nk) 16%,transparent);color:var(--nk);font:800 12px Inter,system-ui,sans-serif;cursor:pointer}
+.ncact:hover{background:color-mix(in srgb,var(--nk) 26%,transparent)}
+.toasts.ncdeck>.toast{transition:transform .3s cubic-bezier(.2,.9,.2,1),opacity .3s,margin .3s}
+.toasts.ncdeck:not(:hover)>.toast{grid-row:2;grid-column:1;align-self:end;transform:translateY(calc(var(--di,0) * -9px)) scale(calc(1 - var(--di,0) * .05));opacity:calc(1 - var(--di,0) * .22);transform-origin:top center}
+.toasts.ncdeck:not(:hover)>.toast:last-child{z-index:3}
+.toasts.ncdeck .ncmore{grid-row:1;grid-column:1}
+.toasts.ncdeck:not(:hover)>.toast.k-lite{grid-row:3;transform:none;opacity:1;justify-self:center}
+.toasts.ncdeck:not(:hover)>.toast:nth-last-child(n+4){opacity:0;pointer-events:none}
+.ncmore{justify-self:center;border:1px solid rgba(255,255,255,.12);background:rgba(12,16,30,.92);color:#fff;font:700 12px Inter,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.toasts.ncdeck:not(:hover) .ncmore{margin-bottom:-2px}
+/* where pop-ups appear */
+.toasts[data-pos="top"]{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto}
+.toasts[data-pos="right"]{left:auto;right:18px;transform:none}
+@media (max-width:600px){.toasts[data-pos="right"]{left:50%;right:auto;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ncp,.ncr,.ncbadge,.nb.ncbell.has svg{animation:none;transition:none}}
 
 </style>
 
@@ -9265,6 +9401,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "16.8", "d": "2026-12-03", "t": "Football looks real, plus a new notification center", "b": "Football players are rebuilt from head to toe in the same style as the MyPlayer editor: solid, shaded 3D bodies with real shoulder pads, helmets with facemasks, visors and decals, and your MyPlayer gear on the field (sleeves, gloves, wristbands, towel, tattoos). The picture is sharper too. Catches feel real: receivers leap for high balls, make a window with their hands and pull it in. Tackles are proper wrap-ups, where both players go down together in a burst of turf. Touchdowns get eight new celebrations (spike, flex, point to the sky, dance, salute, leap, bow and the helmet raise), and your player celebrates with the pose you picked in the editor. Notifications got a full revamp: a bell in the top bar keeps everything you've been sent, with filters, mark all read, Do not disturb, sounds and where pop-ups appear. Pop-ups now show the time and an action button, and they stack neatly when several arrive at once."},
  {"v": "16.7", "d": "2026-12-03", "t": "Stays online after reconnecting", "b": "Fixed a bug where Hall Pass could get stuck showing as offline after your internet dropped or you came back to the tab. Saving, leaderboards, chat and online play now reconnect properly every time."},
  {"v": "16.6", "d": "2026-12-03", "t": "Smoother everywhere, brand-new packs", "b": "Hall Pass runs smoother: animations rest while they're scrolled out of view, the holiday background no longer redraws the whole screen every frame, and the home scene and soccer players take less work to draw. Everything looks the same, just smoother. Mystery packs got a full makeover: the foil pack drops in and shakes harder and harder, glows in the item's rarity color for Epic and up, tears open in a burst of light, and the card rises and flips over. The reveal card keeps every item neatly centered, with a New or Duplicate tag and buttons that fit. Tap anywhere to skip."},
  {"v": "16.5", "d": "2026-12-02", "t": "Steady profile card", "b": "Your profile card no longer flickers and redraws itself every few seconds. It now only updates when something about your Supporter pass actually changes."},
@@ -10935,7 +11072,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796308495';
+const BUILD='1796331270';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -24168,6 +24305,243 @@ function fbAvShuffle(L){const R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
   Object.assign(L.ink,{r:pick(AV.inkCov)[0],rD:pick(AV.ink)[0],l:pick(AV.inkCov)[0],lD:pick(AV.ink)[0],neck:R()<.2?pick(AV.neckInk)[0]:'none'});
   Object.assign(L.gear,{mask:pick(AV.mask)[0],visor:pick(AV.visor)[0],glove:pick(AV.glove.slice(1))[0],gloveC:Math.floor(R()*AV.gearC.length),sleeveR:pick(AV.sleeve)[0],sleeveL:R()<.6?'none':pick(AV.sleeve)[0],sleeveC:Math.floor(R()*4),band:pick(AV.band)[0],chain:R()<.3?pick(AV.chain)[0]:'none',ear:R()<.3?pick(AV.ear)[0]:'none',towel:R()<.6?1:0,elbow:R()<.2?1:0})}
 
+/* ===== Football 2.0 on the field: solid, shaded 3D players in the MyPlayer style, real catches, wrap-up tackles,
+   proper celebrations, sharper picture ===== */
+const FB11={fx:[],lastCatch:null,sharp:1};
+/* ---------- sharper picture: draw at a higher resolution than the screen (within a pixel budget) ---------- */
+{const _f=fbFit;fbFit=function(){_f.apply(this,arguments);const cv=$('#fbCanvas');if(!cv)return;const W=FBV.W,H=FBV.H;const dpr=devicePixelRatio||1;/* smooth mode or a struggling device: plain screen resolution; otherwise a sharper picture than the screen */
+  let d=FBV.lowres?Math.min(dpr,1.25):document.documentElement.classList.contains('lite')?Math.min(2,dpr):Math.min(3,Math.max(1.5,dpr*1.35));const budget=7.5e6;if(W*H*d*d>budget)d=Math.max(dpr,Math.sqrt(budget/(W*H)));d=Math.round(d*100)/100;
+  if(Math.abs(cv.width-W*d)>1){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';FB11.sharp=d}}
+/* ---------- small helpers ---------- */
+const fb11P=v=>fbProj(v[0],v[1],v[2]);
+const fb11N=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
+const fb11Sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const fb11Shade=(c,k)=>{if(!c||c[0]!=='#')return c;let n=parseInt(c.length===4?c.replace(/^#(.)(.)(.)$/,'#$1$1$2$2$3$3').slice(1):c.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;if(k>=0){r+=(255-r)*k;g+=(255-g)*k;b+=(255-b)*k}else{r*=1+k;g*=1+k;b*=1+k}return`rgb(${r|0},${g|0},${b|0})`};
+/* a tapered, rounded, lit limb between two projected points (radii are in world units and scale with distance) */
+function fb11Limb(x,a,b,ra,rb,col,dim){const A0=ra*a[2],B0=rb*b[2];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+  if(L<.5){x.fillStyle=fb11Shade(col,dim);x.beginPath();x.arc(a[0],a[1],Math.max(A0,B0),0,7);x.fill();return}
+  const nx=-dy/L,ny=dx/L;const t0=Math.atan2(ny,nx);x.beginPath();x.moveTo(a[0]+nx*A0,a[1]+ny*A0);x.lineTo(b[0]+nx*B0,b[1]+ny*B0);x.arc(b[0],b[1],B0,t0,t0+Math.PI,true);x.lineTo(a[0]-nx*A0,a[1]-ny*A0);x.arc(a[0],a[1],A0,t0+Math.PI,t0,true);x.closePath();
+  const w=Math.max(A0,B0);if(w<2.2){x.fillStyle=fb11Shade(col,dim);x.fill();return}
+  const lit=(nx*-.55+ny*-.83)>0?1:-1;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const gr=x.createLinearGradient(mx+nx*w*lit,my+ny*w*lit,mx-nx*w*lit,my-ny*w*lit);
+  gr.addColorStop(0,fb11Shade(col,dim+.2));gr.addColorStop(.42,fb11Shade(col,dim));gr.addColorStop(1,fb11Shade(col,dim-.34));x.fillStyle=gr;x.fill()}
+/* a flat band across a limb at point a, pointing along a->b */
+function fb11Band(x,a,b,r,col,dim,w){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;const nx=-dy/L,ny=dx/L;const R=r*a[2];x.strokeStyle=fb11Shade(col,dim);x.lineWidth=Math.max(1,w);x.lineCap='butt';x.beginPath();x.moveTo(a[0]+nx*R,a[1]+ny*R);x.lineTo(a[0]-nx*R,a[1]-ny*R);x.stroke();x.lineCap='round'}
+function fb11Hull(pts){const P=pts.map(p=>[p[0],p[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],hi=[];
+  for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=P.length-1;i>=0;i--){const p=P[i];while(hi.length>=2&&cr(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p)}hi.pop();lo.pop();return lo.concat(hi)}
+function fb11Path(x,h){x.beginPath();h.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()}
+/* ---------- each player's look: MyPlayer for you, a steady random look for everyone else ---------- */
+function fb11Look(g,o){const mine=o.p&&o.p.mp&&o.team===(g.side==='def'?'op':'me');const col=fbTeamCol(g,o.team);
+  if(o._lk&&o._lk.k===(mine?'mp':'x')+col[0])return o._lk;const pos=(o.p&&o.p.pos)||'';const h=strHash(String((o.p&&(o.p.id||o.p.n))||'x'));
+  const big=/OL|DL/.test(pos)||/^(ol|dl)/.test(o.role||''),slim=/WR|DB|CB|S|K|P/.test(pos);
+  let L={k:(mine?'mp':'x')+col[0],skin:FB_SKIN2[h%8],bw:big?1.22:slim?.9:1.04,mask:['twobar','cage','oline'][big?2:(h>>14)%2],maskC:'#d3d7df',visor:(h>>12)%4===3?'rgba(20,24,36,.82)':null,
+    sleeveL:null,sleeveR:null,glove:slim||/RB|QB/.test(pos)?((h>>19)%2?'#f4f4f4':'#16181f'):'#2a2d36',band:(h>>21)%2?'#ffffff':null,towel:(h>>23)%3===0,inkL:null,inkR:null,elbow:big&&(h>>25)%2,neckroll:big&&(h>>26)%3===0,cleat:(h>>27)%3===0?'#f4f4f4':'#15171d'};
+  if(mine){try{const m=fbMP();const A=avNorm(m&&m.av);const G=A.gear;const gc=c=>c==='team'?col[0]:c==='team2'?col[1]:c;const GC=i=>gc(AV.gearC[i|0]||'#ffffff');
+    L.skin=AV.skin[A.skin|0]||L.skin;L.bw=.84+(A.body.wt||.5)*.34+(A.body.mus||.5)*.1;L.mask=G.mask==='cage'?'cage':G.mask==='oline'||G.mask==='bull'?'oline':G.mask==='robot'?'cage':'twobar';
+    L.maskC=G.maskC==='team'?col[1]:G.maskC==='chrome'?'#e8ecf2':G.maskC;L.visor={none:null,clear:'rgba(220,235,255,.35)',smoke:'rgba(30,34,46,.7)',dark:'rgba(10,12,18,.9)',irid:'rgba(120,90,220,.75)',gold:'rgba(220,170,40,.8)',blue:'rgba(40,120,240,.8)'}[G.visor]||null;
+    const sc=GC(G.sleeveC);L.sleeveL=G.sleeveL!=='none'?{k:G.sleeveL,c:sc}:null;L.sleeveR=G.sleeveR!=='none'?{k:G.sleeveR,c:sc}:null;L.glove=G.glove==='none'?null:GC(G.gloveC);
+    L.band=G.band==='wrist'||G.band==='both'||G.band==='tape'?(G.band==='tape'?'#f2f2f2':GC(G.bandC)):null;L.bicep=G.band==='bicep'||G.band==='both'?GC(G.bandC):null;L.towel=!!G.towel;L.elbow=!!G.elbow;L.neckroll=!!G.neckroll;
+    L.inkL=A.ink.l!=='none'?A.ink.l:null;L.inkR=A.ink.r!=='none'?A.ink.r:null;L.shell=G.shell;L.pose=A.pose;L.cleat=G.jersey==='away'?'#f4f4f4':'#15171d'}catch(e){}}
+  o._lk=L;return L}
+/* ---------- the player ---------- */
+fbDrawGuy=function(x,g,o,P){if(P[2]<1)return;const J=fbPose(g,o,FB6.dt);const pr={};for(const k in J){if(k==='f'||k==='s')continue;pr[k]=fb11P(J[k])}
+  const kk=pr.pel[2];if(kk<1.1)return;const col=fbTeamCol(g,o.team);const jer=col[0],hel0=col[1];const off=fbIsOff(g,o);const LK=fb11Look(g,o);const bw=LK.bw;
+  const pants=o.team==='me'?(g.side==='def'?'#ece6d6':'#f3f4f8'):(g.side==='def'?'#f3f4f8':'#ddd9cc');const shellC=LK.shell==='white'?'#f4f5f8':LK.shell==='black'?'#1a1c22':LK.shell==='chrome'?'#c9d1dc':LK.shell==='gold'?'#d8b35a':hel0;
+  const stripe=jer;const trim=hel0;const skin=LK.skin;
+  /* shadow and the selection rings stay exactly as before */
+  const sh=fbProj(o.x,o.y,0);const fs=Math.max(.32,Math.min(.6,FBCAM.sp*1.05));const sl=o._fv>.3?1.7:1;x.fillStyle='rgba(0,0,0,.34)';x.beginPath();x.ellipse(sh[0],sh[1],kk*.52*sl*bw,kk*.5*fs,0,0,7);x.fill();
+  if(o===g.ctl&&(g.side==='def'||g.um==='stick')&&!o.down){x.strokeStyle='#ffd84a';x.lineWidth=3;x.beginPath();x.ellipse(sh[0],sh[1],kk*.85,kk*.85*fs,0,0,7);x.stroke();x.fillStyle='rgba(255,216,74,.16)';x.fill()}
+  else if((o===g.carrier||(g.ball&&g.ball.by===o&&g.phase==='live'))&&!o.down){x.strokeStyle=off&&g.side!=='def'&&!g.spect?'#ffd84a':'rgba(255,255,255,.8)';x.lineWidth=2;x.beginPath();x.ellipse(sh[0],sh[1],kk*.8,kk*.8*fs,0,0,7);x.stroke()}
+  x.lineCap='round';x.lineJoin='round';const lo=kk<5;
+  const up=fb11N(fb11Sub(J.neck,J.pel));const f=J.f,s=J.s;
+  const leftNear=pr.shL[3]<pr.shR[3];const hipNearL=pr.hipL[3]<pr.hipR[3];
+  const toCam=fbA(o._vf-FBCAM.psi);const back=Math.cos(toCam),side=Math.sin(toCam);
+  /* ---- legs ---- */
+  const leg=(sg,far)=>{const h=sg>0?J.hipL:J.hipR,kn=sg>0?J.lk:J.rk,ft=sg>0?J.lf:J.rf;const K=fb11P(kn),F=fb11P(ft);const dim=far?-.14:0;const sockC=fb11Shade(jer,-.12);
+    const pEnd=fbVl(kn,ft,.14);/* socks and the cleat */fb11Limb(x,fb11P(pEnd),F,.085*bw,.06,sockC,dim);if(!lo&&kk>7)fb11Band(x,fb11P(fbVl(kn,ft,.45)),F,.078*bw,trim,dim,kk*.045);
+    const toe=fb11P(fbV3s(ft,1,f,.18,FBZ,.02)),heel=fb11P(fbV3s(ft,1,f,-.06,FBZ,.045));fb11Limb(x,heel,toe,.06,.05,LK.cleat,dim);if(!lo&&kk>9){x.strokeStyle=LK.cleat==='#f4f4f4'?'#16181f':'#f4f4f4';x.lineWidth=Math.max(.8,kk*.014);x.beginPath();x.moveTo(heel[0],heel[1]+kk*.012);x.lineTo(toe[0],toe[1]+kk*.012);x.stroke()}
+    /* thigh and knee in the pants */const H=fb11P(fbV3(h,s,sg*.02));fb11Limb(x,H,K,.165*bw,.112*bw,pants,dim);fb11Limb(x,K,fb11P(pEnd),.112*bw,.095*bw,pants,dim-.03);
+    
+    if(!lo&&kk>8){const a1=fb11P(fbV3s(h,1,s,sg*.15*bw)),a2=fb11P(fbV3s(kn,1,s,sg*.1*bw));x.strokeStyle=fb11Shade(stripe,dim);x.lineWidth=Math.max(1,kk*.035);x.beginPath();x.moveTo(a1[0],a1[1]);x.lineTo(a2[0],a2[1]);x.stroke()}};
+  /* ---- arms ---- */
+  const arm=(sg,far)=>{const S=sg>0?J.shL:J.shR,E=sg>0?J.le:J.re,Hd=sg>0?J.lh:J.rh;const Sp=fb11P(S),Ep=fb11P(E),Hp=fb11P(Hd);const dim=far?-.14:0;const sv=sg>0?LK.sleeveL:LK.sleeveR;const ink=sg>0?LK.inkL:LK.inkR;
+    const upperC=sv&&(sv.k==='full'||sv.k==='upper')?sv.c:skin,foreC=sv&&(sv.k==='full'||sv.k==='fore')?sv.c:skin;
+    fb11Limb(x,Sp,Ep,.088*bw,.07*bw,upperC,dim);fb11Limb(x,Sp,fb11P(fbVl(S,E,.36)),.115*bw,.1*bw,jer,dim);if(!lo&&kk>9)fb11Band(x,fb11P(fbVl(S,E,.35)),Ep,.104*bw,trim,dim,kk*.03);if(LK.bicep&&!lo)fb11Band(x,fb11P(fbVl(S,E,.6)),Ep,.084*bw,LK.bicep,dim,kk*.05);
+    fb11Limb(x,Ep,Hp,.07*bw,.054*bw,foreC,dim);
+    if(ink&&!lo&&kk>10){/* tattoo: dark linework along the bare part of the arm */x.save();x.strokeStyle='rgba(28,30,48,.55)';x.lineWidth=Math.max(.8,kk*.012);const segs=foreC===skin?[[E,Hd]]:[];if(upperC===skin)segs.push([S,E]);
+      for(const [a,b] of segs){for(let i=1;i<6;i++){const p1=fb11P(fbVl(a,b,i/6)),p2=fb11P(fbV3(fbVl(a,b,i/6+.06),s,.02*(i%2?1:-1)));x.beginPath();x.moveTo(p1[0]-kk*.02,p1[1]);x.quadraticCurveTo(p1[0],p1[1]-kk*.025,p2[0]+kk*.02,p2[1]);x.stroke()}}x.restore()}
+    if(LK.elbow&&!lo)fb11Limb(x,fb11P(fbVl(S,E,.9)),fb11P(fbVl(E,Hd,.12)),.07*bw,.068*bw,'#1c1f27',dim);
+    if(LK.band&&!lo)fb11Band(x,fb11P(fbVl(E,Hd,.84)),Hp,.06*bw,LK.band,dim,kk*.06);
+    /* glove or hand */const gl=LK.glove;const hr=Math.max(1.4,kk*.07);const fd=fb11P(fbV3(Hd,fb11N(fb11Sub(Hd,E)),.07));fb11Limb(x,Hp,fd,.06,.05,gl||skin,dim);
+    if(gl&&!lo&&kk>10){x.fillStyle=fb11Shade(gl,dim-.25);x.beginPath();x.ellipse(Hp[0]+hr*.2,Hp[1]+hr*.15,hr*.55,hr*.4,0,0,7);x.fill()}};
+  /* ---- torso: chest, shoulder pads, the number ---- */
+  const torso=()=>{const ex=(a,b,k)=>fbV3(a,fb11Sub(a,b),k);const sL=ex(J.shL,J.shR,.1*bw),sR=ex(J.shR,J.shL,.1*bw),hL=ex(J.hipL,J.hipR,.18*bw),hR=ex(J.hipR,J.hipL,.18*bw);const mL=fbVl(sL,hL,.4),mR=fbVl(sR,hR,.4);
+    const pts=[];const dep=(v,a,b)=>{pts.push(fb11P(fbV3(v,f,a)));pts.push(fb11P(fbV3(v,f,-b)))};dep(sL,.15*bw,.14*bw);dep(sR,.15*bw,.14*bw);dep(mL,.16*bw,.13*bw);dep(mR,.16*bw,.13*bw);dep(hL,.12*bw,.12*bw);dep(hR,.12*bw,.12*bw);
+    const hull=fb11Hull(pts);/* round the corners: a smooth curve through the hull's edge midpoints */const sm=()=>{x.beginPath();const n=hull.length;const m=(i)=>[(hull[i][0]+hull[(i+1)%n][0])/2,(hull[i][1]+hull[(i+1)%n][1])/2];let st=m(n-1);x.moveTo(st[0],st[1]);for(let i=0;i<n;i++){const q=m(i);x.quadraticCurveTo(hull[i][0],hull[i][1],q[0],q[1])}x.closePath()};
+    const xs=hull.map(p=>p[0]),ys=hull.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const gr=x.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,fb11Shade(jer,.22));gr.addColorStop(.45,jer);gr.addColorStop(1,fb11Shade(jer,-.36));sm();x.fillStyle=gr;x.fill();
+    x.save();sm();x.clip();
+    if(!lo){/* a soft shadow under the pads and down the sides */const hb=fb11P(fbVl(hL,hR,.5));const rg=x.createRadialGradient(hb[0],hb[1],0,hb[0],hb[1],(x1-x0)*.7);rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=rg;x.fillRect(x0,y0,x1-x0,y1-y0);
+      /* side panels in the trim colour */if(Math.abs(back)<.85&&kk>10){x.strokeStyle=fb11Shade(trim,-.1);x.lineWidth=Math.max(1,kk*.05);for(const [a,b] of[[sL,hL],[sR,hR]]){const p1=fb11P(fbVl(a,b,.25)),p2=fb11P(b);x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.stroke()}}
+      /* the number while it faces the camera */const fb=Math.abs(back);if(fb>.3&&o._fv<.4&&kk>6){const c=fb11P(fbVl(fbVl(J.shL,J.shR,.5),fbVl(J.hipL,J.hipR,.5),.46));const num=String(o.p.num!=null?o.p.num:(strHash(o.p.id||o.p.n||'x')%89+1));const ss=Math.min(2,Math.max(1,FB11.sharp/1.2));const fz=Math.max(6,kk*.36*Math.min(1.12,bw));
+        x.globalAlpha=Math.min(1,(fb-.3)*3);const im=fbNumImg(num,trim,Math.round(fz*ss));const w=im.width/im._d/ss,h2=im.height/im._d/ss;x.drawImage(im,c[0]-w/2,c[1]-h2/2,w,h2);x.globalAlpha=1}}
+    x.restore();x.strokeStyle=fb11Shade(jer,-.5);x.lineWidth=Math.max(.8,kk*.012);sm();x.stroke();
+    /* shoulder pads: domes over each shoulder */for(const [S,O,near] of[[J.shL,sL,leftNear],[J.shR,sR,!leftNear]]){const c=fbV3(fbVl(S,O,.15),up,.02);const P2=fb11P(c);const r=.122*bw*P2[2];const dim=near?0:-.12;
+      const rg=x.createRadialGradient(P2[0]-r*.35,P2[1]-r*.45,r*.1,P2[0],P2[1],r*1.05);rg.addColorStop(0,fb11Shade(jer,dim+.3));rg.addColorStop(.55,fb11Shade(jer,dim+.02));rg.addColorStop(1,fb11Shade(jer,dim-.3));x.fillStyle=rg;x.beginPath();x.ellipse(P2[0],P2[1],r*1.05,r*.86,0,0,7);x.fill();
+      if(!lo&&kk>9){x.strokeStyle=trim;x.lineWidth=Math.max(1,kk*.03);x.beginPath();x.ellipse(P2[0],P2[1],r*.72,r*.55,0,Math.PI*1.1,Math.PI*1.9);x.stroke()}}
+    /* collar */if(!lo&&back<0){const nk=fb11P(fbV3(J.neck,up,-.06));x.fillStyle=fb11Shade(trim,-.05);x.beginPath();x.ellipse(nk[0],nk[1],kk*.1,kk*.055,0,0,7);x.fill()}
+    /* belt and towel */const b1=fb11P(hL),b2=fb11P(hR);x.strokeStyle=fb11Shade(pants,-.32);x.lineWidth=Math.max(1.2,kk*.055);x.beginPath();x.moveTo(b1[0],b1[1]);x.lineTo(b2[0],b2[1]);x.stroke();
+    if(LK.towel&&!lo&&back<.6){const t0=fbV3(fbVl(J.hipL,J.hipR,.35),f,.14);const t1=fb11P(t0),t2=fb11P(fbV3(t0,up,-.3));fb11Limb(x,t1,t2,.045,.055,'#f6f6f6',0)}};
+  /* ---- head: neck, helmet shell, stripe, decal, facemask, visor ---- */
+  const head=()=>{const H=J.head;const Hp=fb11P(H);const R=.2;const hr=Math.max(2.3,Hp[2]*R);fb11Limb(x,fb11P(fbV3(J.neck,up,-.04)),fb11P(fbV3(H,up,-.12)),.075,.07,fb11Shade(skin,-.08),0);
+    if(LK.neckroll&&!lo)fb11Limb(x,fb11P(fbV3(J.neck,f,-.08)),fb11P(fbV3(J.neck,f,-.1)),.12,.12,fb11Shade(jer,-.1),0);
+    const hx=Hp[0],hy=Hp[1];const hg=x.createRadialGradient(hx-hr*.38,hy-hr*.42,hr*.08,hx,hy,hr*1.08);const sc=shellC;hg.addColorStop(0,fb11Shade(sc,.55));hg.addColorStop(.25,fb11Shade(sc,.18));hg.addColorStop(.7,sc);hg.addColorStop(1,fb11Shade(sc,-.42));
+    x.fillStyle=hg;x.beginPath();x.ellipse(hx,hy,hr*1.02,hr,0,0,7);x.fill();if(lo)return;
+    /* center stripe over the crown */if(back>-.5){x.strokeStyle=stripe;x.lineWidth=Math.max(1,hr*.26);x.beginPath();const a=fb11P(fbV3s(H,1,up,R*.98,f,-.05)),b=fb11P(fbV3s(H,1,f,-R*.98,up,.05));x.moveTo(a[0],a[1]);x.quadraticCurveTo(hx+(a[0]-hx)*.2+(b[0]-hx)*.8,hy-hr*.9,b[0],b[1]);x.stroke()}
+    /* decal on the side */if(Math.abs(side)>.35){const dc=fb11P(fbV3(H,s,side>0?-R*.96:R*.96));x.fillStyle=trim===sc?jer:trim;x.beginPath();x.ellipse(dc[0],dc[1],hr*.32,hr*.28,0,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=Math.max(.6,hr*.06);x.stroke();
+      const eh=fb11P(fbV3s(H,1,s,side>0?-R*.95:R*.95,f,.05,up,-.05));x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.arc(eh[0],eh[1],hr*.08,0,7);x.fill()}
+    /* shine */x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(hx-hr*.36,hy-hr*.5,hr*.24,hr*.12,-.6,0,7);x.fill();
+    /* face, facemask and visor when the face is toward the camera */if(back<.25){const fc=fbV3(H,f,R*.92);const face=fb11P(fbV3(fc,up,-.04));
+      if(back<-.2){x.fillStyle=fb11Shade(skin,-.15);x.beginPath();x.ellipse(face[0],face[1]+hr*.08,hr*.52,hr*.5,0,0,7);x.fill();if(kk>14){x.fillStyle='rgba(15,10,8,.85)';for(const sg of[-1,1]){const e=fb11P(fbV3s(fc,1,s,sg*.05,up,.02));x.beginPath();x.arc(e[0],e[1],Math.max(.7,hr*.07),0,7);x.fill()}}
+        if(LK.visor){const v1=fb11P(fbV3s(fc,1,s,.1,up,.045)),v2=fb11P(fbV3s(fc,1,s,-.1,up,.045));x.strokeStyle=LK.visor;x.lineWidth=Math.max(1.5,hr*.34);x.lineCap='butt';x.beginPath();x.moveTo(v1[0],v1[1]);x.lineTo(v2[0],v2[1]);x.stroke();x.lineCap='round'}}
+      /* the facemask cage, in 3D in front of the face */const mc=LK.maskC||'#d3d7df';x.strokeStyle=mc;x.lineWidth=Math.max(1,hr*.12);const bar=(z,wid)=>{const a=fb11P(fbV3s(fc,1,f,.06,up,z,s,wid)),m=fb11P(fbV3s(fc,1,f,.1,up,z)),b=fb11P(fbV3s(fc,1,f,.06,up,z,s,-wid));x.beginPath();x.moveTo(a[0],a[1]);x.quadraticCurveTo(m[0],m[1],b[0],b[1]);x.stroke()};
+      bar(-.03,.15);bar(-.1,.13);if(LK.mask!=='twobar')bar(-.16,.1);const v=(w2)=>{const a=fb11P(fbV3s(fc,1,f,.09,up,.0,s,w2)),b=fb11P(fbV3s(fc,1,f,.1,up,-.17,s,w2*.7));x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()};v(0);if(LK.mask==='cage'||LK.mask==='oline'){v(.06);v(-.06)}
+      /* chin strap */const c1=fb11P(fbV3s(fc,1,up,-.17,f,.02)),c2=fb11P(fbV3s(H,1,s,.16,up,-.12)),c3=fb11P(fbV3s(H,1,s,-.16,up,-.12));x.strokeStyle='#f4f4f4';x.lineWidth=Math.max(.7,hr*.07);x.beginPath();x.moveTo(c2[0],c2[1]);x.lineTo(c1[0],c1[1]);x.lineTo(c3[0],c3[1]);x.stroke()}};
+  /* paint order: far side first, near side last */
+  const farL=hipNearL?-1:1,nearL=-farL,farA=leftNear?-1:1,nearA=-farA;
+  leg(farL,1);leg(nearL,0);
+  /* an arm reaching up and forward can pass in front of the chest; otherwise the far arm goes behind it */
+  const cz=(pr.shL[3]+pr.shR[3]+pr.pel[3])/3;const behind=sg=>{const e=sg>0?pr.le:pr.re,h=sg>0?pr.lh:pr.rh;return (e[3]+h[3])/2>cz+.04};
+  const bA=[farA,nearA].filter(behind),fA=[farA,nearA].filter(a=>!behind(a));for(const a of bA)arm(a,a===farA);
+  /* facing away, the head is behind the shoulders' top edge but in front of arms that reach forward */
+  if(back>.35){head();torso();for(const a of fA)arm(a,a===farA)}else{torso();for(const a of fA)arm(a,a===farA);head()}};
+/* ---------- poses: wrap-up tackles, catches you can feel, real celebrations ---------- */
+const FB11_CELE=['spike','flex','sky','dance','salute','leap','bow','helmet'];
+function fb11CeleKind(g,o){if(o._ck)return o._ck;let k=null;const L=o._lk;if(L&&L.pose){k={flex:'flex',point:'sky',ready:'leap',helmet:'helmet',idle:'spike'}[L.pose]}if(!k)k=FB11_CELE[strHash(String((o.p&&o.p.id)||o.p.n||'x')+(g.score?g.score.me+g.score.op:0))%FB11_CELE.length];o._ck=k;return k}
+/* a clean standing skeleton to build celebrations on */
+function fb11Stand(o,t,k){const a=o._vf;const f=[Math.cos(a),Math.sin(a),0],s=[-f[1],f[0],0];const R=[o.x,o.y,0];const J={f,s};const pelZ=1.0;J.pel=fbV3s(R,1,FBZ,pelZ);J.neck=fbV3(J.pel,FBZ,.64);J.head=fbV3(J.neck,FBZ,.24);const sb=fbV3(J.neck,FBZ,-.07);
+  J.shL=fbV3(sb,s,.27);J.shR=fbV3(sb,s,-.27);J.hipL=fbV3(J.pel,s,.13);J.hipR=fbV3(J.pel,s,-.13);const leg=(sg,ft)=>{const hp=sg>0?J.hipL:J.hipR;const [kn,f2]=fbIK(hp,ft,.5,.49,fbV3s(f,1,FBZ,.25));return[kn,f2]};
+  [J.lk,J.lf]=leg(1,fbV3s(R,1,s,.17,FBZ,.06));[J.rk,J.rf]=leg(-1,fbV3s(R,1,s,-.17,FBZ,.06));const armTo=(sg,tg,bend)=>{const S=sg>0?J.shL:J.shR;const [el,hd]=fbIK(S,tg,.33,.32,bend);return[el,hd]};J._arm=armTo;J._leg=leg;J._R=R;return J}
+function fb11Cele(g,o,t){const k=fb11CeleKind(g,o);const J=fb11Stand(o,t);const f=J.f,s=J.s,R=J._R;const w=Math.sin(t*8),w2=Math.sin(t*4);const lift=(v)=>{for(const key of['pel','neck','head','shL','shR','hipL','hipR','lk','lf','rk','rf'])J[key]=fbV3(J[key],FBZ,v)};
+  const setArms=(L,Rr,bl,br)=>{[J.le,J.lh]=J._arm(1,L,bl||fbV3s(f,-.3,FBZ,-1,s,1));[J.re,J.rh]=J._arm(-1,Rr,br||fbV3s(f,-.3,FBZ,-1,s,-1))};
+  if(k==='flex'){/* both arms up and bent, biceps out */const p=Math.min(1,t*3);setArms(fbV3s(J.shL,1,s,.42*p,FBZ,.22*p,f,.05),fbV3s(J.shR,1,s,-.42*p,FBZ,.22*p,f,.05),fbV3s(FBZ,-1,s,.4),fbV3s(FBZ,-1,s,-.4));J.pel=fbV3(J.pel,FBZ,-.06*p)}
+  else if(k==='sky'){/* one finger to the sky, the other hand on the chest */setArms(fbV3s(J.shL,1,FBZ,.62,s,.08,f,.06),fbV3s(J.neck,1,f,.2,FBZ,-.22,s,.02));J.head=fbV3s(J.head,1,f,-.05,FBZ,.02)}
+  else if(k==='spike'){/* wind up, slam the ball down, then arms wide */const ph=t%2.2;if(ph<.35){setArms(fbV3s(J.shR,1,FBZ,.2,s,.05),fbV3s(J.shR,1,FBZ,.55,f,-.15))}else if(ph<.6){const u=(ph-.35)/.25;setArms(fbV3s(J.shL,1,s,.3,FBZ,-.3),fbV3s(J.shR,1,f,.4,FBZ,.3-u*1.0,s,-.05))}else setArms(fbV3s(J.shL,1,s,.55,FBZ,.12),fbV3s(J.shR,1,s,-.55,FBZ,.12))}
+  else if(k==='dance'){/* hips sway, arms swing across */const sw=w*.12;for(const key of['pel','hipL','hipR'])J[key]=fbV3(J[key],s,sw);J.neck=fbV3(J.neck,s,sw*.4);J.head=fbV3(J.head,s,sw*.3);J.shL=fbV3(J.shL,s,sw*.4);J.shR=fbV3(J.shR,s,sw*.4);
+    setArms(fbV3s(J.shL,1,f,.3,s,-.1+w*.25,FBZ,-.1),fbV3s(J.shR,1,f,.3,s,.1+w*.25,FBZ,-.1));lift(Math.abs(w2)*.05)}
+  else if(k==='salute'){setArms(fbV3s(J.shL,1,s,-.05,FBZ,-.48,f,.05),fbV3s(J.head,1,s,-.12,f,.12,FBZ,.05),null,fbV3s(s,-1,FBZ,-.3));J.pel=fbV3(J.pel,FBZ,0)}
+  else if(k==='leap'){/* jump with both fists high, again and again */const ph=(t*1.6)%1;const hgt=Math.max(0,Math.sin(ph*Math.PI))*.55;lift(hgt);const kneeUp=hgt>.1?.2:0;[J.lk,J.lf]=J._leg(1,fbV3s(R,1,s,.16,FBZ,.12+hgt-kneeUp*.4,f,.05));[J.rk,J.rf]=J._leg(-1,fbV3s(R,1,s,-.16,FBZ,.12+hgt-kneeUp*.4,f,-.05));setArms(fbV3s(J.shL,1,FBZ,.62,s,.12),fbV3s(J.shR,1,FBZ,.62,s,-.12))}
+  else if(k==='bow'){/* a slow bow to the crowd */const p=(Math.sin(t*2.4)+1)/2;const lean=.55*p;const td=[f[0]*Math.sin(lean),f[1]*Math.sin(lean),Math.cos(lean)];J.neck=fbV3(J.pel,td,.64);J.head=fbV3(J.neck,td,.24);const sb=fbV3(J.neck,td,-.07);J.shL=fbV3(sb,s,.27);J.shR=fbV3(sb,s,-.27);
+    setArms(fbV3s(J.neck,1,f,.3,FBZ,-.35,s,.04),fbV3s(J.shR,1,s,-.55,FBZ,-.15,f,-.1))}
+  else{/* helmet: holds the helmet high in one hand, the other fist pumping */setArms(fbV3s(J.shL,1,f,.2,FBZ,-.1+Math.max(0,w)*.4,s,.08),fbV3s(J.shR,1,FBZ,.6,s,-.15,f,.08))}
+  /* if the arms were never set, hang them at the sides */if(!J.le)setArms(fbV3s(J.shL,1,FBZ,-.6,s,.05),fbV3s(J.shR,1,FBZ,-.6,s,-.05));
+  delete J._arm;delete J._leg;delete J._R;return J}
+{const _p=fbPose;fbPose=function(g,o,dt){let J=_p.apply(this,arguments);try{J=fb11PoseFx(g,o,J,dt||0)||J;o._J=J}catch(e){}return J}}
+function fb11PoseFx(g,o,J,dt){const b=g.ball;const now=FB6.t;
+  /* celebrations */if(o.cel&&g.cele&&g.cele.who===o){o._ct=(o._ct||0)+dt;return fb11Cele(g,o,o._ct)}else o._ct=0;
+  /* wrap-up: the tackler's arms lock around the runner's waist and they go down together */
+  if(o._wrap&&o._wrap.c&&o._wrap.c._J){const W=o._wrap;W.t+=dt;const c=W.c,CJ=c._J;if(W.t<1.6){for(const sg of[1,-1]){const S=sg>0?J.shL:J.shR;const tg=fbV3s(CJ.pel,1,CJ.s,sg*.17,FBZ,.12);const [el,hd]=fbIK(S,tg,.33,.32,fbV3s(FBZ,-.6,J.s,sg));if(sg>0){J.le=el;J.lh=hd}else{J.re=el;J.rh=hd}}}else o._wrap=null}
+  /* the runner being tackled: the free arm flails out */if(o._tkd>0){o._tkd-=dt;const S=J.shL;const tg=fbV3s(S,1,J.s,.45,FBZ,.25*Math.sin(o._tkd*18),J.f,-.1);const [el,hd]=fbIK(S,tg,.33,.32,fbV3s(FBZ,-1,J.s,1));J.le=el;J.lh=hd}
+  /* catches: go up for high balls, both hands make a window, then pull it in */
+  if(b&&b.st==='air'&&!b.pitch&&(b.tgt===o||Math.hypot((b.lx||0)-o.x,(b.ly||0)-o.y)<2.4)&&!o.down){const rem=Math.max(0,b.T-b.t);const lz=b.lz||1.4;
+    if(rem<.42&&lz>2.05){const w=1-rem/.42;const hgt=Math.min(.75,(lz-1.95)*.9)*Math.sin(Math.min(1,w*1.1)*Math.PI*.5);for(const k in J){if(k==='f'||k==='s')continue;J[k]=fbV3(J[k],FBZ,hgt)}
+      /* knees tuck under while in the air */for(const [kn,ft] of[['lk','lf'],['rk','rf']]){J[kn]=fbV3s(J[kn],1,J.f,.12*w,FBZ,.1*w);J[ft]=fbV3s(J[ft],1,J.f,-.08*w,FBZ,.16*w)}}}
+  if(g.carrier===o&&g.catchT!=null&&!g.replay){const e=g.t-g.catchT;if(e>=0&&e<.3){/* absorb: a little dip at the knees as the ball arrives */const d=Math.sin(e/.3*Math.PI)*.07;for(const k of['pel','neck','head','shL','shR','hipL','hipR','le','re','lh','rh'])J[k]=fbV3(J[k],FBZ,-d)}
+    if(FB11.lastCatch!==g.catchT){FB11.lastCatch=g.catchT;const hp=J.rh||J.pel;FB11.fx.push({k:'catch',x:hp[0],y:hp[1],z:hp[2],t:0})}}
+  return J}
+/* tackles: always a wrap-up when there's a tackler, both bodies go the same way, with a burst of turf */
+{const _d=fbDown;fbDown=function(g,c,why,oob,d,kind){const live=g.phase==='live';const cv=c?[c.vx,c.vy]:[0,0];const r=_d.apply(this,arguments);try{if(live&&g.phase==='dead'&&c&&d&&!oob){const a=Math.atan2(c.y-d.y,c.x-d.x);
+    d._wrap={c,t:0};d.down2=1;d._fd=c._fd!=null?c._fd:a;d.dn2t=Math.max(d.dn2t||0,1.4);c._tkd=.6;
+    /* pull the tackler right up against the runner so the arms meet */const dist=Math.hypot(c.x-d.x,c.y-d.y);if(dist>.62){d.x=c.x-Math.cos(a)*.62;d.y=c.y-Math.sin(a)*.62}d._vf=a;
+    const sp=Math.hypot(cv[0],cv[1]);FB11.fx.push({k:'turf',x:c.x,y:c.y,z:.1,t:0,n:sp>6||kind==='sack'?26:16,a})}}catch(e){}return r}}
+/* celebration: no more spinning in circles */
+{const _c=fbCeleStep;fbCeleStep=function(g,dt){const w=g.cele&&g.cele.who;const f0=w?w.face:0;_c.apply(this,arguments);if(w){w.face=f0;w.vx=w.vy=0}}}
+/* ---------- effects drawn with the players: turf bursts on tackles, a flash when the ball is caught ---------- */
+{const _o=f4OverPlayers;f4OverPlayers=function(x,g){_o.apply(this,arguments);try{fb11Fx(x,g)}catch(e){}}}
+function fb11Fx(x,g){const dt=FB6.dt||.016;const A=FB11.fx;for(const e of A){e.t+=dt;const p=fbProj(e.x,e.y,e.z);if(p[3]<.8)continue;
+  if(e.k==='turf'){if(!e.parts){e.parts=Array.from({length:e.n},(_,i)=>({a:(e.a||0)+Math.PI+(Math.random()-.5)*2.4,v:2+Math.random()*3.5,vz:1.5+Math.random()*2.5,s:.018+Math.random()*.028,c:Math.random()<.6?'#3f7a35':'#6b4f2a'}))}
+    for(const q of e.parts){const T=e.t;const px=e.x+Math.cos(q.a)*q.v*T,py=e.y+Math.sin(q.a)*q.v*T,pz=Math.max(0,q.vz*T-4.9*T*T);const P=fbProj(px,py,pz);x.globalAlpha=Math.max(0,1-T/.8);x.fillStyle=q.c;x.beginPath();x.arc(P[0],P[1],Math.max(1,q.s*P[2]),0,7);x.fill()}
+    const ring=Math.min(1,e.t/.35);x.globalAlpha=Math.max(0,.5-e.t);x.strokeStyle='#ffffff';x.lineWidth=Math.max(1,p[2]*.04);x.beginPath();x.ellipse(p[0],p[1],p[2]*(.3+ring*.9),p[2]*(.1+ring*.3),0,0,7);x.stroke();x.globalAlpha=1}
+  else if(e.k==='catch'){const k=e.t/.45;x.globalAlpha=Math.max(0,1-k);x.strokeStyle='#ffd84a';x.lineWidth=Math.max(1.5,p[2]*.05*(1-k));x.beginPath();x.arc(p[0],p[1],p[2]*(.12+k*.5),0,7);x.stroke();
+    for(let i=0;i<6;i++){const a=i/6*Math.PI*2;x.beginPath();x.moveTo(p[0]+Math.cos(a)*p[2]*(.2+k*.4),p[1]+Math.sin(a)*p[2]*(.2+k*.4));x.lineTo(p[0]+Math.cos(a)*p[2]*(.3+k*.6),p[1]+Math.sin(a)*p[2]*(.3+k*.6));x.stroke()}x.globalAlpha=1}}
+  FB11.fx=A.filter(e=>e.t<(e.k==='turf'?.9:.5))}
+
+/* ===== Football: owner tools (owners only, never shown to players) ===== */
+const FBOW={pan:0,inv:0,speed:0,freeze:0,slow:0,zoom:1,auto:0,shut:0,snap:null};
+function fbOwn(){try{return typeof lkOwner==='function'&&lkOwner()}catch(e){return false}}
+/* ---------- the franchise hub: an Owner tab ---------- */
+{const _h=fbHub;fbHub=function(tab){if(tab==='own'&&!fbOwn())tab='team';const r=_h.apply(this,arguments);try{if(!fbOwn())return r;const nav=$('.fbv .fbnav');if(nav&&!nav.querySelector('[data-fbt="own"]')){nav.insertAdjacentHTML('beforeend',`<button data-fbt="own" class="fbowntab ${FBH.tab==='own'?'on':''}">${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',14)} Owner</button>`);nav.querySelector('[data-fbt="own"]').onclick=()=>fbHub('own')}
+  if(FBH.tab==='own'){const box=nav&&nav.nextElementSibling;if(box){box.innerHTML=fbOwnHTML(FBS());fbOwnBind(FBS())}}}catch(e){console.error(e)}return r}}
+function fbOwnHTML(F){const card=(t,body,cls)=>`<div class="fbo-c ${cls||''}"><span class="label">${t}</span>${body}</div>`;const nx=F.sched[F.week];const T=nx?F.lg[nx.opp]:null;const mp=F.roster.find(p=>p.mp);const ov=fbTeamOv(F);
+  const btn=(k,l,cls)=>`<button class="fbo-b ${cls||''}" data-fo="${k}">${l}</button>`;const pm=(k,l,v)=>`<div class="fbo-pm"><small>${l}</small><b>${v}</b><span><button data-fpm="${k}" data-d="-1" aria-label="Less ${l}">−</button><button data-fpm="${k}" data-d="1" aria-label="More ${l}">+</button></span></div>`;
+  return`<div class="fbo-hd"><span class="fbo-tag">${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',13)} Owner panel</span><small>Only owners see this. Changes save to your franchise right away.</small></div>
+  <div class="fbo-g">
+   ${card('Season '+F.yr+' · '+(F.po?'playoffs':F.phase==='offseason'?'offseason':'week '+Math.min(F.week+1,F.sched.length)+' of '+F.sched.length),`<div class="fbo-bs">${nx&&!F.po?btn('win',icon('M5 12l5 5L20 7',14)+' Win next 35–10','go')+btn('loss','Lose next 10–24')+btn('sim','Sim next week'):''}${btn('simall',icon('M13 2L3 14h8l-1 8 10-12h-8z',14)+' Sim to season end')}${btn('po','Jump to playoffs')}${btn('champ','🏆 Win the Bowl','go')}${btn('restart','Restart season','warn')}${btn('nextyr','Start next year')}</div>`,'wide')}
+   ${card('Record and history',`<div class="fbo-pms">${pm('w','Wins',F.me.w)}${pm('l','Losses',F.me.l)}${pm('pf','Points for',F.me.pf)}${pm('pa','Points against',F.me.pa)}${pm('titles','Titles',F.titles)}${pm('yr','Year',F.yr)}</div>`)}
+   ${card('Front office',`<div class="fbo-pms">${pm('cc','Coaching credits',F.cc)}${['train','rehab','stad','scout'].map(k=>pm('fac.'+k,{train:'Training',rehab:'Rehab',stad:'Stadium',scout:'Scouting'}[k],F.fac[k])).join('')}</div>
+     <label class="fbo-sl"><span>Fans</span><input type="range" min="0" max="100" value="${F.fans}" data-fsl="fans"><b>${F.fans}</b></label><label class="fbo-sl"><span>Owner mood</span><input type="range" min="0" max="100" value="${F.owner}" data-fsl="owner"><b>${F.owner}</b></label>`)}
+   ${card('Team look',`<div class="fbo-look"><label>Primary <input type="color" value="${F.team.c1}" data-fcol="c1"></label><label>Secondary <input type="color" value="${F.team.c2}" data-fcol="c2"></label><label>Name <input type="text" maxlength="16" value="${esc(F.team.name)}" data-ftx="name"></label><label>Short name <input type="text" maxlength="4" value="${esc(F.team.abbr)}" data-ftx="abbr"></label><span class="fbo-sw" style="--a:${F.team.c1};--b:${F.team.c2}"><b>${esc(F.team.abbr)}</b></span></div>`)}
+   ${card('Roster',`<p class="fbo-note">Team now: offense ${ov.off.toFixed(1)}★ · defense ${ov.def.toFixed(1)}★</p><div class="fbo-bs">${btn('max','All players 5★','go')}${btn('pot','Max everyone\'s potential')}${btn('young','Make everyone 24')}${btn('heal','Heal every injury')}${btn('cc50','+50 coaching credits')}${F._rbak?btn('undo','Undo roster changes','warn'):''}</div>
+     <div class="fbo-ros">${F.roster.slice().sort((a,b)=>'QBRBWRTEOLDLLBDBK'.indexOf(a.pos)-'QBRBWRTEOLDLLBDBK'.indexOf(b.pos)).map(p=>`<label class="${p.mp?'me':''}"><em>${p.pos}</em><span>${esc(p.n)}${p.mp?' · you':''}</span><input type="range" min="1" max="5" step=".1" value="${p.st}" data-fst="${p.id}" aria-label="${esc(p.n)} rating"><b>${(+p.st).toFixed(1)}</b></label>`).join('')}</div>`,'wide')}
+   ${card('League',`<label class="fbo-sl"><span>Other teams' strength</span><input type="range" min="1" max="5" step=".1" value="${(F.lg.reduce((a,t)=>a+t.o,0)/F.lg.length).toFixed(1)}" data-flg="str"><b>${(F.lg.reduce((a,t)=>a+t.o,0)/F.lg.length).toFixed(1)}</b></label>
+     <div class="fbo-tbl">${F.lg.map((t,i)=>`<div><span style="--c:${t.c1}"><i></i>${esc(t.abbr)}</span><em>${t.w}–${t.l}</em><button data-flw="${i}" data-d="-1" aria-label="Take a win from ${esc(t.name)}">−W</button><button data-flw="${i}" data-d="1" aria-label="Give a win to ${esc(t.name)}">+W</button></div>`).join('')}</div>`,'w2')}
+   ${card('Test game',`<p class="fbo-note">Play any team. Nothing counts: record, stats, credits and injuries all stay as they are.</p><div class="fbo-tg"><select data-fto aria-label="Opponent">${F.lg.map((t,i)=>`<option value="${i}" ${T&&t===T?'selected':''}>${esc(t.city)} ${esc(t.name)}</option>`).join('')}</select>${btn('test',icon('M5 3l14 9-14 9z',14)+' Play test game','go')}</div>`)}
+  </div>`}
+function fbOwnBind(F){const re=()=>{saveP();fbHub('own')};
+  const playNext=(a,b)=>{const nx=F.sched[F.week];if(!nx)return;const t=F.lg[nx.opp];const won=a>b;nx.res={w:won?1:0,me:a,op:b};F.me.pf+=a;F.me.pa+=b;if(won){F.me.w++;t.l++}else{F.me.l++;t.w++}t.pf+=b;t.pa+=a;try{fbSimOthers(F,nx.opp)}catch(e){}F.week++;toastLite(`Recorded ${a}–${b}`)};
+  $$('[data-fo]').forEach(b=>b.onclick=()=>{const k=b.dataset.fo;
+    if(k==='win')playNext(35,10);else if(k==='loss')playNext(10,24);else if(k==='sim'){try{fbSimWeek()}catch(e){}return setTimeout(()=>fbHub('own'),50)}
+    else if(k==='simall'){let n=0;while(F.week<F.sched.length&&n<30){try{fbSimWeek()}catch(e){break}n++}toastLite(`Simulated ${n} weeks`);return setTimeout(()=>fbHub('own'),50)}
+    else if(k==='po'){while(F.week<F.sched.length)playNext(28,14);try{fbPoStart()}catch(e){}return setTimeout(()=>fbHub('own'),50)}
+    else if(k==='champ'){while(F.week<F.sched.length)playNext(28,14);F.po=F.po||{};F.po.done=1;F.po.champ='me';F.titles++;toastLite('Hall Pass Bowl champions')}
+    else if(k==='restart'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to restart';return}try{fbNewSeason(F)}catch(e){}F.week=0;F.me={w:0,l:0,pf:0,pa:0};F.po=null;F.phase='season';toastLite('Season restarted')}
+    else if(k==='nextyr'){F.po=F.po||{done:1};F.po.done=1;F.phase='offseason';saveP();return fbHub('team')}
+    else if(['max','pot','young','heal'].includes(k)){if(!F._rbak)F._rbak=F.roster.map(p=>({id:p.id,st:p.st,pot:p.pot,age:p.age,inj:p.inj}));F.roster.forEach(p=>{if(k==='max'){p.st=5;p.pot=Math.max(p.pot,5)}if(k==='pot')p.pot=5;if(k==='young')p.age=24;if(k==='heal')p.inj=0})}
+    else if(k==='undo'){F._rbak.forEach(s=>{const p=F.roster.find(x=>x.id===s.id);if(p)Object.assign(p,s)});delete F._rbak}
+    else if(k==='cc50')F.cc+=50;
+    else if(k==='test'){const i=+$('[data-fto]').value;fbOwnTest(i);return}
+    try{sfx('ui')}catch(e){}re()});
+  $$('[data-fpm]').forEach(b=>b.onclick=()=>{const k=b.dataset.fpm,d=+b.dataset.d;if(k.startsWith('fac.')){const f=k.slice(4);F.fac[f]=fbClamp((F.fac[f]||0)+d,0,5)}else if(k==='titles')F.titles=Math.max(0,F.titles+d);else if(k==='yr')F.yr=Math.max(1,F.yr+d);else if(k==='cc')F.cc=Math.max(0,F.cc+d*5);else F.me[k]=Math.max(0,F.me[k]+(k==='pf'||k==='pa'?d*7:d));re()});
+  $$('[data-fsl]').forEach(r=>{r.oninput=()=>{r.nextElementSibling.textContent=r.value};r.onchange=()=>{F[r.dataset.fsl]=+r.value;re()}});
+  $$('[data-fst]').forEach(r=>{r.oninput=()=>{r.nextElementSibling.textContent=(+r.value).toFixed(1)};r.onchange=()=>{const p=F.roster.find(x=>x.id===r.dataset.fst);if(p){p.st=+r.value;p.pot=Math.max(p.pot,p.st)}re()}});
+  $$('[data-fcol]').forEach(i=>i.onchange=()=>{F.team[i.dataset.fcol]=i.value;re()});$$('[data-ftx]').forEach(i=>i.onchange=()=>{const v=i.value.trim();if(!v)return;F.team[i.dataset.ftx]=i.dataset.ftx==='abbr'?v.toUpperCase().slice(0,4):v.slice(0,16);re()});
+  $$('[data-flg]').forEach(r=>{r.oninput=()=>{r.nextElementSibling.textContent=(+r.value).toFixed(1)};r.onchange=()=>{const avg=F.lg.reduce((a,t)=>a+t.o,0)/F.lg.length;const k=+r.value/avg;F.lg.forEach(t=>{t.o=fbClamp(t.o*k,1,5);for(const q in t.d)t.d[q]=fbClamp(t.d[q]*k,1,5)});re()}});
+  $$('[data-flw]').forEach(b=>b.onclick=()=>{const t=F.lg[+b.dataset.flw];const d=+b.dataset.d;if(d<0&&t.w<1)return;t.w+=d;re()})}
+/* a test game: snapshot the franchise, play, then put everything back */
+function fbOwnTest(i){const F=FBS();FBOW.snap=JSON.stringify(P.fb);const opp=F.lg[i];const g=fbNewGame(opp,{home:true,week:F.week});g.oppT=opp;g.ownTest=1;fbGameScreen(g);toastLite('Test game: nothing will count')}
+{const _e=fbEndGame;fbEndGame=function(g){const t=g&&g.ownTest&&FBOW.snap;const r=_e.apply(this,arguments);if(t){try{P.fb=JSON.parse(FBOW.snap);saveP()}catch(e){}FBOW.snap=null;toastLite('Test game over: nothing was recorded')}return r}}
+/* ---------- in the game: an owner panel (button, or press O) ---------- */
+function fbOwnPanel(){const g=FG;if(!g||!fbOwn())return;let el=$('#fbOwnP');if(el){el.remove();FBOW.pan=0;return}FBOW.pan=1;el=document.createElement('div');el.id='fbOwnP';el.className='fbop';const wrap=$('#fbCanvas')&&$('#fbCanvas').parentElement;(wrap||document.body).appendChild(el);fbOwnPanelPaint()}
+function fbOwnPanelPaint(){const el=$('#fbOwnP');const g=FG;if(!el||!g)return;const on=k=>FBOW[k]?'on':'';const b=(k,l,c)=>`<button data-fq="${k}" class="${c||''}">${l}</button>`;
+  el.innerHTML=`<div class="fbop-h"><b>${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',13)} Owner</b><small>${g.ownTest?'Test game':'Live game'} · Q${g.q} ${fbClock(g.clock)} · ${g.score.me}–${g.score.op}</small><button data-fq="x" aria-label="Close owner panel">✕</button></div>
+   <div class="fbop-s"><span>Score</span>${b('me7','+7 you')}${b('me3','+3 you')}${b('op7','+7 them')}${b('sc0','Reset')}</div>
+   <div class="fbop-s"><span>Clock</span>${b('q-','Q −')}${b('q+','Q +')}${b('c60','+1:00')}${b('c10','0:10 left')}</div>
+   <div class="fbop-s"><span>Ball</span>${b('b-10','−10 yds')}${b('b10','+10 yds')}${b('rz','Red zone')}${b('fd','1st & 10')}</div>
+   <div class="fbop-s"><span>Powers</span>${b('inv','Can\'t be tackled',on('inv'))}${b('speed','Super speed',on('speed'))}${b('freeze','Freeze defense',on('freeze'))}${b('shut','They can\'t score',on('shut'))}${b('slow','Slow motion',on('slow'))}</div>
+   <div class="fbop-s"><span>Camera</span>${b('z-','Zoom out')}${b('z+','Zoom in')}${b('z0','Reset')}</div>
+   <div class="fbop-s"><span>Finish</span>${b('winnow','Win now','go')}${b('losenow','Lose now','warn')}</div>`;
+  el.querySelectorAll('[data-fq]').forEach(x=>x.onclick=e=>{e.stopPropagation();fbOwnAct(x.dataset.fq)})}
+function fbOwnAct(k){const g=FG;if(!g)return;const sc=g.score;
+  if(k==='x')return fbOwnPanel();if(k==='me7')sc.me+=7;else if(k==='me3')sc.me+=3;else if(k==='op7')sc.op+=7;else if(k==='sc0'){sc.me=0;sc.op=0}
+  else if(k==='q-')g.q=Math.max(1,g.q-1);else if(k==='q+')g.q=Math.min(4,g.q+1);else if(k==='c60')g.clock+=60;else if(k==='c10')g.clock=10;
+  else if(['b-10','b10','rz','fd'].includes(k)){if(g.phase!=='pre'&&g.phase!=='call'&&g.phase!=='choice'){toastLite('Between plays only');return}if(k==='b-10')g.spot=Math.max(1,g.spot-10);if(k==='b10')g.spot=Math.min(99,g.spot+10);if(k==='rz')g.spot=95;if(k==='fd'){g.down=1;g.togo=Math.min(10,100-g.spot)}try{if(g.phase==='pre'&&g.pl)fbSnapSetup(g,g.pl)}catch(e){}}
+  else if(['inv','speed','freeze','shut','slow'].includes(k)){FBOW[k]=FBOW[k]?0:1;if(k==='slow')g.slow=FBOW.slow?{k:.45,until:performance.now()+1e9}:null}
+  else if(k==='z+')FBOW.zoom=Math.min(2.6,FBOW.zoom*1.2);else if(k==='z-')FBOW.zoom=Math.max(.6,FBOW.zoom/1.2);else if(k==='z0')FBOW.zoom=1;
+  else if(k==='winnow'){sc.me=Math.max(sc.me,sc.op+7);fbOwnPanel();fbEndGame(g);return}else if(k==='losenow'){sc.op=Math.max(sc.op,sc.me+7);fbOwnPanel();fbEndGame(g);return}
+  if(k.startsWith('z'))try{fbFit()}catch(e){}try{fbBug(g)}catch(e){}try{sfx('ui')}catch(e){}fbOwnPanelPaint()}
+{const _f=fbFit;fbFit=function(){_f.apply(this,arguments);if(FBOW.zoom!==1&&FG)FBCAM.F*=FBOW.zoom}}
+/* the powers */
+{const _t=f4Tackle;f4Tackle=function(g,d,c,eng){if(FBOW.inv&&fbOwn()&&c&&c.team==='me'){d.tcd=g.t+.5;d.stun=.6;return false}return _t.apply(this,arguments)}}
+{const _t=fbTackleTry;fbTackleTry=function(g,d,c){if(FBOW.inv&&fbOwn()&&c&&c.team==='me')return;return _t.apply(this,arguments)}}
+{const _d=fbDraw;fbDraw=function(g){try{if(fbOwn()&&g&&g.phase==='live'){const dt=FB6.dt||.016;const c=g.carrier;
+  if(FBOW.speed&&c&&c.team==='me'){c.x+=(c.vx||0)*dt*.55;c.y+=(c.vy||0)*dt*.55}
+  if(FBOW.freeze)for(const o of g.on){if(o.team==='me')continue;if(o._fz==null)o._fz=[o.x,o.y];o.x=o._fz[0];o.y=o._fz[1];o.vx=o.vy=0}}
+  if(!FBOW.freeze&&g&&g.on)for(const o of g.on)o._fz=null;
+  if(FBOW.shut&&fbOwn()&&g&&g.score&&g._lastOp!=null&&g.score.op>g._lastOp)g.score.op=g._lastOp;if(g&&g.score)g._lastOp=g.score.op;
+  if(FBOW.pan&&g&&(!g._opT||performance.now()-g._opT>500)){g._opT=performance.now();const sm=$('#fbOwnP small');if(sm)sm.textContent=`${g.ownTest?'Test game':'Live game'} · Q${g.q} ${fbClock(g.clock)} · ${g.score.me}–${g.score.op}`}}catch(e){}return _d.apply(this,arguments)}}
+/* the button in the game's bar, and the O key */
+{const _s=fbGameScreen;fbGameScreen=function(g){const r=_s.apply(this,arguments);try{FBOW.pan=0;if(fbOwn()&&!g.online){const bar=$('.fb3bar');if(bar&&!$('#fbOwnBtn')){bar.insertAdjacentHTML('beforeend',`<button class="cbtn sm fbownbtn" id="fbOwnBtn">${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',13)} Owner</button>`);$('#fbOwnBtn').onclick=fbOwnPanel}}}catch(e){}return r}}
+addEventListener('keydown',e=>{if((e.key==='o'||e.key==='O')&&FG&&$('#fbCanvas')&&fbOwn()&&!FG.online&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();fbOwnPanel()}});
+
 /* ============ PLAYER CARDS, REBUILT ============
    Trading-card style: a tier frame (Starter silver, All-Star gold, Legend holo foil, Icon prismatic),
    era art with court lines and a jersey-number watermark, a nameplate, real stat tiles with bars,
@@ -26076,6 +26450,64 @@ openPack=function(free){if(free===true){if(!supPacksLeft()){toastLite('No free p
   w.querySelector('[data-px]').onclick=close;w.querySelector('[data-pa]').onclick=()=>{w.remove();openPack(free&&supPacksLeft()>0)};
   const e=w.querySelector('[data-pe]');if(e)e.onclick=()=>{equip(it.id);close()};
   const key=ev=>{if(!document.body.contains(w)){removeEventListener('keydown',key);return}if(ev.key==='Escape'){done?close():reveal()}else if(!done&&(ev.key===' '||ev.key==='Enter')){ev.preventDefault();reveal()}};addEventListener('keydown',key)};
+
+/* ===== Notifications 3: a notification center (bell, history, filters, settings) and smarter toasts ===== */
+const NC={key:'hp_nc',max:60,open:false,filter:'all',fns:new Map()};
+const NC_CAT={ok:'rewards',gift:'rewards',star:'rewards',quest:'rewards',msg:'social',update:'updates',news:'updates',event:'updates',maint:'updates',info:'updates',warn:'updates',bad:'updates'};
+const NC_COL={ok:'#3ddc84',gift:'#3ddc84',quest:'#3ddc84',star:'#b06bff',msg:'#b06bff',warn:'#ffb547',event:'#ffb547',bad:'#ff6b6b',maint:'#ff8a3d',update:'#7cc4ff',news:'#7cc4ff',info:'#7cc4ff'};
+function ncLoad(){try{const d=JSON.parse(localStorage.getItem(NC.key)||'{}');return{list:Array.isArray(d.list)?d.list:[],seen:+d.seen||0,dnd:!!d.dnd,snd:d.snd!==false,pos:d.pos||'auto'}}catch(e){return{list:[],seen:0,dnd:false,snd:true,pos:'auto'}}}
+function ncSave(){try{localStorage.setItem(NC.key,JSON.stringify({list:NC.d.list.slice(0,NC.max),seen:NC.d.seen,dnd:NC.d.dnd,snd:NC.d.snd,pos:NC.d.pos}))}catch(e){}}
+NC.d=ncLoad();
+const ncUnread=()=>NC.d.list.filter(n=>n.at>NC.d.seen).length;
+function ncAdd(t,s,kind,ic,fn){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);const L=NC.d.list;
+  /* the same thing again within a few minutes: bump it instead of adding a copy */const ex=L.find(n=>n.t===t&&n.s===(s||'')&&Date.now()-n.at<5*60e3);if(ex){ex.n=(ex.n||1)+1;ex.at=Date.now();if(fn)NC.fns.set(ex.id,fn);L.sort((a,b)=>b.at-a.at)}
+  else{L.unshift({id,t:String(t),s:String(s||''),k:kind||'info',ic:ic||null,at:Date.now(),n:1});if(fn)NC.fns.set(id,fn)}
+  NC.d.list=L.slice(0,NC.max);ncSave();ncBadge();if(NC.open)ncPaint()}
+/* every real notification is kept in the center; quick confirmations (the small one-line toasts) are not */
+{const _t=toast;toast=function(t,s,ic,o){o=o||{};const lite=o.lite===true;let kind=null;if(!lite){try{kind=o.kind||nfKind(t,s,ic)}catch(e){kind='info'}ncAdd(t,s,kind,ic,o.click||null)}
+  if(!lite&&NC.d.dnd&&!o.force){return null}
+  if(!lite&&!NC.d.snd)o=Object.assign({},o,{sfx:null});const el=_t.call(this,t,s,ic,o);
+  try{if(el&&!lite&&!el.querySelector('.nctime')){const tm=document.createElement('time');tm.className='nctime';tm.textContent='now';const nft=el.querySelector('.nft b');if(nft)nft.after(tm);
+    if(o.click&&!el.querySelector('.ncact')){const b=document.createElement('button');b.className='ncact';b.textContent=o.actLabel||'Open';b.onclick=e=>{e.stopPropagation();try{el._close&&el._close()}catch(_){}o.click()};const nf=el.querySelector('.nft');if(nf)nf.appendChild(b)}}
+    ncDeck()}catch(e){}return el}}
+/* live pop-up cards (news, events, messages) also land in the center */
+{const _p=popShow;popShow=function(p){try{if(p&&p.id&&!NC.d.list.some(n=>n.pid===p.id)){const k=p.k==='msg'?'msg':p.k==='event'?'event':p.k==='maint'?'maint':p.k==='update'?'update':'news';ncAdd(p.title||p.t||'News',p.body||p.b||p.sub||'',k,null,null);NC.d.list[0].pid=p.id;ncSave()}}catch(e){}return _p.apply(this,arguments)}}
+/* toasts stack like a deck when several arrive at once, and fan out on hover */
+function ncDeck(){const T=$('#toasts');if(!T)return;const live=[...T.children].filter(e=>!e._gone&&e.classList.contains('toast')&&!e.classList.contains('k-lite'));T.classList.toggle('ncdeck',live.length>2);live.forEach((e,i)=>{e.style.setProperty('--di',String(live.length-1-i))});
+  let more=T.querySelector('.ncmore');const hidden=Math.max(0,live.length-3);if(hidden&&!more){more=document.createElement('button');more.className='ncmore';more.onclick=()=>ncOpen();T.prepend(more)}if(more){if(!hidden)more.remove();else more.textContent=`+${hidden} more · see all`}}
+new MutationObserver(()=>{try{ncDeck()}catch(e){}}).observe(document.getElementById('toasts')||document.body,{childList:true});
+function ncPosApply(){const T=$('#toasts');if(!T)return;T.dataset.pos=NC.d.pos||'auto'}
+/* ---------- the bell ---------- */
+function ncBadge(){const b=$('#ncBell');if(!b)return;const n=ncUnread();const c=b.querySelector('.ncbadge');c.textContent=n>9?'9+':String(n);c.hidden=!n;b.classList.toggle('has',!!n);b.setAttribute('aria-label',n?`Notifications, ${n} new`:'Notifications')}
+function ncBellPaint(){const tools=$('.navtools');if(!tools)return;if(!$('#ncBell')){const b=document.createElement('button');b.id='ncBell';b.className='nb ncbell';b.innerHTML=`${icon('M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0',18)}<span class="ncbadge" hidden>0</span>`;b.onclick=e=>{e.stopPropagation();NC.open?ncClose():ncOpen()};const sup=$('#supNav');if(sup)sup.after(b);else tools.insertBefore(b,tools.firstChild)}ncBadge()}
+{const _r=refreshNav;refreshNav=function(){const r=_r.apply(this,arguments);try{ncBellPaint()}catch(e){}return r}}
+setTimeout(()=>{try{ncBellPaint();ncPosApply()}catch(e){}},80);
+/* ---------- the center ---------- */
+function ncAgo(at){const s=(Date.now()-at)/1000;if(s<45)return'now';if(s<3600)return Math.round(s/60)+'m';if(s<86400)return Math.round(s/3600)+'h';return Math.round(s/86400)+'d'}
+function ncDay(at){const d=new Date(at),n=new Date();const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===n.toDateString())return'Today';if(d.toDateString()===y.toDateString())return'Yesterday';return'Earlier'}
+function ncOpen(){NC.open=true;let p=$('#ncPanel');if(!p){p=document.createElement('div');p.id='ncPanel';p.className='ncp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Notifications');document.body.appendChild(p);
+    p.addEventListener('click',e=>e.stopPropagation())}ncPaint();requestAnimationFrame(()=>p.classList.add('on'));setTimeout(()=>{NC.d.seen=Date.now();ncSave();ncBadge()},1200);try{sfx('click')}catch(e){}}
+function ncClose(){NC.open=false;const p=$('#ncPanel');if(p){p.classList.remove('on');setTimeout(()=>{if(!NC.open)p.remove()},260)}}
+document.addEventListener('click',e=>{if(NC.open&&!e.target.closest('#ncPanel,#ncBell'))ncClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&NC.open)ncClose()});
+function ncPaint(){const p=$('#ncPanel');if(!p)return;const F=NC.filter;const L=NC.d.list.filter(n=>F==='all'||NC_CAT[n.k]===F);const seen=NC.d.seen;const n=ncUnread();
+  const groups={};for(const it of L){(groups[ncDay(it.at)]=groups[ncDay(it.at)]||[]).push(it)}
+  const row=it=>`<div class="ncr ${it.at>seen?'new':''} ${NC.fns.has(it.id)?'act':''}" data-nid="${it.id}" style="--nk:${NC_COL[it.k]||'#7cc4ff'}"><span class="ncr-ic">${nfIcon(it.ic,it.k)}</span><div class="ncr-t"><b>${esc(it.t)}${it.n>1?` <em>×${it.n}</em>`:''}</b>${it.s?`<small>${esc(it.s)}</small>`:''}</div><time>${ncAgo(it.at)}</time><button class="ncr-x" data-ndel="${it.id}" aria-label="Remove">${icon('M18 6L6 18M6 6l12 12',13)}</button></div>`;
+  const tabs=[['all','All'],['rewards','Rewards'],['social','Social'],['updates','Updates']];
+  p.innerHTML=`<div class="ncp-h"><div><b>Notifications</b><small>${n?`${n} new`:'You\'re all caught up'}</small></div><div class="ncp-ha"><button data-nc="read" ${n?'':'disabled'}>Mark all read</button><button data-nc="set" class="ncp-gear ${NC.set?'on':''}" aria-label="Notification settings">${icon('M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',16)}</button></div></div>
+   ${NC.set?`<div class="ncp-set"><label class="ncsw"><input type="checkbox" data-ncs="dnd" ${NC.d.dnd?'checked':''}><span><b>Do not disturb</b><small>Keep notifications here without pop-ups</small></span></label>
+     <label class="ncsw"><input type="checkbox" data-ncs="snd" ${NC.d.snd?'checked':''}><span><b>Sounds</b><small>A short chime with each notification</small></span></label>
+     <div class="ncpos"><span>Pop-ups appear</span>${[['auto','Bottom'],['top','Top'],['right','Bottom right']].map(([v,l])=>`<button data-ncp="${v}" class="${(NC.d.pos||'auto')===v?'on':''}">${l}</button>`).join('')}</div></div>`:''}
+   <div class="ncp-tabs" role="tablist">${tabs.map(([k,l])=>{const c=k==='all'?NC.d.list.length:NC.d.list.filter(x=>NC_CAT[x.k]===k).length;return`<button role="tab" data-ncf="${k}" class="${F===k?'on':''}">${l}${c?`<i>${c}</i>`:''}</button>`}).join('')}</div>
+   <div class="ncp-list">${L.length?['Today','Yesterday','Earlier'].filter(g=>groups[g]).map(g=>`<div class="ncg"><span>${g}</span>${groups[g].map(row).join('')}</div>`).join(''):`<div class="ncp-empty">${icon('M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9',30)}<b>Nothing here yet</b><small>Rewards, messages and news will show up here.</small></div>`}</div>
+   ${NC.d.list.length?`<div class="ncp-f"><button data-nc="clear">Clear all</button></div>`:''}`;
+  p.querySelectorAll('[data-ncf]').forEach(b=>b.onclick=()=>{NC.filter=b.dataset.ncf;ncPaint()});
+  p.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{const k=b.dataset.nc;if(k==='read'){NC.d.seen=Date.now();ncSave();ncBadge()}else if(k==='set'){NC.set=!NC.set}else if(k==='clear'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to clear';return}NC.d.list=[];NC.fns.clear();ncSave();ncBadge()}ncPaint()});
+  p.querySelectorAll('[data-ncs]').forEach(i=>i.onchange=()=>{NC.d[i.dataset.ncs]=i.checked;ncSave();if(i.dataset.ncs==='dnd'&&i.checked){try{[...$('#toasts').children].forEach(e=>e._close&&!e.classList.contains('k-lite')&&e._close())}catch(e){}}});
+  p.querySelectorAll('[data-ncp]').forEach(b=>b.onclick=()=>{NC.d.pos=b.dataset.ncp;ncSave();ncPosApply();ncPaint();toast('This is where pop-ups appear','You can change it anytime.',null,{kind:'info',force:true,ms:2600})});
+  p.querySelectorAll('[data-ndel]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.ndel;const r=b.closest('.ncr');r.classList.add('gone');setTimeout(()=>{NC.d.list=NC.d.list.filter(x=>x.id!==id);ncSave();ncBadge();ncPaint()},220)});
+  p.querySelectorAll('.ncr.act').forEach(r=>r.onclick=()=>{const f=NC.fns.get(r.dataset.nid);if(f){ncClose();try{f()}catch(e){}}})}
+/* keep the "time ago" fresh while the panel is open */
+setInterval(()=>{if(NC.open)$$('#ncPanel .ncr time').forEach(t=>{const r=t.closest('.ncr');const it=NC.d.list.find(x=>x.id===r.dataset.nid);if(it)t.textContent=ncAgo(it.at)})},30000);
 
 /* ============ ROUTING ============ */
 function go(v){SIM=null;RUN++;leaveOnline();CURV=v;if(v==='home')renderHome();window.scrollTo({top:0})}
