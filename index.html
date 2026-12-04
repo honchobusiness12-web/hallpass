@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796394090">
+<meta name="hp-build" content="1796409548">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -9493,6 +9493,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "17.1", "d": "2026-12-04", "t": "Online football: you play defense now, and it runs smoother", "b": "In online football, the side on defense no longer just picks a play and watches. Pick the position you want to play on the call screen (D-Line, Linebacker, Corner or Safety), then control your yellow-ringed defender: move with WASD or the stick, hold Shift to sprint, Space tackles or jumps for the ball, J swims past a blocker and Q switches to the defender nearest the ball. Pick it off and you run it back yourself. Your own player moves the instant you do, and everything else on the field glides smoothly between updates instead of jumping. Online games also send far fewer messages, which cuts lag and dropped connections when lots of people are playing at once. On slower computers, football now lowers its picture sharpness a step when frames start running long, so the game stays smooth."},
  {"v": "17.0", "d": "2026-12-03", "t": "Golf: real holes, turns, match play and overtime", "b": "Holing out in Golf finally looks right. The cup is a real hole now, with a lip, an inner wall and depth. The ball rattles off the inside wall, drops to the bottom and bounces, and the flag lifts out as it falls. When a putt is tracking at the hole, the game slips into slow motion, and holing out at par or better sets off a burst of sparkles. Online golf now has three modes the host picks, in a room or right after a quick match pairs you up: Take turns (everyone plays the same hole one putt at a time, so nobody can run ahead), Match play (win holes, not strokes) and Speed race (everyone at once). A bar on the course shows whose turn it is, and a shot clock keeps things moving. When you take turns, your ball can smack into someone else's and send it rolling (into the water goes back with no penalty, and into the cup counts). A tie at the top goes to sudden-death overtime, and if everyone else quits, the match ends and you win. Also fixed: moving on to the next world no longer freezes the game."},
  {"v": "16.9", "d": "2026-12-03", "t": "New theme: Neon Coast", "b": "A brand-new theme, Neon Coast: the sun sets into the sea behind a glowing city skyline, palms sway along a wet beach court, a ferris wheel spins on the pier, headlights stream along the coast road, gulls and a helicopter cross the sky, and a chrome sports car catches the light. Everything else gets the sunset treatment too, with dusk colors, neon edges, a palm-lined garland and a boardwalk along the bottom of the page."},
  {"v": "16.8", "d": "2026-12-03", "t": "Football looks real, plus a new notification center", "b": "Football players are rebuilt from head to toe in the same style as the MyPlayer editor: solid, shaded 3D bodies with real shoulder pads, helmets with facemasks, visors and decals, and your MyPlayer gear on the field (sleeves, gloves, wristbands, towel, tattoos). The picture is sharper too. Catches feel real: receivers leap for high balls, make a window with their hands and pull it in. Tackles are proper wrap-ups, where both players go down together in a burst of turf. Touchdowns get eight new celebrations (spike, flex, point to the sky, dance, salute, leap, bow and the helmet raise), and your player celebrates with the pose you picked in the editor. Notifications got a full revamp: a bell in the top bar keeps everything you've been sent, with filters, mark all read, Do not disturb, sounds and where pop-ups appear. Pop-ups now show the time and an action button, and they stack neatly when several arrive at once."},
@@ -11166,7 +11167,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796394090';
+const BUILD='1796409548';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -24635,6 +24636,120 @@ function fbOwnAct(k){const g=FG;if(!g)return;const sc=g.score;
 /* the button in the game's bar, and the O key */
 {const _s=fbGameScreen;fbGameScreen=function(g){const r=_s.apply(this,arguments);try{FBOW.pan=0;if(fbOwn()&&!g.online){const bar=$('.fb3bar');if(bar&&!$('#fbOwnBtn')){bar.insertAdjacentHTML('beforeend',`<button class="cbtn sm fbownbtn" id="fbOwnBtn">${icon('M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z',13)} Owner</button>`);$('#fbOwnBtn').onclick=fbOwnPanel}}}catch(e){}return r}}
 addEventListener('keydown',e=>{if((e.key==='o'||e.key==='O')&&FG&&$('#fbCanvas')&&fbOwn()&&!FG.online&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();fbOwnPanel()}});
+
+/* ===== Football online 2: the defending player really plays (their own defender, predicted on their screen),
+   smoother watching (timed snapshot interpolation), far fewer messages, and adaptive picture quality ===== */
+const FBN={iv:100,ivPre:450,ivDead:260,D:130,ia:100,jit:20};
+/* ---------- the wire: add timing and control info to outgoing messages ---------- */
+function fbNetPatch(){const ch=FBO.ch;if(!ch||ch._fbn)return;ch._fbn=1;const send=ch.send.bind(ch);
+  ch.send=function(msg){try{const g=FG,p=msg&&msg.payload,ev=msg&&msg.event;if(p&&g&&g.online){
+    if(ev==='st'){p.w=Date.now();if(g.rem){p.ri=g.rem.i;p.ra=[g.rem.seq,g.rem.at?Date.now()-g.rem.at:0];const R=g.on&&g.on[g.rem.i];if(R)p.rf=(R.down||R.down2?1:0)|(R.dive>0?2:0)|(R.eng&&!R.free?4:0)|(R.stun>.2?8:0)|(R.mv?16:0)}}
+    else if(ev==='setup'&&g.rem){const R=g.on[g.rem.i];p.ri=g.rem.i;p.rs=R?[R.spd,R.acc||14]:null;p.hs=(fbOpt().speed||1)*1.12}
+    else if(ev==='pre'&&p.x==='dc'){p.role=g.ctlRole||null}}}catch(e){}return send(msg)}}
+{const _s=sbSubscribe;sbSubscribe=function(ch){try{if(ch&&ch===FBO.ch&&!ch._fbIn){ch._fbIn=1;
+  ch.on('broadcast',{event:'di'},({payload:m})=>{try{fbRemIn(FG,m)}catch(e){}});
+  ch.on('broadcast',{event:'da'},({payload:m})=>{try{fbRemAct(FG,m)}catch(e){}})}}catch(e){}return _s.apply(this,arguments)}}
+{const _b=fbOnBegin;fbOnBegin=function(){const r=_b.apply(this,arguments);try{fbNetPatch()}catch(e){}return r}}
+/* far fewer position messages: 10 a second during the play, a trickle before and after it */
+fbOnTick=function(g,t){const ph=g.phase;if(ph!=='live'&&ph!=='dead'&&ph!=='pre')return;const iv=ph==='live'?FBN.iv:ph==='pre'?FBN.ivPre:FBN.ivDead;
+  const flip=g._lph!==ph;g._lph=ph;if(ph==='dead'){g._dn=(g._dn||0);if(flip)g._dn=0;if(g._dn>8)return}if(!flip&&t-(g.lastTx||0)<iv)return;g.lastTx=t;if(ph==='dead')g._dn++;fbNetPatch();fbOnSnapNow(g)};
+/* ---------- the attacking side: pick the guest's defender, apply their stick and buttons ---------- */
+{const _r=fbOnRecv;fbOnRecv=function(ev,m){try{if(ev==='pre'&&m&&m.x==='dc'&&FG&&!FG.spect)FG.rrole=m.role||null}catch(e){}return _r.apply(this,arguments)}}
+{const _s=fbOnSetup;fbOnSetup=function(g){try{if(g.online&&!g.spect&&g.on){const want=g.rrole||'lb1';const op=g.on.map((o,i)=>[o,i]).filter(([o])=>o.team==='op');
+    const pick=(op.find(([o])=>o.role===want)||op.find(([o])=>o.role.replace(/\d+$/,'')===want.replace(/\d+$/,''))||op.find(([o])=>o.role[0]==='l')||op[0]);g.rem=pick?{i:pick[1],seq:0,jx:0,jy:0,m:0,spr:0,act:0,at:0}:null}}catch(e){g.rem=null}fbNetPatch();return _s.apply(this,arguments)}}
+function fbRemIn(g,m){if(!g||!g.online||g.spect||!g.rem||!m||!g.on)return;const r=g.rem;if(m.s<=r.seq)return;r.seq=m.s;r.at=Date.now();
+  /* their screen is mirrored: flip the direction */r.jx=-m.jx;r.jy=-m.jy;r.m=m.m;r.spr=m.sp?1:0;if(m.m>.18&&g.phase==='live')r.act=1}
+function fbRemAct(g,m){if(!g||!g.online||!g.on||!m)return;const r=g.rem;if(g.spect){/* the guest learns about a switch */return}if(!r)return;
+  if(m.k==='pick'){if(g.phase==='pre'&&g.on[m.i]&&g.on[m.i].team==='op')r.i=m.i;return}if(g.phase!=='live')return;const R=g.on[r.i];if(!R)return;r.act=1;R.uc=1;R.userCtl=1;
+  const keep=g.ctl;g.ctl=R;try{const c=g.carrier;
+    if(m.k==='tk'&&c&&c.team!==R.team){/* lag allowance: they saw the runner a little late */const d=f4Dst(R,c),comp=Math.min(1.4,Math.hypot(c.vx||0,c.vy||0)*.16);if(d>3.85&&d<3.9+comp){const k=(d-3.8)/d;R.x+=(c.x-R.x)*k;R.y+=(c.y-R.y)*k}f4UTackle(g)}
+    else if(m.k==='hit')f4UHit(g);else if(m.k==='jump')f4UJump(g);else if(m.k==='catch')f4UCatch(g);else if(m.k==='swim'||m.k==='spin2'||m.k==='bull')f4URush(g,m.k);
+    else if(m.k==='sw'){f4Switch(g);const n=g.on.indexOf(g.ctl);if(n>=0&&g.ctl.team==='op')r.i=n}
+    else if(m.k==='dive'&&R===g.carrier)fbDive(g);else if(R===g.carrier&&/^(juke|spin|stiff|truck|hurdle|slide)$/.test(m.k))f4Move(g,m.k)}catch(e){}finally{g.ctl=keep}}
+{const _f=f4UserFlag;f4UserFlag=function(g){_f.apply(this,arguments);try{const r=g.online&&!g.spect&&g.rem;if(!r||!r.act||g.phase!=='live')return;
+  /* an interception: they run it back */const c=g.carrier;if(c&&c.team==='op'&&g.on[r.i]!==c){const n=g.on.indexOf(c);if(n>=0)r.i=n}
+  const R=g.on[r.i];if(R&&!R.down&&!R.down2){R.uc=1;R.userCtl=1}}catch(e){}}}
+function fbRemMove(g,R,jx,jy,m,spr,dt){if(R.dive>0||R.mv&&R.mv.k==='slide')return;if(R.eng&&!R.free&&!R.isB){try{const G=f4Goal(g,R);R.ufight=(jx*(G[0]-R.x)+jy*(G[1]-R.y))>0?1:0}catch(e){}return}if(R.isB)return;
+  if(m>.18)f4Mv(R,R.x+jx*5,R.y+jy*5,dt,(R===g.carrier?(spr?1.12:.98):1.04)*Math.max(.35,Math.min(1,m)),true);else f4Mv(R,R.x,R.y,dt,1,false)}
+{const _u=f4User;f4User=function(g,dt){_u.apply(this,arguments);try{const r=g.online&&!g.spect&&g.rem;if(!r||!r.act)return;const R=g.on[r.i];if(R&&R.uc)fbRemMove(g,R,r.jx,r.jy,r.m,r.spr,dt)}catch(e){}}}
+/* ---------- the defending side: your own defender moves the instant you do ---------- */
+const fbRC=g=>!!(g&&g.online&&g.spect&&g.on&&g.remI!=null&&!g.over&&(g.phase==='pre'||g.phase==='live'));
+{const _r=fbOnRecv;fbOnRecv=function(ev,m){const g=FG;const r=_r.apply(this,arguments);try{if(!g||!g.online||!g.spect||!m)return r;
+  if(ev==='setup'){g.sb=[];g.offs=[];g.remI=m.ri!=null?m.ri:null;g.remPred=0;g.remAct=0;g.hist=[];g.sentAt={};g.dseq=g.dseq||0;g.hs=m.hs||1.12;FBJ.x=FBJ.y=0;
+    if(g.remI!=null&&g.on[g.remI]){const R=g.on[g.remI];if(m.rs){R.spd=m.rs[0];R.acc=m.rs[1]}g.ctl=R;g.side='def';g.ctlRole=R.role}}
+  else if(ev==='st'&&m.w){const now=Date.now();const off=now-m.w;g.offs=(g.offs||[]).concat([[now,off]]).filter(o=>now-o[0]<4000);const mo=Math.min(...g.offs.map(o=>o[1]));
+    const lw=m.w+mo;const sb=g.sb||(g.sb=[]);if(sb.length){const ia=lw-sb[sb.length-1].lw;if(ia>0&&ia<600)FBN.ia=FBN.ia*.9+ia*.1}FBN.jit=FBN.jit*.9+(off-mo)*.1;FBN.D=Math.max(45,Math.min(200,FBN.ia*.55+FBN.jit*1.5+8));
+    sb.push({lw,P:m.P,c:m.c,b:m.b});while(sb.length>14)sb.shift();
+    if(m.ri!=null&&m.ri!==g.remI&&g.on[m.ri]){g.remI=m.ri;g.ctl=g.on[m.ri];g.remPred=0;g.hist=[];g.ctlRole=g.ctl.role}
+    if(g.remPred&&g.remI!=null)fbRemFix(g,m)}}catch(e){}return r}}
+/* compare where the attacking side has your player with where you had him at that moment, and ease the difference away */
+function fbRemFix(g,m){const R=g.on[g.remI];if(!R||!m.P)return;const k=g.remI*4;const X=fbMX(m.P[k]),Y=fbMY(m.P[k+1]);const fl=m.rf||0;
+  g.remEng=!!(fl&4);if(fl&(1|2|4|8|16)){g.remHold=Date.now()+(fl&4?200:350)}
+  let hx=R.x,hy=R.y;if(m.ra&&g.sentAt[m.ra[0]]!=null){const T=g.sentAt[m.ra[0]]+m.ra[1];const H=g.hist;let best=null,bd=1e9;for(const h of H){const d=Math.abs(h.t-T);if(d<bd){bd=d;best=h}}if(best&&bd<120){hx=best.x;hy=best.y}}
+  const ex=X-hx,ey=Y-hy,e=Math.hypot(ex,ey);if(e>4.5){R.x=X;R.y=Y;g.hist=[];return}const k2=fl&4?.6:.45;const cx=ex*k2,cy=ey*k2;R.x+=cx;R.y+=cy;for(const h of g.hist){h.x+=cx;h.y+=cy}}
+/* the watched play: positions are drawn a fixed moment behind the newest update and blended between the two around it */
+fbOnSpectStep=function(g){if(!g.on)return;const now=Date.now();const pf=performance.now();const fdt=Math.min(.05,(pf-(g._sl||pf))/1000)||.016;g._sl=pf;const sb=g.sb||[];
+  const ctl=fbRC(g)&&g.phase==='live'&&g.remI!=null;const R=ctl?g.on[g.remI]:null;
+  /* your stick */if(ctl){const ps=FBCAM.psi;let wx=FBJ.y*Math.cos(ps)+FBJ.x*Math.sin(ps),wy=FBJ.y*Math.sin(ps)-FBJ.x*Math.cos(ps);const m=Math.min(1,Math.hypot(FBJ.x,FBJ.y));const l=Math.hypot(wx,wy)||1;wx/=l;wy/=l;
+    if(m>.18&&!g.remAct){g.remAct=1}const sig=[Math.round(wx*12),Math.round(wy*12),m>.18?Math.round(m*5):0,FBSPR?1:0].join(',');
+    if(g.remAct&&(sig!==g._dsig&&now-(g._dsT||0)>70||now-(g._dsT||0)>400&&m>.18)){g._dsig=sig;g._dsT=now;const s=++g.dseq;g.sentAt[s]=now;fbOnSend('di',{s,jx:+wx.toFixed(3),jy:+wy.toFixed(3),m:+(m>.18?m:0).toFixed(2),sp:FBSPR?1:0})}
+    if(g.remAct&&!g.remPred&&R&&!R.down){g.remPred=1;g.hist=[]}
+    if(g.remPred&&R&&!(g.remHold>now)){const dt=fdt*(g.hs||1.12);fbRemMove(g,R,wx,wy,m>.18?m:0,FBSPR,dt);g.hist.push({t:now,x:R.x,y:R.y});while(g.hist.length&&now-g.hist[0].t>1500)g.hist.shift()}}
+  if(!sb.length)return;const rt=now-FBN.D;let a=sb[0],b=sb[0],al=0;
+  if(rt>=sb[sb.length-1].lw){a=sb.length>1?sb[sb.length-2]:sb[0];b=sb[sb.length-1];const span=b.lw-a.lw;al=span>0?1+Math.min(1,(rt-b.lw)/span):1}
+  else for(let i=0;i<sb.length-1;i++){if(sb[i].lw<=rt&&rt<sb[i+1].lw){a=sb[i];b=sb[i+1];al=(rt-a.lw)/(b.lw-a.lw);break}}
+  const L=(p,q)=>p+(q-p)*al;const near=al<.5?a:b;
+  for(let i=0;i<g.on.length;i++){const o=g.on[i];if(!a.P||a.P.length<i*4+4||!b.P||b.P.length<i*4+4)continue;if(o===R&&g.remPred&&!(g.remHold>now))continue;
+    const x=fbMX(L(a.P[i*4],b.P[i*4])),y=fbMY(L(a.P[i*4+1],b.P[i*4+1]));const ox=o.x,oy=o.y;o.x=x;o.y=y;o.vx=(x-ox)/fdt;o.vy=(y-oy)/fdt;const sp=Math.hypot(o.vx,o.vy);o.ph+=sp*fdt*1.6;
+    let fa=a.P[i*4+2],fb=b.P[i*4+2];let d=fb-fa;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;o.face=fa+d*Math.min(1,al)+Math.PI;const fl=near.P[i*4+3];o.down=fl&1;o.dive=fl&2?.3:0;o.sx=x;o.sy=y}
+  g.carrier=near.c>=0?g.on[near.c]:null;const B=g.ball;if(B&&a.b&&b.b){B.x=fbMX(L(a.b[0],b.b[0]));B.y=fbMY(L(a.b[1],b.b[1]));B.z=L(a.b[2],b.b[2]);B.st=near.b[3];B.lx=fbMX(b.b[4]);B.ly=fbMY(b.b[5]);B.sx=fbMX(b.b[6]);B.sy=fbMY(b.b[7]);B.tx=B.x;B.ty=B.y;B.tz=B.z;if(B.st==='air')B.spin=(B.spin||0)+.3}};
+/* your buttons go to the attacking side, which runs the play */
+const FB_RACT={f4UTackle:'tk',f4UHit:'hit',f4UJump:'jump',f4UCatch:'catch',f4Switch:'sw',fbDive:'dive'};
+for(const[fn,k]of Object.entries(FB_RACT)){const _f=window[fn];if(typeof _f!=='function')continue;window[fn]=function(g){if(fbRC(g)&&g.phase==='live'){fbOnSend('da',{k});try{fbS(k==='tk'||k==='hit'?'dive':k==='jump'?'juke':'ui')}catch(e){}if(k==='tk'||k==='hit'){const R=g.on[g.remI];if(R){g.remHold=Date.now()+420}}return true}if(fbRC(g))return false;return _f.apply(this,arguments)}}
+{const _f=f4URush;f4URush=function(g,k){if(fbRC(g)){if(g.phase==='live')fbOnSend('da',{k});return}return _f.apply(this,arguments)}}
+{const _f=f4Move;f4Move=function(g,k){if(fbRC(g)){if(g.phase==='live')fbOnSend('da',{k});return}return _f.apply(this,arguments)}}
+{const _f=f4UDrive;f4UDrive=function(g){if(fbRC(g))return;return _f.apply(this,arguments)}}
+{const _f=f4UCall;f4UCall=function(g){if(fbRC(g))return;return _f.apply(this,arguments)}}
+/* the watching side never starts the play or takes a timeout */
+{const _f=fbSnap;fbSnap=function(g){if(g&&(g.spect||g._rcIn))return;return _f.apply(this,arguments)}}
+{const _f=fbTimeout;fbTimeout=function(g){if(g&&(g.spect||g._rcIn))return;return _f.apply(this,arguments)}}
+/* run the normal controls for the defending player (they're written for the side that runs the play) */
+function fbRCRun(g,f){g._rcIn=1;g.spect=false;const ctl0=g.ctl;try{return f()}finally{g.spect=true;g._rcIn=0;
+  if(g.phase==='pre'&&g.ctl&&g.ctl!==ctl0){const i=g.on.indexOf(g.ctl);if(i>=0&&g.ctl.team==='me'){g.remI=i;g.ctlRole=g.ctl.role;fbOnSend('da',{k:'pick',i})}else g.ctl=ctl0}}}
+/* on the defending player's screen their defender is on the near team, so the buttons are worked out here */
+function fbRCTap(g){if(!fbRC(g)||g.phase!=='live')return;const R=g.on[g.remI];if(!R)return;const b=g.ball,c=g.carrier;
+  if(c===R){fbOnSend('da',{k:'dive'});return}if(b&&b.st==='air'&&!b.pitch){fbOnSend('da',{k:'jump'});try{fbS('juke')}catch(e){}return}
+  if(c&&c.team!==R.team&&Math.hypot(c.x-R.x,c.y-R.y)<4.6){fbOnSend('da',{k:'tk'});g.remHold=Date.now()+420;try{fbS('dive')}catch(e){}return}
+  if(g.remEng){fbOnSend('da',{k:'swim'});return}fbOnSend('da',{k:'sw'});try{fbS('ui')}catch(e){}}
+{const _k=fbKey;fbKey=function(e,down){const g=FG;if(fbRC(g)&&$('#fbCanvas')&&!(document.querySelector('#fbOv.on'))){const k=e.key;const m=F4_KEYS[k];
+    if(m){e.preventDefault();if(down)FBJ[m[0]]=m[1];else if(FBJ[m[0]]===m[1])FBJ[m[0]]=0;return}if(k==='Shift'){FBSPR=down?1:0;return}if(!down)return;const lk=k.toLowerCase();
+    if(k===' '||k==='Enter'){e.preventDefault();return fbRCTap(g)}if(lk==='q'||k==='Tab'){e.preventDefault();if(g.phase==='live'){fbOnSend('da',{k:'sw'});try{fbS('ui')}catch(x){}}return}
+    if(g.phase!=='live')return;const R=g.on[g.remI],c=g.carrier;
+    if(c===R){const mm={j:'juke',k:'spin',f:'stiff',t:'truck',h:'hurdle',e:'dive'};if(mm[lk])fbOnSend('da',{k:mm[lk]});return}
+    if(g.ball&&g.ball.st==='air'&&(lk==='j'||lk==='e')){fbOnSend('da',{k:'jump'});return}
+    if(c&&c.team!==R.team){if(lk==='e'||lk==='j'){fbOnSend('da',{k:'tk'});g.remHold=Date.now()+420;try{fbS('dive')}catch(x){}}else if(lk==='f'){fbOnSend('da',{k:'hit'});g.remHold=Date.now()+420}return}
+    if(lk==='j')fbOnSend('da',{k:'swim'});else if(lk==='k')fbOnSend('da',{k:'spin2'});else if(lk==='f')fbOnSend('da',{k:'bull'});else if(lk==='e')fbOnSend('da',{k:'jump'});return}return _k.apply(this,arguments)}}
+{const _t=f4Tap;f4Tap=function(g){if(fbRC(g))return fbRCTap(g);return _t.apply(this,arguments)}}fbDefAction=f4Tap;
+{const _i=fbInputBind;fbInputBind=function(){const r=_i.apply(this,arguments);const cv=$('#fbCanvas');if(cv&&!cv._rc){cv._rc=1;for(const k of['onpointerdown','onpointermove','onpointerup','onpointercancel']){const h=cv[k];if(typeof h!=='function')continue;cv[k]=function(e){const g=FG;if(fbRC(g))return fbRCRun(g,()=>h.call(this,e));return h.call(this,e)}}}return r}}
+{const _p=f4PadCtx;f4PadCtx=function(g){if(fbRC(g)){const ov=$('#fbOv');if(ov&&ov.classList.contains('on'))return'';if(g.phase!=='live')return'';const R=g.on[g.remI],c=g.carrier,b=g.ball;if(c&&c===R)return _p.apply(this,arguments);if(b&&b.st==='air')return'djump';if(c&&c.team!==R.team)return'tkl';return g.remEng?'drush':'dcov'}return _p.apply(this,arguments)}}
+/* the touch buttons work for the defending player too */
+{const _b=fbPadBind;fbPadBind=function(){const r=_b.apply(this,arguments);const pad=$('#fbPad');if(pad&&!pad._rc){pad._rc=1;pad.addEventListener('pointerdown',e=>{const g=FG;if(!fbRC(g))return;g._rcIn=1;setTimeout(()=>{g._rcIn=0},0)},true)}return r}}
+/* the play ends: let go of the stick */
+{const _r=fbOnRecv;fbOnRecv=function(ev,m){const r=_r.apply(this,arguments);try{const g=FG;if(g&&g.spect&&(ev==='res'||ev==='poss'||ev==='kick')){g.remPred=0;g.remAct=0;FBJ.x=FBJ.y=0;try{fbStickHide()}catch(e){}}if(g&&ev==='poss'){g.remI=null;g.rem=null}}catch(e){}return r}}
+/* ---------- online defense call: choose the position you'll play ---------- */
+{const _u=fbOnDefCallUI;fbOnDefCallUI=function(g){const r=_u.apply(this,arguments);try{const box=document.querySelector('#fbOv .fb3call .fb3ch');if(box&&!box.querySelector('.fbrc-pos')){const cur=(g.ctlRole||'lb1').replace(/\d+$/,'');
+    const P=[['dl','dl1','D-Line'],['lb','lb1','Linebacker'],['cb','cb0','Corner'],['s','s0','Safety']];box.insertAdjacentHTML('beforeend',`<div class="fbrc-pos"><span>You play</span>${P.map(([k,r,n])=>`<button class="cbtn sm ${cur===k?'on':''}" data-fbrc="${r}">${n}</button>`).join('')}<small class="hint">Move with WASD or the stick · Space tackles or jumps · Q switches</small></div>`);
+    box.querySelectorAll('[data-fbrc]').forEach(b=>b.onclick=()=>{g.ctlRole=b.dataset.fbrc;const o=fbOpt();o.dpos={dl:'DL',lb:'LB',cb:'CB',s:'S'}[b.dataset.fbrc.replace(/\d+$/,'')]||'LB';try{saveP()}catch(e){}fbS('ui');fbOnDefCallUI(g)})}}catch(e){}return r}}
+{const _l=fbOnDefLock;fbOnDefLock=function(g,k,auto){const r=_l.apply(this,arguments);try{const h=document.querySelector('#fbOv .fboc-wait .hint');if(h)h.textContent='You play the yellow-ringed defender. Move with WASD or the stick, Space to tackle or jump, Q to switch.'}catch(e){}return r}}
+/* ---------- smoother frames on slower computers: drop the picture sharpness a step when frames run long ---------- */
+const FBQ={tier:0,ema:null,n:0,at:0};
+{const _f=fbFit;fbFit=function(){const lr=FBV.lowres;if(FBQ.tier>=1)FBV.lowres=1;const r=_f.apply(this,arguments);FBV.lowres=lr||(FBQ.tier>=1?1:0);
+  if(FBQ.tier>=2){const cv=$('#fbCanvas');if(cv){const W=FBV.W,H=FBV.H;const d=FBQ.tier>=3?.72:.86;if(cv.width>W*d+1){cv.width=Math.round(W*d);cv.height=Math.round(H*d);try{const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0)}catch(e){}FB11.sharp=d}}}return r}}
+{const _l=fbLoop;fbLoop=function(t){const p=FBQ.last||t;FBQ.last=t;const dt=(t-p)/1000;if(dt>0&&dt<.25&&!document.hidden){FBQ.ema=FBQ.ema==null?dt:FBQ.ema*.96+dt*.04;FBQ.n++;
+    if(FBQ.n>120&&t-FBQ.at>3000){if(FBQ.ema>.024&&FBQ.tier<3){FBQ.tier++;FBQ.at=t;FBQ.n=60;try{fbFit()}catch(e){}}}}return _l.apply(this,arguments)}}
+
+/* the shortcuts the old controls kept now point at the new ones */
+fbDefSwitch=f4Switch;fbDefJump=f4UJump;fbDefDive=g=>{f4UTackle(g)};
 
 /* ============ PLAYER CARDS, REBUILT ============
    Trading-card style: a tier frame (Starter silver, All-Star gold, Legend holo foil, Icon prismatic),
