@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796355596">
+<meta name="hp-build" content="1796394090">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -6437,7 +6437,7 @@ html[data-theme2="coast"] .h5props{display:none}
 .gfcfg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .gfcfg span{padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--accent,#3ddc84) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent,#3ddc84) 40%,transparent)}
 .gfqmhint{margin:-4px 0 10px}
-@media (min-width:900px){.gfop{width:min(580px,calc(100% - 20px));display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-content:start}.gfop-h,.gfop-n{grid-column:1/-1}}
+@media (min-width:900px){.gfop{width:min(580px,calc(100% - 20px));columns:2;column-gap:14px}.gfop-h,.gfop-n{column-span:all}.gfop-s{break-inside:avoid}}
 
 </style>
 
@@ -11166,7 +11166,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796355596';
+const BUILD='1796394090';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -26253,6 +26253,77 @@ function gfOwnPreview(S){const b=S.ball,key=[b.x,b.y,S.aim.a,S.aim.p,S.hi].map(v
   if(GFOW.tele&&S.state==='aim'){x.fillStyle='rgba(6,10,22,.7)';const tx='Tap anywhere on the course to move your ball';x.font='700 13px Inter,system-ui,sans-serif';const w=x.measureText(tx).width+24;x.fillRect(W/2-w/2,Hh-76,w,30);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(tx,W/2,Hh-61)}
   x.restore()}catch(e){}return r}}
 {const _e=gfExit;gfExit=function(){Object.assign(GFOW,{tele:0});return _e.apply(this,arguments)}}
+
+/* ===== Golf owner aim: an exact shot simulator, a live preview and a solver that finds the line (banks included) ===== */
+/* runs the real physics (gfStep) on a copy of the ball, frame by frame, the same way gfTick does */
+function gfSim(S,ang,pw,o){o=o||{};const b=S.ball,c=S.H.cup;const boost=GFOW.pw&&gfOwn()?1.6:1;const sp=(8+Math.max(0,Math.min(1,pw))*104)*boost;
+  const P={H:S.H,ball:{x:b.x,y:b.y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp},t:S.t+(o.lead||0),fx:[],ev:{},flash:{},state:'roll',last:[b.x,b.y],strokes:0,onSlope:0,pcd:0,pfx:0,shake:0,opt:S.opt};
+  const B=P.ball,own=gfOwn(),pts=o.pts?[[b.x,b.y]]:null;let minD=1e9,res='stop',cap=0;const maxF=o.maxF||540;
+  for(let f=0;f<maxF;f++){let dt=1/60;const v=Math.hypot(B.vx,B.vy);
+    if(own){if(GFOW.slow)dt*=.4;else if(GFOW.turbo)dt*=2;if(GFOW.glide&&v>1.2){const add=(13+v*.42)*dt*.45;B.vx+=B.vx/v*add;B.vy+=B.vy/v*add}
+      if(GFOW.bigcup){const d=Math.hypot(c[0]-B.x,c[1]-B.y);if(d<3.4&&v<55){B.x+=(c[0]-B.x)*Math.min(1,dt*14);B.y+=(c[1]-B.y)*Math.min(1,dt*14)}}}
+    const vv=B.vx*B.vx+B.vy*B.vy;if(vv>1){const tt=-((B.x-c[0])*B.vx+(B.y-c[1])*B.vy)/vv;if(tt>0&&tt<.55){const px=B.x+B.vx*tt-c[0],py=B.y+B.vy*tt-c[1];if(Math.hypot(px,py)<GF_CUP+GF_R*.6&&vv<48*48)dt*=.5}}
+    const nsub=Math.max(8,Math.ceil(Math.hypot(B.vx,B.vy)*dt/.22));for(let i=0;i<nsub;i++){gfStep(P,dt/nsub);if(P.state!=='roll')break}
+    if(pts&&(f&1))pts.push([B.x,B.y]);
+    if(P.state==='sink'){res='hole';cap=Math.hypot(B.vx,B.vy);break}if(P.state==='aim'){res='water';break}
+    const cd=Math.hypot(B.x-c[0],B.y-c[1]);if(cd<minD)minD=cd;if(Math.hypot(B.vx,B.vy)<.4&&!P.onSlope)break}
+  if(pts){pts.push(res==='hole'?[c[0],c[1]]:[B.x,B.y])}return{res,minD,end:[B.x,B.y],pts,cap}}
+/* walking distance to the cup around walls and water, on a half-unit grid (worked out once per hole) */
+const GF_GEO={};
+function gfGeo(S){const H=S.H;if(GF_GEO[H.id])return GF_GEO[H.id];const cs=.5,NX=Math.ceil(110/cs),NY=Math.ceil(70/cs),N=NX*NY;const blk=new Uint8Array(N),dist=new Float64Array(N).fill(1e9);
+  const segs=gfSegs(H,0).filter(q=>!q[4]);const pad=GF_R+.82;
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const x=(i+.5)*cs-3,y=(j+.5)*cs-3;let b=!gfInPoly(H.poly,x,y)||(H.water||[]).some(r=>gfIn(r,x,y));
+    if(!b)for(const q of segs){const dx=q[2]-q[0],dy=q[3]-q[1],l2=dx*dx+dy*dy||1e-9;let t=((x-q[0])*dx+(y-q[1])*dy)/l2;t=t<0?0:t>1?1:t;if(Math.hypot(x-q[0]-dx*t,y-q[1]-dy*t)<pad*.75){b=true;break}}blk[j*NX+i]=b?1:0}
+  const ci=Math.min(NX-1,Math.max(0,Math.floor((H.cup[0]+3)/cs))),cj=Math.min(NY-1,Math.max(0,Math.floor((H.cup[1]+3)/cs)));
+  /* Dijkstra with a binary heap */const hp=[],push=(d,k)=>{hp.push([d,k]);let i=hp.length-1;while(i){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}},pop=()=>{const top=hp[0],l=hp.pop();if(hp.length){hp[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<hp.length&&hp[a][0]<hp[m][0])m=a;if(b<hp.length&&hp[b][0]<hp[m][0])m=b;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
+  const s0=cj*NX+ci;dist[s0]=0;push(0,s0);const nb=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+  while(hp.length){const[d,k]=pop();if(d>dist[k])continue;const i=k%NX,j=(k/NX)|0;for(const[di,dj,w]of nb){const a=i+di,b=j+dj;if(a<0||b<0||a>=NX||b>=NY)continue;const kk=b*NX+a;if(blk[kk]&&kk!==s0)continue;const nd=d+w*cs;if(nd<dist[kk]){dist[kk]=nd;push(nd,kk)}}}
+  const g={at:(x,y)=>{const i=Math.floor((x+3)/cs),j=Math.floor((y+3)/cs);if(i<0||j<0||i>=NX||j>=NY)return 999;let v=dist[j*NX+i];if(v>=1e8){/* nearest open cell */for(let r=1;r<4&&v>=1e8;r++)for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<NX&&b<NY)v=Math.min(v,dist[b*NX+a]+r*cs)}}return v>=1e8?999:v}};GF_GEO[H.id]=g;return g}
+/* misses are ranked by how far the ball is left from the cup, walking around walls, never in the water */
+const gfSimScore=r=>{if(r.res==='hole')return -100;const S=GFX.S,g=gfGeo(S);return g.at(r.end[0],r.end[1])+(r.res==='water'?300:0)+r.minD*.05};
+const gfMoving=S=>!!((S.H.mill&&S.H.mill.length)||(S.H.slide&&S.H.slide.length));
+/* the live preview now uses the exact simulator, and follows moving obstacles */
+gfOwnPreview=function(S){const b=S.ball;const key=[b.x,b.y,S.aim.a,S.aim.p,S.hi,GFOW.pw,GFOW.glide,GFOW.bigcup,GFOW.slow,GFOW.turbo,gfMoving(S)?Math.floor(S.t*12):0].map(v=>Math.round((+v||0)*1000)).join('|');if(S.pvK===key&&S.pv)return S.pv;S.pvK=key;
+  const r=gfSim(S,S.aim.a,S.aim.p,{pts:1});S.pv={pts:r.pts,hole:r.res==='hole',water:r.res==='water'};return S.pv};
+/* the solver: sweeps every direction and power, then homes in, then centres the shot in the window that drops */
+function gfSolve(S,done){const job={S,hi:S.hi,bx:S.ball.x,by:S.ball.y,stop:0,n:0};const c=S.H.cup,b=S.ball;const a0=Math.atan2(c[1]-b.y,c[0]-b.x);const R=[];const D=Math.PI/180;
+  const ok=()=>!job.stop&&GFX.S===S&&S.hi===job.hi&&S.state==='aim'&&S.ball.x===job.bx&&S.ball.y===job.by;
+  const q=[];for(let p=.02;p<=1.0001;p+=.012)q.push([a0,p]);for(let da=-6;da<=6;da+=1.5)if(da)for(let p=.04;p<=1;p+=.03)q.push([a0+da*D,p]);
+  const sweep=[];for(let a=0;a<360;a+=2)for(const p of[.12,.22,.34,.48,.64,.82,1])sweep.push([a*D,p]);
+  let stage=0,best=null;const test=(a,p)=>{const r=gfSim(S,a,p);job.n++;const s=gfSimScore(r);const e={a,p,s,r};R.push(e);if(!best||s<best.s)best=e;return e};
+  const centre=e=>{/* find the middle of the band of angles and powers that still drop */let ga=[],gp=[];for(let k=-12;k<=12;k++){const a=e.a+k*.05*D;if(gfSim(S,a,e.p).res==='hole')ga.push(a)}const am=ga.length?ga[(ga.length/2)|0]:e.a;
+    for(let k=-12;k<=12;k++){const p=e.p+k*.004;if(p<=0||p>1)continue;if(gfSim(S,am,p).res==='hole')gp.push(p)}const pm=gp.length?gp[(gp.length/2)|0]:e.p;return{a:am,p:pm,s:-100,wa:ga.length,wp:gp.length}};
+  const refine=e=>{let a=e.a,p=e.p,s=e.s,da=1.2*D,dp=.05;for(let it=0;it<9&&s>-100;it++){let moved=0;for(const[ua,up]of[[da,0],[-da,0],[0,dp],[0,-dp],[da,dp],[-da,-dp],[da,-dp],[-da,dp]]){const pp=Math.max(.01,Math.min(1,p+up));const x=test(a+ua,pp);if(x.s<s){a=x.a;p=x.p;s=x.s;moved=1;if(s<=-100)break}}if(!moved){da/=2;dp/=2}}return{a,p,s}};
+  const step=()=>{if(!ok()){done&&done(null);return}const t0=performance.now();
+    while(performance.now()-t0<12){
+      if(stage===0){const it=q.shift();if(!it){stage=best&&best.s<=-100?9:1;continue}test(it[0],it[1])}
+      else if(stage===1){const it=sweep.shift();if(!it){stage=2;continue}test(it[0],it[1])}
+      else if(stage===2){/* keep the most promising, spread out by direction */R.sort((x,y)=>x.s-y.s);const pick=[];for(const e of R){if(pick.length>=10)break;if(pick.every(o=>Math.abs(Math.atan2(Math.sin(o.a-e.a),Math.cos(o.a-e.a)))>4*D||Math.abs(o.p-e.p)>.12))pick.push(e)}job.top=pick;stage=3}
+      else if(stage===3){const e=job.top.shift();if(!e){stage=9;continue}const r=refine(e);if(r.s<best.s)best={a:r.a,p:r.p,s:r.s};if(best.s<=-100)stage=9}
+      else{const fin=best.s<=-100?centre(best):best;done&&done(Object.assign({}, fin,{hole:best.s<=-100,n:job.n}));return}}
+    gfSay(S,'Finding the line… '+Math.min(99,Math.round(job.n/23))+'%',.4);requestAnimationFrame(step)};
+  requestAnimationFrame(step);return job}
+function gfAimSet(S,r){S.aim.a=r.a;S.aim.p=r.p;S.kbAim=1;S.pvK=null}
+{const _a=gfOwnAct;gfOwnAct=function(k,u){const S=GFX.S;if(!S||!gfOwn())return;
+  if(k==='autoaim'||k==='perfect'){if(S.state!=='aim')return;if(GFOW.job){GFOW.job.stop=1;GFOW.job=null;gfSay(S,'Stopped',.6);return gfOwnPaint()}
+    const shoot=k==='perfect';GFOW.job=gfSolve(S,r=>{GFOW.job=null;if(!r||GFX.S!==S||S.state!=='aim'){gfOwnPaint();return}
+      GFOW.lastPred=r.hole;gfAimSet(S,r);gfSay(S,r.hole?(shoot?'Perfect putt!':'Line found. It drops'):(shoot?'No line drops in one. Setting up the closest next putt':'No line drops in one. This leaves you closest'),1.6);try{sfx(r.hole?'ding':'ui')}catch(e){}
+      if(shoot&&r.hole&&gfMoving(S)){gfOwnTimed(S,r);return gfOwnPaint()}if(shoot)gfPutt(S);gfOwnPaint()});gfOwnPaint();return}
+  return _a.apply(this,arguments)}}
+{const _p=gfOwnPaint;gfOwnPaint=function(){_p.apply(this,arguments);const el=$('#gfOwnP'),S=GFX.S;if(!el||!S)return;const aa=el.querySelector('[data-gq="autoaim"]');if(!aa)return;
+  if(GFOW.job){aa.textContent='Stop search';aa.classList.add('on')}else aa.textContent='Auto-aim (finds the line)';
+  if(!el.querySelector('[data-gq="perfect"]')){aa.insertAdjacentHTML('afterend',`<button data-gq="perfect" class="go" ${S.state!=='aim'||GFOW.job?'disabled':''}>Perfect putt</button>`);el.querySelector('[data-gq="perfect"]').onclick=e=>{e.stopPropagation();gfOwnAct('perfect')}}}}
+{const _l=gfLoad;gfLoad=function(){if(GFOW.job){GFOW.job.stop=1;GFOW.job=null}return _l.apply(this,arguments)}}
+/* owners roll in fixed 1/60 s steps, so a real putt follows the simulated one exactly on any screen refresh rate */
+{const _t=gfTick;gfTick=function(S,dt){if(!(S&&S.state==='roll'&&gfOwn()&&!S.knocked)){if(S)S.acc=0;return _t.apply(this,arguments)}S.acc=Math.min(.25,(S.acc||0)+dt);let r;while(S.acc>=1/60-1e-6&&S.state==='roll'){S.acc-=1/60;r=_t.call(this,S,1/60)}return r}}
+
+/* moving gates and blades: wait for the moment the line is open, checked against the exact game clock, then putt */
+function gfOwnTimed(S,r,tries){tries=tries||0;const t0=performance.now(),hi=S.hi;let f=0;GFOW.timing=1;gfSay(S,'Timing the obstacles…',1);
+  const tick=()=>{if(GFX.S!==S||S.hi!==hi||S.state!=='aim'||!GFOW.timing){GFOW.timing=0;return}f++;
+    let go=gfSim(S,r.a,r.p).res==='hole'?r:null;
+    if(!go){for(const[da,dp]of[[.25,0],[-.25,0],[0,.008],[0,-.008],[.5,0],[-.5,0],[0,.016],[0,-.016],[.25,.008],[-.25,-.008]]){const a=r.a+da*Math.PI/180,p=Math.max(.01,Math.min(1,r.p+dp));if(gfSim(S,a,p).res==='hole'){go={a,p};break}}}
+    if(go){GFOW.timing=0;gfAimSet(S,go);gfPutt(S);gfSay(S,'Perfect putt!',1.2);return}
+    if(performance.now()-t0>7000){GFOW.timing=0;if(tries<2){gfSay(S,'Looking for a better line…',1);GFOW.job=gfSolve(S,r2=>{GFOW.job=null;if(r2&&r2.hole&&GFX.S===S&&S.state==='aim')gfOwnTimed(S,r2,tries+1);else if(r2&&GFX.S===S&&S.state==='aim'){gfAimSet(S,r2);gfPutt(S)}gfOwnPaint()});return}gfSay(S,'The gates never lined up. Try again',1.6);return}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 /* ===== HQ: a faster database connection, and the Control Room rebuilt (owner, mods and support only) ===== */
 /* ---------- connect faster ---------- */
