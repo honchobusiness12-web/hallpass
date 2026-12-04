@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796331270">
+<meta name="hp-build" content="1796351940">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -6347,6 +6347,38 @@ html[data-theme2] .topbar::after{will-change:opacity}
 @media (max-width:600px){.toasts[data-pos="right"]{left:50%;right:auto;transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ncp,.ncr,.ncbadge,.nb.ncbell.has svg{animation:none;transition:none}}
 
+/* ===== Theme: Neon Coast ===== */
+html[data-theme2="coast"]{--amber:#ff4fa8;--accent2:#ff9a3d;--nc-teal:#2ee6d6;--nc-sky1:#1b0a40;--nc-sky2:#4a1458;--nc-sun:#ff9a3d}
+html[data-theme2="coast"] body{background-color:#130726;background-image:linear-gradient(180deg,#140728 0%,#22093e 38%,#3a0f4c 70%,#4f1648 100%);background-attachment:fixed}
+html[data-theme2="coast"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(90% 55% at 60% 100%,rgba(255,140,80,.26),rgba(255,79,168,.1) 50%,transparent 100%)}
+html[data-theme2="coast"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
+/* the top bar: deep dusk glass with a sunset edge */
+html[data-theme2="coast"] .topbar{background:linear-gradient(180deg,rgba(24,8,46,.92),rgba(24,8,46,.78));backdrop-filter:blur(14px);border-image:linear-gradient(90deg,transparent,#2ee6d6,#ff4fa8,#ff9a3d,transparent) 1}
+/* big headings: a sunset gradient with a neon glow */
+html[data-theme2="coast"] .hero h1 em,html[data-theme2="coast"] .h4h em,html[data-theme2="coast"] .hbill h1 em{background:linear-gradient(180deg,#fff2a8 0%,#ffb347 38%,#ff4f8b 72%,#c23a9e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,79,168,.55)) drop-shadow(0 3px 0 rgba(46,230,214,.35));font-style:italic;animation:none}
+html[data-theme2="coast"] .hbill h1,html[data-theme2="coast"] .h4h{text-shadow:0 2px 0 rgba(46,230,214,.25)}
+html[data-theme2="coast"] .label{color:#ff9ac8;letter-spacing:.12em}
+/* buttons: hot pink into sunset orange; ghost buttons get a teal edge */
+html[data-theme2="coast"] .btn-go{background:linear-gradient(120deg,#ff4fa8,#ff7a6a 55%,#ff9a3d);color:#fff;box-shadow:0 10px 28px -10px rgba(255,79,168,.8),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(80,0,40,.4)}
+html[data-theme2="coast"] .btn-go:hover{filter:brightness(1.07);box-shadow:0 14px 34px -10px rgba(255,79,168,.95),0 0 0 1px rgba(255,255,255,.2)}
+html[data-theme2="coast"] .btn-ghost:hover,html[data-theme2="coast"] .nb:hover{border-color:rgba(46,230,214,.55);box-shadow:0 0 0 1px rgba(46,230,214,.25),0 0 18px -6px rgba(46,230,214,.6)}
+/* cards: dusk glass with a neon rim on hover */
+html[data-theme2="coast"] .card,html[data-theme2="coast"] .mode{background:linear-gradient(160deg,rgba(255,79,168,.07),rgba(46,230,214,.03) 60%),var(--panel,#121a30);border-color:rgba(255,79,168,.2)}
+html[data-theme2="coast"] .mode:hover,html[data-theme2="coast"] .card:hover{border-color:rgba(255,79,168,.55);box-shadow:0 18px 44px -22px rgba(255,79,168,.8),0 0 0 1px rgba(46,230,214,.18)}
+html[data-theme2="coast"] .modal .box,html[data-theme2="coast"] .drawer{border-color:rgba(255,79,168,.3);box-shadow:0 30px 80px rgba(10,0,20,.7),0 0 0 1px rgba(46,230,214,.12)}
+/* links, focus, selection and the scrollbar */
+html[data-theme2="coast"] a{color:#ff9ac8}
+html[data-theme2="coast"] :focus-visible{outline-color:#2ee6d6}
+html[data-theme2="coast"] ::selection{background:rgba(255,79,168,.45);color:#fff}
+html[data-theme2="coast"] ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ff4fa8,#ff9a3d);border-radius:8px}
+html[data-theme2="coast"]{scrollbar-color:#ff4fa8 transparent}
+/* the corner art and the ground strip glow softly */
+html[data-theme2="coast"] .thcorner svg{filter:drop-shadow(0 0 12px rgba(255,79,168,.35))}
+html[data-theme2="coast"] #thGround svg{filter:drop-shadow(0 -2px 10px rgba(255,79,168,.35))}
+@media (prefers-reduced-motion:reduce){html[data-theme2="coast"] body::before{display:none}}
+/* the home page already has the full scene; the corner art shows on every other page */
+html[data-theme2="coast"] .h5props{display:none}
+
 </style>
 
 </head>
@@ -9401,6 +9433,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "16.9", "d": "2026-12-03", "t": "New theme: Neon Coast", "b": "A brand-new theme, Neon Coast: the sun sets into the sea behind a glowing city skyline, palms sway along a wet beach court, a ferris wheel spins on the pier, headlights stream along the coast road, gulls and a helicopter cross the sky, and a chrome sports car catches the light. Everything else gets the sunset treatment too, with dusk colors, neon edges, a palm-lined garland and a boardwalk along the bottom of the page."},
  {"v": "16.8", "d": "2026-12-03", "t": "Football looks real, plus a new notification center", "b": "Football players are rebuilt from head to toe in the same style as the MyPlayer editor: solid, shaded 3D bodies with real shoulder pads, helmets with facemasks, visors and decals, and your MyPlayer gear on the field (sleeves, gloves, wristbands, towel, tattoos). The picture is sharper too. Catches feel real: receivers leap for high balls, make a window with their hands and pull it in. Tackles are proper wrap-ups, where both players go down together in a burst of turf. Touchdowns get eight new celebrations (spike, flex, point to the sky, dance, salute, leap, bow and the helmet raise), and your player celebrates with the pose you picked in the editor. Notifications got a full revamp: a bell in the top bar keeps everything you've been sent, with filters, mark all read, Do not disturb, sounds and where pop-ups appear. Pop-ups now show the time and an action button, and they stack neatly when several arrive at once."},
  {"v": "16.7", "d": "2026-12-03", "t": "Stays online after reconnecting", "b": "Fixed a bug where Hall Pass could get stuck showing as offline after your internet dropped or you came back to the tab. Saving, leaderboards, chat and online play now reconnect properly every time."},
  {"v": "16.6", "d": "2026-12-03", "t": "Smoother everywhere, brand-new packs", "b": "Hall Pass runs smoother: animations rest while they're scrolled out of view, the holiday background no longer redraws the whole screen every frame, and the home scene and soccer players take less work to draw. Everything looks the same, just smoother. Mystery packs got a full makeover: the foil pack drops in and shakes harder and harder, glows in the item's rarity color for Epic and up, tears open in a burst of light, and the card rises and flips over. The reveal card keeps every item neatly centered, with a New or Duplicate tag and buttons that fit. Tap anywhere to skip."},
@@ -11072,7 +11105,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796331270';
+const BUILD='1796351940';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -22071,7 +22104,7 @@ function hDraw(cv,t,dt){const r=cv.getBoundingClientRect(),dpr=Math.min(r.width>
   if(typeof hLifeSky==='function')hLifeSky(x,W,H,hz,t,dt,C,id,mob);
   /* skyline */hRndSeed(11);let bx=-10;while(bx<W+10){const bw=24+hR()*46,bh=hz*(.18+hR()*.42);x.fillStyle=C.city;x.fillRect(bx,hz-bh,bw,bh+2);if(hR()<.35){x.fillRect(bx+bw*.4,hz-bh-12,3,12)}
     for(let wy=hz-bh+8;wy<hz-6;wy+=11)for(let wx=bx+5;wx<bx+bw-6;wx+=9){const on=hR()<(C.night?.45:.12);if(on){x.fillStyle=C.night?`rgba(255,${200+((wx*7+wy)%40)},120,${.55+.35*Math.sin(t*.5+wx)})`:'rgba(255,255,255,.25)';x.fillRect(wx,wy,4,5)}}bx+=bw+2}
-  if(C.sea){const sg=x.createLinearGradient(0,hz-18,0,hz+30);sg.addColorStop(0,'#2fb0e8');sg.addColorStop(1,'#1a7fc0');x.fillStyle=sg;x.fillRect(0,hz-26,W,40);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;for(let k=0;k<3;k++){x.beginPath();for(let i=0;i<=60;i++){const px=i/60*W,py=hz-20+k*9+Math.sin(i*.5+t*2+k)*2.5;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}}
+  if(C.sea){const sg=x.createLinearGradient(0,hz-18,0,hz+30);sg.addColorStop(0,(C.seaC||['#2fb0e8'])[0]);sg.addColorStop(1,(C.seaC||[0,'#1a7fc0'])[1]);x.fillStyle=sg;x.fillRect(0,hz-26,W,40);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;for(let k=0;k<3;k++){x.beginPath();for(let i=0;i<=60;i++){const px=i/60*W,py=hz-20+k*9+Math.sin(i*.5+t*2+k)*2.5;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}}
   /* stands with a bouncing crowd */const sy0=hz-6;x.fillStyle=hMix(C.city,'#000000',.25);x.fillRect(0,sy0,W,14);hRndSeed(5);for(let i=0;i<W/9;i++){const px=i*9+4,jb=Math.abs(Math.sin(t*(3+hR()*3)+i))*3*(C.spots||C.fw?1.6:1);x.fillStyle=`hsl(${hR()*360},70%,${C.night?55:65}%)`;x.beginPath();x.arc(px,sy0+4-jb,3.3,0,7);x.fill()}
   /* court */const cTop=hz+8,cBot=H+40;x.fillStyle=C.ground;x.beginPath();x.moveTo(-W*.1,cBot);x.lineTo(W*.12,cTop);x.lineTo(W*.88,cTop);x.lineTo(W*1.1,cBot);x.fill();
   if(C.grid){x.strokeStyle='rgba(255,43,214,.55)';x.lineWidth=1.5;for(let i=-10;i<=10;i++){x.beginPath();x.moveTo(W/2+i*W*.04,cTop);x.lineTo(W/2+i*W*.2,cBot);x.stroke()}for(let k=0;k<9;k++){const f=((k+(t*.6)%1)/9),yy=cTop+(cBot-cTop)*f*f;x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}}
@@ -26508,6 +26541,75 @@ function ncPaint(){const p=$('#ncPanel');if(!p)return;const F=NC.filter;const L=
   p.querySelectorAll('.ncr.act').forEach(r=>r.onclick=()=>{const f=NC.fns.get(r.dataset.nid);if(f){ncClose();try{f()}catch(e){}}})}
 /* keep the "time ago" fresh while the panel is open */
 setInterval(()=>{if(NC.open)$$('#ncPanel .ncr time').forEach(t=>{const r=t.closest('.ncr');const it=NC.d.list.find(x=>x.id===r.dataset.nid);if(it)t.textContent=ncAgo(it.at)})},30000);
+
+/* ===== Theme: Neon Coast. An original sunset-coast city theme: palms, a skyline at dusk, neon and chrome ===== */
+Object.assign(TPACKS,{coast:['Neon Coast','#ff4fa8','#ff9a3d','rgba(255,79,168,.20)','rgba(255,154,61,.16)','sparks','Sunset on the coast','']});
+Object.assign(TEMO,{coast:['🌴','🌅','🕶️']});
+TSCENE.coast={sky:['#1d0b45','#c23a86'],orb:'retrosun',land:'city',props:[['🌴',.9,.72,74],['🌴',.66,.8,48]]};
+HTH.coast={sky:['#1b0a40','#b8327e','#ff9e5a'],cel:'none',city:'#2a1045',ground:'#5a2560',lights:'neon',props:['palm','palm'],pt:null,hat:'headphones',night:0,sea:1,seaC:['#ff7a8c','#5a1d6e']};
+/* ---------- the home stage: a sunset over the water, then palms, a chrome car and reflections in front ---------- */
+const NC2={birds:null,heli:-1,cars:[]};
+function ncPalm(x,px,py,h,lean,t,ph,col,rim){/* trunk: a curved, ringed trunk */const tx=px+lean*h,ty=py-h;x.strokeStyle=col;x.lineCap='round';
+  for(let i=0;i<14;i++){const u0=i/14,u1=(i+1)/14;const bx=(u)=>px+lean*h*u*u,by=(u)=>py-h*u;x.lineWidth=Math.max(2,h*.055*(1-u0*.45));x.beginPath();x.moveTo(bx(u0),by(u0));x.lineTo(bx(u1),by(u1)+1);x.stroke()}
+  if(rim){x.strokeStyle=rim;x.globalAlpha=.35;x.lineWidth=Math.max(1,h*.012);x.beginPath();for(let i=0;i<=14;i++){const u=i/14;const X=px+lean*h*u*u+h*.02*(1-u*.4),Y=py-h*u;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.globalAlpha=1}
+  /* fronds: nine arching leaves that sway */const sw=Math.sin(t*1.1+ph)*.06;x.fillStyle=col;
+  for(let i=0;i<9;i++){const a=-Math.PI/2+(i-4)*.42+sw*(i%2?1:-1)+(lean*.4);const L=h*(.42+((i*37)%7)/40);const droop=L*(.35+Math.abs(i-4)*.08);
+    const ex=tx+Math.cos(a)*L,ey=ty+Math.sin(a)*L*.55+droop;const mx=tx+Math.cos(a)*L*.5,my=ty+Math.sin(a)*L*.5-L*.12;const w=L*.11;
+    x.beginPath();x.moveTo(tx,ty);x.quadraticCurveTo(mx-Math.sin(a)*w,my+Math.cos(a)*w*.4,ex,ey);x.quadraticCurveTo(mx+Math.sin(a)*w,my-Math.cos(a)*w*.4,tx,ty);x.fill();
+    /* little leaflet ticks along each frond */x.strokeStyle=col;x.lineWidth=Math.max(1,h*.008);for(let k=1;k<6;k++){const u=k/6;const qx=(1-u)*(1-u)*tx+2*(1-u)*u*mx+u*u*ex,qy=(1-u)*(1-u)*ty+2*(1-u)*u*my+u*u*ey;x.beginPath();x.moveTo(qx,qy);x.lineTo(qx+Math.cos(a+1.2)*w*1.4,qy+Math.sin(a+1.2)*w*1.4+w);x.stroke();x.beginPath();x.moveTo(qx,qy);x.lineTo(qx+Math.cos(a-1.2)*w*1.4,qy+Math.sin(a-1.2)*w*1.4+w);x.stroke()}}
+  x.beginPath();x.arc(tx,ty+h*.02,h*.03,0,7);x.fill()}
+/* an original low sports coupe, seen from the side, chrome catching the sunset */
+function ncCar(x,cx,by,w,t){const h=w*.27;const L=cx-w/2,R=cx+w/2;const body=new Path2D();
+  body.moveTo(L+w*.02,by-h*.28);body.lineTo(L+w*.04,by-h*.52);body.quadraticCurveTo(L+w*.18,by-h*.6,L+w*.33,by-h*.62);body.lineTo(L+w*.43,by-h*.95);body.quadraticCurveTo(L+w*.56,by-h*1.04,L+w*.68,by-h*.94);body.lineTo(L+w*.8,by-h*.66);body.quadraticCurveTo(L+w*.95,by-h*.64,R-w*.01,by-h*.5);body.lineTo(R,by-h*.26);body.quadraticCurveTo(R,by-h*.08,R-w*.04,by-h*.08);body.lineTo(L+w*.05,by-h*.08);body.quadraticCurveTo(L+w*.01,by-h*.1,L+w*.02,by-h*.28);body.closePath();
+  /* reflection on the wet ground */x.save();x.globalAlpha=.22;x.translate(0,by*2-h*.1);x.scale(1,-1);x.fillStyle='#ff6fa8';x.fill(body);x.restore();
+  const g=x.createLinearGradient(0,by-h,0,by);g.addColorStop(0,'#ffd2a8');g.addColorStop(.25,'#c86aa8');g.addColorStop(.55,'#2a1040');g.addColorStop(.8,'#5a2a7a');g.addColorStop(1,'#140820');x.fillStyle=g;x.fill(body);
+  /* glass */const gl=new Path2D();gl.moveTo(L+w*.36,by-h*.64);gl.lineTo(L+w*.445,by-h*.9);gl.quadraticCurveTo(L+w*.56,by-h*.97,L+w*.66,by-h*.89);gl.lineTo(L+w*.75,by-h*.66);gl.closePath();const gg=x.createLinearGradient(L+w*.36,0,L+w*.75,0);gg.addColorStop(0,'#3a1a5a');gg.addColorStop(.5,'#ff9ac8');gg.addColorStop(.55,'#ffe0c0');gg.addColorStop(.62,'#4a2070');gg.addColorStop(1,'#2a0f45');x.fillStyle=gg;x.fill(gl);
+  x.strokeStyle='#140820';x.lineWidth=Math.max(1.5,w*.008);x.beginPath();x.moveTo(L+w*.56,by-h*.97);x.lineTo(L+w*.55,by-h*.64);x.stroke();
+  /* a chrome line down the side that catches the sun */const cl=x.createLinearGradient(L,0,R,0);cl.addColorStop(0,'#ffe9c8');cl.addColorStop(.4,'#ff8ac0');cl.addColorStop(.7,'#ffffff');cl.addColorStop(1,'#ff9a3d');x.strokeStyle=cl;x.lineWidth=Math.max(1.2,w*.006);x.beginPath();x.moveTo(L+w*.05,by-h*.42);x.quadraticCurveTo(cx,by-h*.47,R-w*.02,by-h*.4);x.stroke();
+  /* taillight bar glowing at the back, headlight at the front */const tl=x.createRadialGradient(R-w*.01,by-h*.36,0,R-w*.01,by-h*.36,w*.12);tl.addColorStop(0,'rgba(255,40,80,.9)');tl.addColorStop(1,'rgba(255,40,80,0)');x.fillStyle=tl;x.fillRect(R-w*.14,by-h*.6,w*.26,h*.5);x.fillStyle='#ff2850';x.fillRect(R-w*.025,by-h*.42,w*.022,h*.12);
+  x.fillStyle='rgba(255,240,210,.9)';x.beginPath();x.ellipse(L+w*.035,by-h*.36,w*.012,h*.05,0,0,7);x.fill();
+  /* wheels with spoked chrome rims */for(const wx of[L+w*.2,R-w*.2]){const r=h*.34;x.fillStyle='#0c0612';x.beginPath();x.arc(wx,by-r*.92,r,0,7);x.fill();const rg=x.createRadialGradient(wx-r*.2,by-r*1.1,r*.05,wx,by-r*.92,r*.68);rg.addColorStop(0,'#ffffff');rg.addColorStop(.4,'#ffc0dc');rg.addColorStop(1,'#6a3a7a');x.fillStyle=rg;x.beginPath();x.arc(wx,by-r*.92,r*.66,0,7);x.fill();
+    x.strokeStyle='rgba(40,16,60,.75)';x.lineWidth=Math.max(.8,r*.05);for(let i=0;i<10;i++){const a=i/10*Math.PI*2+t*.0;x.beginPath();x.moveTo(wx,by-r*.92);x.lineTo(wx+Math.cos(a)*r*.62,by-r*.92+Math.sin(a)*r*.62);x.stroke()}x.fillStyle='#fff';x.beginPath();x.arc(wx,by-r*.92,r*.12,0,7);x.fill()}
+  /* a glint that slides along the roof now and then */const gp=((t*.18)%1.6);if(gp<1){const gx=L+w*(.38+gp*.32),gy=by-h*(.92+Math.sin(gp*Math.PI)*.06);const sg=x.createRadialGradient(gx,gy,0,gx,gy,w*.04);sg.addColorStop(0,'rgba(255,255,255,.95)');sg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sg;x.fillRect(gx-w*.05,gy-w*.05,w*.1,w*.1)}}
+{const _s=hLifeSky;hLifeSky=function(x,W,H,hz,t,dt,C,id,mob){if(id!=='coast')return _s.apply(this,arguments);
+  /* the sun, half-set into the sea, with banded glow */const cx=W*(mob?.66:.6),R=Math.min(W,H)*(mob?.2:.17),cy=hz-R*.25;const gl=x.createRadialGradient(cx,cy,R*.4,cx,cy,R*4.2);gl.addColorStop(0,'rgba(255,190,110,.65)');gl.addColorStop(.35,'rgba(255,110,140,.25)');gl.addColorStop(1,'rgba(255,90,160,0)');x.fillStyle=gl;x.fillRect(0,0,W,hz+R);
+  x.save();x.beginPath();x.rect(0,0,W,hz);x.clip();const sg=x.createLinearGradient(0,cy-R,0,cy+R);sg.addColorStop(0,'#fff2a8');sg.addColorStop(.45,'#ffb347');sg.addColorStop(1,'#ff4f8b');x.fillStyle=sg;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+  x.fillStyle=C.sky[2];for(let i=0;i<5;i++){const yy=cy+R*(.12+i*.17)+((t*6)%(R*.17));x.globalAlpha=.85;x.fillRect(cx-R*1.1,yy,R*2.2,R*(.025+i*.016))}x.globalAlpha=1;x.restore();
+  /* long, thin clouds lit from below */for(let i=0;i<5;i++){const ph=i*1.7;const yy=hz*(.16+i*.1);const ox=((t*(4+i)+i*230)%(W+600))-300;const cg=x.createLinearGradient(0,yy-8,0,yy+10);cg.addColorStop(0,'rgba(120,40,130,.55)');cg.addColorStop(1,'rgba(255,150,150,.55)');x.fillStyle=cg;x.beginPath();x.ellipse(ox,yy,180+i*30,6+i%2*3,0,0,7);x.fill();x.beginPath();x.ellipse(ox+90,yy-6,90,5,0,0,7);x.fill()}
+  /* seagulls drifting across */if(!NC2.birds)NC2.birds=Array.from({length:6},(_,i)=>({x:Math.random(),y:.18+Math.random()*.3,s:.012+Math.random()*.01,p:Math.random()*6}));for(const b of NC2.birds){b.x+=b.s*dt;if(b.x>1.1)b.x=-.1;const bx=b.x*W,by=b.y*hz,f=Math.sin(t*6+b.p)*4,sz=mob?6:8;x.strokeStyle='rgba(30,10,40,.8)';x.lineWidth=1.6;x.beginPath();x.moveTo(bx-sz,by-f*.5);x.quadraticCurveTo(bx-sz*.4,by-sz*.6-f,bx,by);x.quadraticCurveTo(bx+sz*.4,by-sz*.6-f,bx+sz,by-f*.5);x.stroke()}
+  /* a helicopter now and then, blinking */if(NC2.heli<0&&Math.random()<dt/14)NC2.heli=0;if(NC2.heli>=0){NC2.heli+=dt;const k=NC2.heli/22;if(k>1)NC2.heli=-1;else{const hx=W*(1.05-k*1.15),hy=hz*(.12+Math.sin(k*3)*.03);x.fillStyle='#1a0a2a';x.beginPath();x.ellipse(hx,hy,11,5,0,0,7);x.fill();x.fillRect(hx+8,hy-1.5,16,3);x.fillRect(hx+22,hy-5,2,7);x.strokeStyle='rgba(26,10,42,.7)';x.lineWidth=1.5;x.beginPath();x.moveTo(hx-14+Math.sin(t*40)*3,hy-7);x.lineTo(hx+14-Math.sin(t*40)*3,hy-7);x.stroke();if(Math.sin(t*6)>.6){x.fillStyle='#ff3050';x.beginPath();x.arc(hx-2,hy+5,2,0,7);x.fill()}}}
+  return _s.apply(this,arguments)}}
+{const _l=hLife;hLife=function(x,W,H,hz,cTop,t,dt,C,id,mob){const r=_l.apply(this,arguments);if(id!=='coast'||RM)return r;try{
+  /* the sun's reflection glittering on the wet court */const cx=W*(mob?.66:.6);for(let i=0;i<14;i++){const yy=cTop+4+i*((H-cTop)/14);const w=(14-i)*W*.004+W*.02;const a=.32*(1-i/14)*(.6+.4*Math.sin(t*3+i*1.7));x.fillStyle=`rgba(255,${170-i*5},${120+i*4},${a})`;x.fillRect(cx-w/2+Math.sin(t*2+i)*4,yy,w,2.2)}
+  /* a ferris wheel on the pier, its lights chasing round */if(!mob){const fx=W*.53,fr=hz*.2,fy=hz-fr-4;x.save();x.globalAlpha=.95;x.strokeStyle='#2a0f45';x.lineWidth=3;x.beginPath();x.moveTo(fx-fr*.55,hz);x.lineTo(fx,fy);x.lineTo(fx+fr*.55,hz);x.stroke();x.beginPath();x.arc(fx,fy,fr,0,7);x.stroke();
+    for(let i=0;i<16;i++){const a=i/16*Math.PI*2+t*.12;const px=fx+Math.cos(a)*fr,py=fy+Math.sin(a)*fr;x.strokeStyle='rgba(42,15,69,.8)';x.lineWidth=1;x.beginPath();x.moveTo(fx,fy);x.lineTo(px,py);x.stroke();const lit=((i+Math.floor(t*6))%4)===0;x.fillStyle=lit?'#ffffff':i%2?'#2ee6d6':'#ff4fa8';x.shadowColor=x.fillStyle;x.shadowBlur=lit?12:6;x.beginPath();x.arc(px,py,lit?3:2.2,0,7);x.fill()}x.shadowBlur=0;x.restore()}
+  /* traffic on the coast road: headlights one way, taillights the other, with light trails */const ry=hz+1;if(!NC2.cars.length)NC2.cars=Array.from({length:mob?7:14},(_,i)=>({x:Math.random(),d:i%2?1:-1,s:.04+Math.random()*.05}));
+  for(const c of NC2.cars){c.x+=c.d*c.s*dt;if(c.x>1.05)c.x=-.05;if(c.x<-.05)c.x=1.05;const px=c.x*W,py=ry+(c.d>0?2:-1);const col=c.d>0?'255,240,210':'255,50,80';const tr=x.createLinearGradient(px,0,px-c.d*W*.05,0);tr.addColorStop(0,`rgba(${col},.85)`);tr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=tr;x.fillRect(Math.min(px,px-c.d*W*.05),py-1,W*.05,2);x.fillStyle=`rgb(${col})`;x.beginPath();x.arc(px,py,1.6,0,7);x.fill()}
+  /* a soft flare off the sun across the lens */if(!mob){const sx=W*.6,sy=hz-Math.min(W,H)*.04;[[.25,18,'255,180,120',.18],[.5,10,'255,79,168',.2],[.8,26,'46,230,214',.1],[1.05,8,'255,240,200',.25]].forEach(([k,r,c,a])=>{const fx2=sx+(W*.3-sx)*k,fy2=sy+(H*.72-sy)*k;const fg=x.createRadialGradient(fx2,fy2,0,fx2,fy2,r*(1+.08*Math.sin(t+k*5)));fg.addColorStop(0,`rgba(${c},${a})`);fg.addColorStop(1,`rgba(${c},0)`);x.fillStyle=fg;x.beginPath();x.arc(fx2,fy2,r*1.1,0,7);x.fill()})}
+  /* palms: a big pair on the right, one leaning in on the left */const pc='#1a0a2c',rim='#ff7aa8';if(mob){ncPalm(x,W*1.02,H*1.02,H*.36,-.2,t,0,pc,rim)}else{ncPalm(x,W*.965,H*1.02,H*.78,-.16,t,0,pc,rim);ncPalm(x,W*.9,H*1.02,H*.56,-.05,t,1.6,pc,rim);ncPalm(x,W*.02,H*1.02,H*.7,.14,t,3.1,pc,rim)}
+  /* the car, parked on the court's edge, chrome catching the light */if(!mob){const cw=Math.min(W*.2,360);ncCar(x,W*.71,H*.985,cw,t)}
+  /* a neon sign on a rooftop, flickering now and then */const nx=W*(mob?.3:.79),ny=hz*.58;const on=Math.sin(t*.7)>-.92||Math.random()<.5;x.save();x.font=`italic 900 ${Math.round(Math.min(W,H)*(mob?.05:.052))}px "Inter Display",Inter,system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+    if(on){x.shadowColor='#ff4fa8';x.shadowBlur=18;x.fillStyle='#ffd0ea';x.fillText('HALL PASS',nx,ny);x.shadowColor='#2ee6d6';x.shadowBlur=14;x.fillStyle='rgba(180,255,248,.95)';x.font=x.font.replace(/\d+px/,m=>Math.round(parseInt(m)*.5)+'px');x.fillText('· OPEN LATE ·',nx,ny+Math.min(W,H)*.04)}
+    else{x.fillStyle='rgba(120,60,110,.7)';x.fillText('HALL PASS',nx,ny)}x.restore()}catch(e){}return r}}
+/* the water takes the sunset's colours (the summer theme keeps its blue) */
+/* ---------- site decorations: garland, corner art, ground strip, pattern, critters ---------- */
+TH_G.coast=c=>`<path d="M0 8 Q20 18 40 8 T80 8 T120 8 T160 8" fill="none" stroke="#ff4fa8" stroke-width="2.5" class="thn"/><path d="M0 14 Q20 24 40 14 T80 14 T120 14 T160 14" fill="none" stroke="#2ee6d6" stroke-width="1.5" opacity=".8" class="thn" style="--d:.6s"/>${[[30,1],[110,0]].map(([x,f],i)=>`<g class="ths" style="--d:${i*.7}s" transform="translate(${x} 16)"><path d="M0 0 q1 10 -1 22" stroke="${f?'#ff4fa8':'#2ee6d6'}" stroke-width="2" fill="none"/>${[-60,-25,10,45,80].map(a=>`<path transform="rotate(${a})" d="M0 0 q8 -6 15 1 q-8 -2 -15 -1z" fill="${f?'#ff4fa8':'#2ee6d6'}"/>`).join('')}</g>`).join('')}`;
+TH_A.coastcar=()=>`<defs><linearGradient id="ncb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2a8"/><stop offset=".3" stop-color="#c86aa8"/><stop offset=".6" stop-color="#2a1040"/><stop offset="1" stop-color="#140820"/></linearGradient><linearGradient id="ncg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a1a5a"/><stop offset=".5" stop-color="#ff9ac8"/><stop offset=".56" stop-color="#ffe0c0"/><stop offset="1" stop-color="#2a0f45"/></linearGradient></defs>
+ <ellipse cx="110" cy="166" rx="104" ry="7" fill="rgba(255,79,168,.25)"/><path d="M36 168 Q40 120 30 60" stroke="#1a0a2c" stroke-width="7" fill="none" stroke-linecap="round"/>${[-150,-115,-80,-45,-10,25].map(a=>`<path transform="rotate(${a} 30 60)" d="M30 60 q34 -18 62 6 q-30 -8 -62 -6z" fill="#1a0a2c"/>`).join('')}
+ <path d="M60 158 L62 146 Q80 141 98 140 L112 124 Q132 118 152 124 L168 139 Q196 140 210 146 L212 156 Q212 162 206 162 L64 162 Q58 162 60 158z" fill="url(#ncb)"/><path d="M116 139 L124 127 Q138 123 150 127 L160 139z" fill="url(#ncg)"/><path d="M66 150 Q136 146 208 150" stroke="#ffe9c8" stroke-width="1.6" fill="none"/>
+ <rect x="206" y="147" width="5" height="5" fill="#ff2850"/><ellipse cx="212" cy="150" rx="12" ry="7" fill="rgba(255,40,80,.35)"/>${[90,184].map(x=>`<circle cx="${x}" cy="160" r="11" fill="#0c0612"/><circle cx="${x}" cy="160" r="7" fill="#e8b8d8"/><circle cx="${x}" cy="160" r="2" fill="#fff"/>`).join('')}`;
+TH_A.coastsky=()=>`<defs><linearGradient id="ncs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient></defs>
+ <ellipse cx="110" cy="166" rx="104" ry="7" fill="rgba(255,79,168,.25)"/><circle cx="70" cy="120" r="44" fill="url(#ncs)" opacity=".9"/>${[0,1,2,3].map(i=>`<rect x="20" y="${126+i*9}" width="100" height="${2+i}" fill="#2a1045"/>`).join('')}
+ <path d="M96 168 V70 h40 v-14 h6 v-10 h4 v10 h6 v14 h40 V168z" fill="#2a1045"/><path d="M104 168 V80 M184 168 V80" stroke="#ff4fa8" stroke-width="1.5" opacity=".7"/>${Array.from({length:7},(_,r)=>Array.from({length:6},(_,c)=>`<rect x="${110+c*11}" y="${86+r*11}" width="6" height="6" fill="${(r*3+c)%4?'#ffd08a':'#3a1a5a'}" opacity=".85"/>`).join('')).join('')}
+ <g class="thn"><text x="146" y="66" text-anchor="middle" font-size="9" font-weight="900" font-style="italic" fill="#ffd0ea" style="filter:drop-shadow(0 0 3px #ff4fa8)" font-family="system-ui">HALL PASS</text></g>
+ <path d="M200 168 Q204 120 192 74" stroke="#1a0a2c" stroke-width="5" fill="none" stroke-linecap="round"/>${[-160,-120,-80,-40,0].map(a=>`<path transform="rotate(${a} 192 74)" d="M192 74 q26 -14 48 4 q-24 -6 -48 -4z" fill="#1a0a2c"/>`).join('')}`;
+TH_A.coastpier=()=>`<ellipse cx="110" cy="166" rx="104" ry="7" fill="rgba(255,79,168,.25)"/><path d="M10 150 h200 v6 h-200z" fill="#2a1045"/>${[20,60,100,140,180].map(x=>`<path d="M${x} 156 v12" stroke="#2a1045" stroke-width="4"/>`).join('')}
+ <g transform="translate(110 80)"><circle r="62" fill="none" stroke="#2a1045" stroke-width="4"/><circle r="56" fill="none" stroke="#ff4fa8" stroke-width="1.5" class="thn"/>${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return`<path d="M0 0 L${(Math.cos(a)*62).toFixed(1)} ${(Math.sin(a)*62).toFixed(1)}" stroke="#2a1045" stroke-width="2"/><rect x="${(Math.cos(a)*62-6).toFixed(1)}" y="${(Math.sin(a)*62-4).toFixed(1)}" width="12" height="9" rx="2" fill="${i%2?'#2ee6d6':'#ff9a3d'}"/>`}).join('')}<circle r="7" fill="#ff4fa8"/></g><path d="M80 150 L110 80 L140 150" stroke="#2a1045" stroke-width="5" fill="none"/>`;
+TH_GR.coast=`<path d="M0 22 Q50 16 100 22 T200 22 T300 22 T400 22 V40 H0z" fill="#3a1250"/><path d="M0 22 Q50 16 100 22 T200 22 T300 22 T400 22" stroke="#ff7aa8" stroke-width="1.2" fill="none" opacity=".8"/><path d="M0 30 h400" stroke="#2ee6d6" stroke-width=".8" stroke-dasharray="6 10" opacity=".5"/><path d="M0 34 V40 H400 V34 Q300 30 200 34 T0 34z" fill="#c26a7a"/>`;
+TH_PAT.palm=`<g fill='%23ff4fa8' fill-opacity='.05'><path d='M22 30q2-10-1-20' fill='none' stroke='%23ff4fa8' stroke-opacity='.05' stroke-width='2'/><path d='M21 10q8-6 14 1q-7-2-14-1zM21 10q-8-6-14 1q7-2 14-1zM21 10q4-8 11-7q-6 2-11 7z'/><circle cx='80' cy='72' r='3'/></g>`;
+TH_PATSET.coast='palm';TH_CRIT.coast=['gull','plane','spark'];
+TH_SET.coast={g:['coast'],L:'coastpier',R:'coastsky',hat:'shades',gr:'coast'};
+/* the left corner car would repeat the one on the home stage, so on the home page the left corner shows a palm instead */
 
 /* ============ ROUTING ============ */
 function go(v){SIM=null;RUN++;leaveOnline();CURV=v;if(v==='home')renderHome();window.scrollTo({top:0})}
