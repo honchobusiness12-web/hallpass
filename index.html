@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1796409548">
+<meta name="hp-build" content="1796417345">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -6439,6 +6439,32 @@ html[data-theme2="coast"] .h5props{display:none}
 .gfqmhint{margin:-4px 0 10px}
 @media (min-width:900px){.gfop{width:min(580px,calc(100% - 20px));columns:2;column-gap:14px}.gfop-h,.gfop-n{column-span:all}.gfop-s{break-inside:avoid}}
 
+/* ===== Soccer 7: match UI ===== */
+.scgame .scbug{gap:8px}
+.scgame .scbt{padding:6px 12px;border-radius:12px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.25)}
+.scgame .scsc{font-size:24px;min-width:72px;padding:3px 10px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);letter-spacing:.02em}
+.scgame .sccl{font-weight:900;background:#ffd23f;color:#1a1200;box-shadow:0 0 0 3px rgba(255,210,63,.18)}
+.sc7strip{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px);pointer-events:none}
+.sc7strip span{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(6,10,22,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:11.5px;color:#fff;font-variant-numeric:tabular-nums}
+.sc7strip em{font-style:normal;font-size:10px;letter-spacing:.07em;text-transform:uppercase;opacity:.6}
+.sc7strip small{font-size:11.5px;font-weight:700}
+.sc7bar{display:inline-block;width:64px;height:6px;border-radius:99px;background:var(--c2);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sc7bar b{display:block;height:100%;width:var(--a);background:var(--c1);transition:width .6s ease}
+.scgame .scsay{top:40px;font-size:14px;padding:8px 16px;border:1px solid rgba(255,255,255,.12)}
+.scpad button.fin{background:rgba(125,211,252,.25);border-color:rgba(125,211,252,.5)}
+.scpad button{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .08s}
+.scpad button.big{background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.2),rgba(14,22,44,.8) 70%)}
+.scpad button.big.go{background:radial-gradient(circle at 50% 35%,#ffd27a,#ff9f1c 70%);color:#1a1000}
+.sckeys{gap:6px 10px;margin:12px 0 4px}
+.sckeys span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.75)}
+.sckeys kbd{margin-right:0;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.14);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+@media (max-width:640px){.scgame .scsay{top:auto;bottom:150px;font-size:12.5px}.sc7strip{left:auto;right:6px;top:6px;bottom:auto;gap:4px}.sc7strip span{padding:4px 8px;font-size:10.5px}.sc7strip span:nth-child(n+3){display:none}.sc7bar{width:44px}.scgame .scsc{font-size:19px;min-width:54px}}
+
+.scgame .scsc{white-space:nowrap}
+.scpad{grid-template-areas:"r l t" "f s p"}
+.scpad [data-sb="r"]{grid-area:r}.scpad [data-sb="l"]{grid-area:l}.scpad [data-sb="t"]{grid-area:t}.scpad [data-sb="f"]{grid-area:f;justify-self:center;align-self:center}.scpad [data-sb="s"]{grid-area:s}.scpad [data-sb="p"]{grid-area:p}
+@media (max-width:640px){.scgame .scsc{font-size:17px;min-width:0;padding:3px 7px}.scgame .scbt{padding:5px 7px}.scgame .scbug{gap:5px}.sc7strip span:nth-child(n+2){display:none}}
+
 </style>
 
 </head>
@@ -9493,6 +9519,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "17.2", "d": "2026-12-04", "t": "Soccer: much better passing and shooting", "b": "Passing in soccer is smarter and crisper. Passes go to the teammate you point at, avoid passes a defender would cut out, and are aimed at where a running teammate will be, so he takes it in stride. A dotted line and a blue ring show who your pass will go to before you press it. Through balls go into the space in front of a runner, crosses find whoever is attacking the box, and passes move quicker along the ground. The player you pass to now goes to meet the ball, and pressing pass or shoot while the ball is on its way plays it first time. Shooting has a new meter over your player: release in the green for a perfect strike, which is much harder for the keeper to save. Hold the stick up or down to pick a corner, or let it pick the side the keeper isn't covering. Press E (or the new Finesse button) for a curling shot. The match screen has a sharper scoreboard, live possession and shots, controls that change with what you're doing, quick callouts like Perfect strike and One-touch, and tidier touch buttons."},
  {"v": "17.1", "d": "2026-12-04", "t": "Online football: you play defense now, and it runs smoother", "b": "In online football, the side on defense no longer just picks a play and watches. Pick the position you want to play on the call screen (D-Line, Linebacker, Corner or Safety), then control your yellow-ringed defender: move with WASD or the stick, hold Shift to sprint, Space tackles or jumps for the ball, J swims past a blocker and Q switches to the defender nearest the ball. Pick it off and you run it back yourself. Your own player moves the instant you do, and everything else on the field glides smoothly between updates instead of jumping. Online games also send far fewer messages, which cuts lag and dropped connections when lots of people are playing at once. On slower computers, football now lowers its picture sharpness a step when frames start running long, so the game stays smooth."},
  {"v": "17.0", "d": "2026-12-03", "t": "Golf: real holes, turns, match play and overtime", "b": "Holing out in Golf finally looks right. The cup is a real hole now, with a lip, an inner wall and depth. The ball rattles off the inside wall, drops to the bottom and bounces, and the flag lifts out as it falls. When a putt is tracking at the hole, the game slips into slow motion, and holing out at par or better sets off a burst of sparkles. Online golf now has three modes the host picks, in a room or right after a quick match pairs you up: Take turns (everyone plays the same hole one putt at a time, so nobody can run ahead), Match play (win holes, not strokes) and Speed race (everyone at once). A bar on the course shows whose turn it is, and a shot clock keeps things moving. When you take turns, your ball can smack into someone else's and send it rolling (into the water goes back with no penalty, and into the cup counts). A tie at the top goes to sudden-death overtime, and if everyone else quits, the match ends and you win. Also fixed: moving on to the next world no longer freezes the game."},
  {"v": "16.9", "d": "2026-12-03", "t": "New theme: Neon Coast", "b": "A brand-new theme, Neon Coast: the sun sets into the sea behind a glowing city skyline, palms sway along a wet beach court, a ferris wheel spins on the pier, headlights stream along the coast road, gulls and a helicopter cross the sky, and a chrome sports car catches the light. Everything else gets the sunset treatment too, with dusk colors, neon edges, a palm-lined garland and a boardwalk along the bottom of the page."},
@@ -11167,7 +11194,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1796409548';
+const BUILD='1796417345';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -25628,6 +25655,96 @@ function scBench(c){const xi=scXI(c);return[...c.xi,...c.bench].filter(p=>!xi.in
 /* the thrower follows through: arms come over the top after the release */
 {const _p=scPose;scPose=function(g,p,t){const J=_p.apply(this,arguments);if(p.thrw>0){const k=1-p.thrw/.35;for(const sg of[1,-1]){const sh=sg>0?J.shL:J.shR;const hand=sv3(sv3(sv3(sh,[0,0,1],.55-k*.75),J.f,.1+k*.45),J.s,sg*.06);const [el,hd]=scIK(sh,hand,.29,.28,sv3n(sv3(J.f,[0,0,1],-.3)));J['el'+sg]=el;J['hd'+sg]=hd}}return J}}
 {const _st=scStep;scStep=function(g,dt){if(g&&g.T)for(const T of g.T)for(const p of T.pl)if(p.thrw>0)p.thrw=Math.max(0,p.thrw-dt);return _st.apply(this,arguments)}}
+
+/* ===== Soccer 7: smarter passing (aim assist, passes led into a runner's stride, through balls into space, one-touch play),
+   a shot meter with a sweet spot, corner aiming and finesse shots, receiving help, and a sharper match UI ===== */
+const SC7_ARR=11.5;const SC7={q:null,rcv:null,pk:null,pkT:-1,tips:[],fin:0,stat:{pass:0,good:0}};
+/* how long a ground pass takes to cover d metres when it leaves at v0 (same rolling model as scPassV) */
+function sc7Flight(v0,d){let v=v0,x=0,t=0;const dt=.02;while(x<d&&v>.25&&t<7){x+=v*dt;v=Math.max(0,v-(1.1+v*.3)*dt);t+=dt}return x>=d?t:7}
+const sc7In=(x,y)=>[scCl(x,1.2,SC_L-1.2),scCl(y,1.2,SC_W-1.2)];
+/* where a moving teammate will be when the ball gets there */
+function sc7Lead(g,p,q,arr){const b=g.b;let tx=q.x,ty=q.y;const run=Math.hypot(q.vx,q.vy)>1.2;for(let k=0;k<5;k++){const d=Math.hypot(tx-b.x,ty-b.y);const v0=scCl(scPassV(d,arr),6,27);const t=sc7Flight(v0,d);if(!run)break;[tx,ty]=sc7In(q.x+q.vx*t*.9,q.y+q.vy*t*.9)}return[tx,ty]}
+/* a through ball: into the space in front of the runner, weighted to arrive in stride */
+function sc7Space(g,p,q){const T=p.t,b=g.b;let dx=q.vx,dy=q.vy;const sp=Math.hypot(dx,dy);const gx=T.dir;
+  let ux,uy;if(sp>1.5){ux=dx/sp*.6+gx*.4;uy=dy/sp*.6}else{const jx=SCX.joy.x,jy=SCX.joy.y;const jm=Math.hypot(jx,jy);ux=gx*.75+(jm>.2?jx/jm*.25:0);uy=(jm>.2?jy/jm*.35:0)+(SC_W/2-q.y)/SC_W*.3}
+  const ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;let lead=7;let tx=q.x,ty=q.y;for(let k=0;k<4;k++){[tx,ty]=sc7In(q.x+ux*lead,q.y+uy*lead);const d=Math.hypot(tx-b.x,ty-b.y);const t=sc7Flight(scCl(scPassV(d,5.5),6,27),d);lead=scCl(6.6*t,4,17)}
+  /* keep it out of the keeper's hands and in front of the goal line */const gl=scGoalX(T);if(scU(T,tx)>.95)tx=gl-T.dir*6;return sc7In(tx,ty)}
+/* how likely a defender gets to the ball's path before the ball does */
+function sc7Risk(g,p,tx,ty,arr){const b=g.b,O=scOther(g,p.t);const d=Math.hypot(tx-b.x,ty-b.y);if(d<1)return 0;const v0=scCl(scPassV(d,arr),6,27);let risk=0;const ux=(tx-b.x)/d,uy=(ty-b.y)/d;
+  let v=v0,x=0,t=0;const dt=.05;while(x<d&&t<6){x+=v*dt;v=Math.max(.3,v-(1.1+v*.3)*dt);t+=dt;if(((t/dt)|0)%3)continue;const px=b.x+ux*x,py=b.y+uy*x;
+    for(const o of O.pl){if(o.stun>0)continue;const od=Math.hypot(o.x+o.vx*.2-px,o.y+o.vy*.2-py)-.95;const to=Math.max(0,od)/(o.role==='GK'?5.5:7.2)+.18;if(to<t)risk=Math.max(risk,Math.min(1.5,(t-to)*1.4))}}return risk}
+/* pick who the pass goes to: where you point, then who is open, then who is going forward */
+function sc7Pick(g,p,mode){const T=p.t;const jx=SCX.joy.x,jy=SCX.joy.y;const jm=Math.hypot(jx,jy);const aim=jm>.2;const ja=aim?Math.atan2(jy,jx):p.face;const cone=aim?1.15:1.55;let best=null,bs=-1e9;
+  for(const q of T.pl){if(q===p||q.stun>0)continue;const [lx,ly]=mode==='through'?sc7Space(g,p,q):sc7Lead(g,p,q,SC7_ARR);const dx=lx-p.x,dy=ly-p.y,d=Math.hypot(dx,dy);if(d<3.5||d>(mode==='lob'?62:52))continue;
+    const da=Math.abs(scA(Math.atan2(dy,dx)-ja));if(da>cone)continue;const lane=mode==='lob'?1:scLane(g,p,lx,ly,15);const risk=mode==='lob'?0:sc7Risk(g,p,lx,ly,mode==='through'?SC7_ARR*.6:SC7_ARR);const open=Math.min(6,scOpenness(g,T,lx,ly));const fwd=(scU(T,lx)-scU(T,p.x));
+    const s=-risk*(aim?3:4.5)-da*(aim?4.2:2.4)-d*(aim?.03:.045)+scCl(lane,-2,3)*.6+open*.18+fwd*(aim?1:1.6)+(d>34?-.8:0)+(q.role==='GK'?-3:0)+(mode==='through'&&fwd>0?1:0)+(mode==='through'&&fwd<=0?-3:0);if(s>bs){bs=s;best={q,tx:lx,ty:ly,s}}}return best}
+function sc7Ok(g,p){return g.st==='play'&&g.b.own===p&&g.ctl===p&&p.t===g.me}
+/* ---------- the user's actions ---------- */
+{const _a=scUserAct;scUserAct=function(g,act,pw){const p=g.ctl;if(!p||g.over||SC7.off)return _a.apply(this,arguments);const b=g.b;
+  /* one-touch: press pass or shoot while the ball is on its way to you */
+  if(g.st==='play'&&!b.own&&g.pass&&g.pass.team===g.me&&g.pass.to===p&&g.t-g.pass.t<3&&(act==='pass'||act==='switch'||act==='through'||act==='slide'||act==='shot'||act==='lob')){SC7.q={act:act==='switch'?'pass':act==='slide'?'shot':act,pw:act==='slide'||act==='shot'?(pw!=null&&act==='shot'?pw:.72):pw,t:g.t};sc7Tip(g,p,'One-touch','#7dd3fc');scSnd('ui');return}
+  if(!sc7Ok(g,p))return _a.apply(this,arguments);
+  if(act==='pass'||act==='through'){const pk=sc7Pick(g,p,act);if(!pk)return _a.apply(this,arguments);const drive=act==='pass'&&pw>1?pw:1;const q=pk.q;
+    if(!scKick(g,p,act,pk.tx,pk.ty,drive,q))return;/* a cleaner strike than the base error: only pressure and passing skill pull it off line */
+    const pd=Math.hypot(pk.tx-b.x,pk.ty-b.y);const a0=Math.atan2(pk.ty-b.y,pk.tx-b.x),hs=act==='through'?Math.hypot(b.vx,b.vy):scCl(scPassV(pd,SC7_ARR)*drive,7,28);const err=((1-p.A.pas)*.032+scPress(g,p)*.022+(Math.hypot(pk.tx-b.x,pk.ty-b.y)>32?.012:0))*scGauss();const a=a0+err;b.vx=Math.cos(a)*hs;b.vy=Math.sin(a)*hs;
+    g.ctl=q;SCX.lock=g.t+.55;SC7.rcv={q,t:g.t,tx:pk.tx,ty:pk.ty};SC7.stat.pass++;if(act==='through')sc7Tip(g,p,'Through ball','#ffd23f');return}
+  if(act==='lob'){const pk=sc7Pick(g,p,'lob');const cross=scU(p.t,p.x)>.7&&Math.abs(p.y-SC_W/2)>12;if(cross&&(!pk||scU(p.t,pk.q.x)<.75)){const gx=scGoalX(p.t);/* cross to the far side of the box, toward whoever is attacking it */const box=p.t.pl.filter(q=>q!==p&&scU(p.t,q.x)>.78&&Math.abs(q.y-SC_W/2)<14).sort((x,y)=>Math.abs(x.y-SC_W/2)-Math.abs(y.y-SC_W/2))[0];const tx=box?box.x+box.vx*.6:gx-p.t.dir*8,ty=box?box.y:SC_W/2+(p.y<SC_W/2?3:-3);scKick(g,p,'cross',tx,ty,1,box||null);if(box){g.ctl=box;SCX.lock=g.t+.6}sc7Tip(g,p,'Cross','#ffd23f');return}
+    if(pk){scKick(g,p,'lob',pk.tx,pk.ty,1,pk.q);g.ctl=pk.q;SCX.lock=g.t+.6;SC7.rcv={q:pk.q,t:g.t};return}return _a.apply(this,arguments)}
+  if(act==='shot'||act==='fin')return sc7Shoot(g,p,pw==null?.7:pw,act==='fin'||SC7.fin);
+  return _a.apply(this,arguments)}}
+/* shooting: aim at a corner with the stick (or let it pick the side the keeper isn't covering), release in the green zone for a clean strike */
+const SC7_SW=[.58,.82];
+function sc7Shoot(g,p,pw,fin){SC7.fin=0;const T=p.t,b=g.b;const gx=scGoalX(T);const O=scOther(g,T);const k=O.pl.find(q=>q.role==='GK');const jy=SCX.joy.y;let side;
+  if(Math.abs(jy)>=.25)side=Math.sign(jy);else{const kOff=k?k.y-SC_W/2:0;side=Math.abs(kOff)>.6?-Math.sign(kOff):(p.y<SC_W/2?1:-1)}
+  const aimY=SC_W/2+side*(fin?2.85:2.6)+(Math.abs(jy)>=.25?0:0);const sweet=pw>=SC7_SW[0]&&pw<=SC7_SW[1];const over=Math.max(0,pw-.88);
+  const tz=fin?scRn(.9,1.7):scCl(.3+(pw-.45)*1.6,.22,2.05);const d0=Math.hypot(gx-b.x,aimY-b.y);
+  if(!scKick(g,p,fin?'fin':'shot',gx,aimY,fin?Math.min(.75,pw):pw,null,tz))return;const pr=scPress(g,p);
+  const err=(.016+(1-p.A.sho)*.05+pr*.028+(fin?.008:0))*(sweet?.5:pw<SC7_SW[0]?.85:1)+over*.42+(d0>24?.012:0);
+  const hs=(fin?13:15)+Math.min(pw,1.05)*(fin?9:16);const ey=scGauss()*err*d0,ez=Math.abs(scGauss())*err*d0*.5*(over>0?1.7:.7);const ty2=aimY+ey;const dx=gx-b.x;const a=Math.atan2(ty2-b.y,dx);const d=Math.hypot(dx,ty2-b.y);const tf=d/hs;
+  b.vx=Math.cos(a)*hs;b.vy=Math.sin(a)*hs;b.vz=(tz+ez-b.z+.5*SC_G*tf*tf)/tf;b.spin=fin?(ty2>SC_W/2?1:-1)*(b.y<SC_W/2?1:-1)*scRn(.28,.45):0;
+  if(g.shot)g.shot.pf=sweet?1:0;sc7Tip(g,p,sweet?'Perfect strike':over>.06?'Too much power':pw<.4?'Weak shot':fin?'Finesse':'Shot','#'+(sweet?'3ddc84':over>.06?'ff6b6b':'ffffff'));if(sweet){g.cam&&(g.cam.sh=Math.max(g.cam.sh||0,.6))}}
+/* finesse shot on E (keyboard) */
+addEventListener('keydown',e=>{const g=SCX.g;if(!g||!$('#scCanvas')||e.repeat)return;const k=(e.key||'').toLowerCase();if(k!=='e'&&k!=='o')return;if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;e.preventDefault();if(g.st==='play'&&g.b.own===g.ctl){SC7.fin=1;SCX.hold=performance.now()}else scUserAct(g,'fin',.7)});
+addEventListener('keyup',e=>{const g=SCX.g;if(!g||!$('#scCanvas'))return;const k=(e.key||'').toLowerCase();if(k!=='e'&&k!=='o')return;if(SCX.hold!=null&&SC7.fin){const pw=Math.min(1.1,(performance.now()-SCX.hold)/900);SCX.hold=null;scUserAct(g,'fin',pw)}});
+/* one-touch: the queued action fires on the first touch */
+{const _g=scGain;scGain=function(g,p,hands){const r=_g.apply(this,arguments);try{if(SC7.q&&g.b.own===p&&p===g.ctl&&p.t===g.me&&!hands){const q=SC7.q;SC7.q=null;if(g.t-q.t<1.6){p.kcd=0;scUserAct(g,q.act,q.pw)}}else if(g.b.own&&g.b.own.t!==g.me)SC7.q=null;
+  if(SC7.rcv&&g.b.own===SC7.rcv.q&&p.t===g.me){SC7.stat.good++;SC7.rcv=null}else if(SC7.rcv&&g.b.own&&g.b.own.t!==g.me)SC7.rcv=null}catch(e){}return r}}
+/* receiving: the player you passed to goes to meet the ball, and the stick only nudges him */
+{const _m=scUserMove;scUserMove=function(g,p,dt){const R=SC7.rcv;if(!SC7.off&&R&&R.q===p&&!g.b.own&&g.pass&&g.pass.to===p&&g.t-R.t<3){const [x,y]=scChase(g,p);scMv(p,x+SCX.joy.x*1.4,y+SCX.joy.y*1.4,dt,SCX.spr?1:.95);p.uc=1;return true}return _m.apply(this,arguments)}}
+/* ---------- on-pitch UI: who you're passing to, the shot meter, and quick callouts ---------- */
+function sc7Tip(g,p,t,c){SC7.tips.push({t,c,x:p.x,y:p.y,at:performance.now()});if(SC7.tips.length>4)SC7.tips.shift()}
+{const _mk=scMarks;scMarks=function(x,g,t){const hold=SCX.hold;SCX.hold=null;try{_mk.apply(this,arguments)}finally{SCX.hold=hold}try{sc7Draw(x,g)}catch(e){}}}
+function sc7Draw(x,g){const u=g.ctl,b=g.b,now=performance.now();
+  /* the pass target, refreshed a few times a second */
+  if(u&&sc7Ok(g,u)&&SCX.hold==null){if(now-SC7.pkT>110){SC7.pkT=now;SC7.pk=sc7Pick(g,u,'pass')}const pk=SC7.pk;if(pk&&pk.q.t===u.t){const q=scP(pk.q.x,pk.q.y,0),k=q[2];const hl=SCX.ph!=null;const L=scP(pk.tx,pk.ty,0);const B=scP(b.x,b.y,0);
+      x.save();x.setLineDash([k*.25,k*.2]);x.lineDashOffset=-now/40;x.strokeStyle=hl?'rgba(125,211,252,.95)':'rgba(255,255,255,.38)';x.lineWidth=Math.max(1.5,k*(hl?.07:.045));x.beginPath();x.moveTo(B[0],B[1]);x.lineTo(L[0],L[1]);x.stroke();x.setLineDash([]);
+      const pu=1+Math.sin(now/160)*.08;x.strokeStyle=hl?'#7dd3fc':'rgba(125,211,252,.75)';x.lineWidth=Math.max(2,k*.06);x.beginPath();x.ellipse(q[0],q[1],k*.62*pu,k*.23*pu,0,0,7);x.stroke();
+      const hq=scP(pk.q.x,pk.q.y,2.35);x.fillStyle='#7dd3fc';x.beginPath();x.moveTo(hq[0],hq[1]+2);x.lineTo(hq[0]-k*.16,hq[1]-k*.2);x.lineTo(hq[0]+k*.16,hq[1]-k*.2);x.closePath();x.fill();x.restore()}}
+  /* the shot meter: an arc over the shooter with a green sweet spot */
+  if(u&&SCX.hold!=null&&b.own===u){const pw=Math.min(1.1,(now-SCX.hold)/900);const hq=scP(u.x,u.y,2.3);const k=hq[2];const R=Math.max(20,Math.min(34,k*.95));const cx=hq[0],cy=hq[1]-24;const A0=Math.PI*1.12,A1=Math.PI*1.88;const at=v=>A0+(A1-A0)*Math.min(1,v/1.1);
+    x.save();x.lineCap='round';x.lineWidth=7;x.strokeStyle='rgba(0,0,0,.55)';x.beginPath();x.arc(cx,cy,R,A0,A1);x.stroke();x.lineWidth=5;x.strokeStyle='rgba(61,220,132,.55)';x.beginPath();x.arc(cx,cy,R,at(SC7_SW[0]),at(SC7_SW[1]));x.stroke();x.strokeStyle='rgba(255,107,107,.45)';x.beginPath();x.arc(cx,cy,R,at(.88),A1);x.stroke();
+    const sw=pw>=SC7_SW[0]&&pw<=SC7_SW[1];x.lineWidth=5;x.strokeStyle=sw?'#3ddc84':pw>.88?'#ff6b6b':'#ffd23f';x.beginPath();x.arc(cx,cy,R,A0,at(pw));x.stroke();const ma=at(pw);x.fillStyle='#fff';x.beginPath();x.arc(cx+Math.cos(ma)*R,cy+Math.sin(ma)*R,4.5,0,7);x.fill();
+    x.font='900 11px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=sw?'#3ddc84':'#fff';x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(SC7.fin?'FINESSE':sw?'NOW!':'SHOOT',cx,cy-R-9);x.fillText(SC7.fin?'FINESSE':sw?'NOW!':'SHOOT',cx,cy-R-9);x.restore()}
+  /* callouts that float up and fade */
+  SC7.tips=SC7.tips.filter(o=>now-o.at<1100);for(const o of SC7.tips){const a=(now-o.at)/1100;const q=scP(o.x,o.y,2.8+a*1.4);x.save();x.globalAlpha=1-a*a;x.font=`900 ${Math.round(13+6*(1-a))}px Inter,system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.6)';x.strokeText(o.t.toUpperCase(),q[0],q[1]);x.fillStyle=o.c;x.fillText(o.t.toUpperCase(),q[0],q[1]);x.restore()}}
+/* ---------- the match screen: richer bug, live stats strip, context controls, finesse button ---------- */
+{const _gs=scGameScreen;scGameScreen=function(g){const r=_gs.apply(this,arguments);SC7.q=null;SC7.rcv=null;SC7.tips=[];SC7.stat={pass:0,good:0};SC7.pos=[0,0];try{
+  const st=$('.scstage');if(st&&!$('#sc7Strip'))st.insertAdjacentHTML('afterbegin','<div class="sc7strip" id="sc7Strip" aria-hidden="true"></div>');
+  const pad=$('#scPad');if(pad&&!pad.querySelector('[data-sb="f"]')){pad.insertAdjacentHTML('afterbegin','<button data-sb="f" class="fin"><b>Finesse</b></button>');const fb=pad.querySelector('[data-sb="f"]');
+    fb.addEventListener('pointerdown',e=>{e.preventDefault();const g=SCX.g;if(!g)return;if(g.st==='play'&&g.b.own===g.ctl){SC7.fin=1;SCX.hold=performance.now()}else scUserAct(g,'fin',.7)});
+    const up=e=>{const g=SCX.g;if(!g||SCX.hold==null||!SC7.fin)return;const pw=Math.min(1.1,(performance.now()-SCX.hold)/900);SCX.hold=null;scUserAct(g,'fin',pw)};fb.addEventListener('pointerup',up);fb.addEventListener('pointercancel',up)}
+  const keys=$('.sckeys');if(keys)keys.id='sc7Keys'}catch(e){}return r}}
+{const _h=scHud;scHud=function(g){_h.apply(this,arguments);try{sc7Hud(g)}catch(e){}}}
+function sc7Hud(g){const now=performance.now();const dt=Math.min(.1,(now-(SC7.hT||now))/1000);SC7.hT=now;const [A,B]=g.T;SC7.pos=SC7.pos||[0,0];if(g.st==='play'&&g.b.own){SC7.pos[g.b.own.t===A?0:1]+=dt}
+  const s=$('#sc7Strip');if(s){const tot=SC7.pos[0]+SC7.pos[1];const pos=tot>4?Math.round(SC7.pos[0]/tot*100):50;const k=[pos,A.st.sh,B.st.sh,A.st.on,B.st.on,SC7.stat.pass,SC7.stat.good].join('|');if(s.dataset.k!==k){s.dataset.k=k;
+    s.innerHTML=`<span><em>Possession</em><i class="sc7bar" style="--a:${pos}%;--c1:${A.club.c1};--c2:${B.club.c1}"><b></b></i><small>${pos}% · ${100-pos}%</small></span><span><em>Shots</em><small>${A.st.sh||0} (${A.st.on||0}) · ${B.st.sh||0} (${B.st.on||0})</small></span>${SC7.stat.pass?`<span><em>Your passes</em><small>${SC7.stat.good}/${SC7.stat.pass}</small></span>`:''}`}}
+  const kb=$('#sc7Keys');if(kb){const u=g.ctl;const atk=u&&(g.b.own===u||g.st==='restart'&&g.rs&&g.rs.T===g.me);const rc=!g.b.own&&g.pass&&g.pass.to===u&&g.pass.team===g.me;const m=rc?'r':atk?'a':'d';if(kb.dataset.m!==m){kb.dataset.m=m;
+    const L=m==='a'?[['WASD','move'],['Shift','sprint'],['J','pass (hold = harder)'],['L','through ball'],['I','lob / cross'],['K','hold to shoot'],['E','finesse shot'],['P','pause']]:m==='r'?[['J','one-touch pass'],['K','one-touch shot'],['WASD','adjust your run']]:[['WASD','move'],['Shift','sprint'],['L','tackle'],['K','slide'],['J / Q','switch player'],['P','pause']];
+    kb.innerHTML=L.map(([a,b])=>`<span><kbd>${a}</kbd> ${b}</span>`).join('')}}
+  const pad=$('#scPad');if(pad){const atk=g.b.own&&g.b.own===g.ctl||g.st==='restart'&&g.rs&&g.rs.T===g.me;const fb=pad.querySelector('[data-sb="f"]');if(fb)fb.style.visibility=atk&&g.st==='play'?'visible':'hidden';const lb=pad.querySelector('[data-sb="l"]');if(lb)lb.style.visibility=atk?'visible':'hidden'}}
+
+/* a clean strike into the corner is hard to keep out */
+{const _s=scSave;scSave=function(g,k){const sh=g.shot;let cut=0;try{if(sh&&sh.team===g.me&&sh.pf){const b=g.b;const wide=Math.abs(b.y-SC_W/2)>2.1;cut=.4+(wide?.18:0)+(b.z>1.5&&wide?.12:0)}}catch(e){}if(!cut)return _s.apply(this,arguments);const gk0=k.A.gk;k.A.gk=gk0-cut;try{return _s.apply(this,arguments)}finally{k.A.gk=gk0}}}
 
 /* ===== Soccer: more detailed players: tapered, lit limbs, boots, shin pads, numbers and names, armbands, hair and faces ===== */
 const SC_SKIN2=['#f6d7c3','#eec4a3','#e0ac85','#c99168','#b07a52','#8f5f3e','#734a30','#5a3824','#43291b'];
