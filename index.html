@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1797476463">
+<meta name="hp-build" content="1797483496">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -7045,6 +7045,104 @@ body.stuon :is(#themefx,#themeDecor,#thGround,.thcorner){display:none!important}
   .tmad{grid-template-columns:repeat(2,1fr)}
 }
 
+/* ===== Hall Pass 18.1: motion ===== */
+/* reveal */
+.mo{opacity:0;transform:translate3d(0,22px,0) scale(.985);transition:opacity .7s var(--e-out),transform .8s var(--e-out);transition-delay:calc(var(--moi,0) * 55ms)}
+.mo.mo-in{opacity:1;transform:none}
+.mo.mo-in.mo-tilt{transition-delay:0s}
+.mo.mo-done{transition:opacity .3s,transform .3s var(--e-out),box-shadow .25s;transition-delay:0s}
+.wsech.mo{transform:translate3d(-14px,0,0)}.wsech.mo.mo-in{transform:none}
+/* screen changes slide in from the side you're heading toward */
+#app.wvin[data-dir="r"]>*{animation:moInR .45s var(--e-out) both}
+#app.wvin[data-dir="l"]>*{animation:moInL .45s var(--e-out) both}
+@keyframes moInR{from{opacity:0;transform:translate3d(28px,0,0)}}@keyframes moInL{from{opacity:0;transform:translate3d(-28px,0,0)}}
+.mo-swap>*{animation:moSwap .4s var(--e-out) both}@keyframes moSwap{from{opacity:0;transform:translate3d(0,8px,0)}}
+/* tilt and light */
+.mo-tilt{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translate3d(0,-3px,0)!important;transition:transform .12s linear,box-shadow .25s!important;will-change:transform}
+.wtile::after,.hmpick::after,.mpc::after,.stuc::after,.stut::after,.mpdeal::after,.hmitem::after,.stupo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),rgba(140,190,255,.05) 30%,transparent 55%);z-index:3}
+.mo-tilt::after{opacity:1}
+.stuc,.stut,.hmitem,.stupo{position:relative}.stut,.stupo{overflow:hidden}
+/* icons come alive on hover */
+.wtile .wgart b,.stuc .stucart b,.stut .stutart,.hmpick .hmpart b{transition:transform .5s var(--e-out)}
+.wtile:hover .wgart b,.stuc:hover .stucart b,.stut:hover .stutart{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.hmpick:hover .hmpart b{transform:scale(1.06) rotate(-4deg)}
+.wtile .wg2,.wtile .wg3,.hmpick .hp1,.hmpick .hp2{transition:transform 1.2s var(--e-out)}
+.wtile:hover .wg2{transform:rotate(25deg) scale(1.08)}.wtile:hover .wg3{transform:scale(1.25)}.hmpick:hover .hp1{transform:rotate(-18deg) scale(1.05)}.hmpick:hover .hp2{transform:scale(1.12)}
+.hmpick .hp3{animation:moSpin 16s linear infinite}@keyframes moSpin{to{transform:rotate(360deg)}}
+/* ripples */
+.wbtn,.wnb,.wtab button,.mptabs button,.stutabs button,.tmside button,.hmdest button,.stumt button,.tmmt button,.wmeg button{position:relative;overflow:hidden;isolation:isolate}
+.mo-rip{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 60%);transform:scale(0);opacity:1;animation:moRip .6s var(--e-out) forwards;z-index:-1}
+@keyframes moRip{to{transform:scale(1);opacity:0}}
+/* sliding nav highlight */
+.wnav{position:relative}.wnav.mo-nav .wnb.on{background:transparent;box-shadow:none}
+.wnind{position:absolute;left:0;top:3px;bottom:3px;border-radius:11px;background:linear-gradient(180deg,rgba(59,134,255,.3),rgba(59,134,255,.14));box-shadow:inset 0 0 0 1px rgba(59,134,255,.5),0 6px 22px -8px rgba(59,134,255,.75);transition:transform .45s cubic-bezier(.3,1.25,.4,1),width .45s cubic-bezier(.3,1.25,.4,1),opacity .2s;pointer-events:none;z-index:0}
+.wnb{position:relative;z-index:1}
+.wtind{position:absolute;left:0;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--hp-blue),var(--hp-cyan));box-shadow:0 0 14px rgba(56,225,255,.8);transition:transform .4s cubic-bezier(.3,1.25,.4,1),width .4s;pointer-events:none}
+.wtab button.on svg{animation:moPop .45s cubic-bezier(.3,1.6,.4,1)}@keyframes moPop{0%{transform:scale(.7)}100%{transform:none}}
+/* the home hero's entrance */
+.mo-hero .hmtxt>*{animation:moUp .9s var(--e-out) both}
+.mo-hero .hmtxt>*:nth-child(1){animation-delay:.05s}.mo-hero .hmtxt>*:nth-child(3){animation-delay:.55s}.mo-hero .hmtxt>*:nth-child(4){animation-delay:.7s}.mo-hero .hmtxt>*:nth-child(5){animation-delay:.85s}
+.mo-hero .hmh{animation:none!important}.mo-hero .hmh span{display:block;animation:moLine 1s var(--e-out) both;clip-path:inset(0 0 -20% 0)}
+.mo-hero .hmh span:nth-child(1){animation-delay:.15s}.mo-hero .hmh span:nth-child(2){animation-delay:.3s}
+@keyframes moLine{from{opacity:0;transform:translate3d(0,60%,0) skewY(4deg)}}
+@keyframes moUp{from{opacity:0;transform:translate3d(0,18px,0)}}
+.mo-hero .hmdest button{animation:moUp .7s var(--e-out) both}.mo-hero .hmdest button:nth-child(2){animation-delay:1s}.mo-hero .hmdest button:nth-child(3){animation-delay:1.1s}.mo-hero .hmdest button:nth-child(1){animation-delay:.9s}
+.mo-hero .hmme{animation:moCard 1s .5s var(--e-out) both}@keyframes moCard{from{opacity:0;transform:translate3d(40px,0,0) rotateY(-14deg)}}
+.mo-hero .hmcv{animation:moFadeIn 1.6s ease both}@keyframes moFadeIn{from{opacity:0}}
+.mo-hero .wkick::before{animation:moGrow .8s .2s var(--e-out) both}@keyframes moGrow{from{width:0}}
+.hmh span:last-child{background-size:200% 100%;animation:moSheen 7s ease-in-out infinite}@keyframes moSheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.hmspot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--mx,70%) var(--my,40%),rgba(59,134,255,.16),transparent 60%);transition:background .2s}
+.hmgo{transition:transform .25s var(--e-out),background .15s,box-shadow .15s}
+.hmgo::before{content:"";position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from var(--moa,0deg),transparent 0 70%,rgba(255,255,255,.75) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;animation:moBorder 3.2s linear infinite;pointer-events:none}
+@property --moa{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes moBorder{to{--moa:360deg}}
+.hmbar s{animation:moBar 1.4s .6s var(--e-out) both}@keyframes moBar{from{width:0}}
+/* big section heroes drift */
+.wph,.stuhero,.mph{position:relative;overflow:hidden;isolation:isolate}
+.wph::before,.stuhero::before,.mph::before{content:"";position:absolute;inset:-60%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent 0 20%,rgba(59,134,255,.09) 30%,transparent 42%,rgba(56,225,255,.06) 60%,transparent 72%,rgba(255,79,216,.05) 85%,transparent);animation:moSpin 40s linear infinite}
+/* counters and ticket changes */
+.mo-tick{display:inline-block;animation:moTick .7s var(--e-out)}.mo-tick.up{color:#46e3a0}.mo-tick.dn{color:#ff9aa5}
+@keyframes moTick{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:none}}
+/* flying purchases */
+.mo-fly{position:fixed;left:0;top:0;z-index:2600;width:80px;height:80px;display:grid;place-items:center;pointer-events:none;border-radius:18px;background:radial-gradient(circle,rgba(59,134,255,.35),transparent 70%);filter:drop-shadow(0 10px 24px rgba(59,134,255,.7))}
+.mo-fly .lksw{transform:scale(.7)}
+.mo-bump{animation:moBump .6s cubic-bezier(.3,1.8,.4,1)}@keyframes moBump{0%{transform:scale(1)}35%{transform:scale(1.25)}100%{transform:none}}
+.mo-plus{position:fixed;z-index:2601;transform:translate(-50%,-50%);font:800 14px var(--f-world);color:#46e3a0;text-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none;animation:moPlus 1s var(--e-out) forwards}
+@keyframes moPlus{to{transform:translate(-50%,-150%);opacity:0}}
+.mo-burst{position:fixed;inset:0;width:100vw;height:100vh;z-index:2550;pointer-events:none}
+.mo-heart{animation:moHeart .5s cubic-bezier(.3,1.8,.4,1)}@keyframes moHeart{0%{transform:scale(.6)}50%{transform:scale(1.35)}100%{transform:none}}
+/* Marketplace: rare items shimmer, the deal's border glows */
+.mpc.r-l .mpcr,.mpc.r-m .mpcr,.mpc.r-e .mpcr{background:linear-gradient(90deg,var(--rc) 0 35%,#fff 50%,var(--rc) 65% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:moShim 3.5s linear infinite}
+@keyframes moShim{from{background-position:100% 0}to{background-position:-100% 0}}
+.mpc.r-m,.mpc.r-l{box-shadow:var(--edge),0 0 0 1px color-mix(in srgb,var(--rc) 35%,transparent),0 0 28px -10px var(--rc)}
+.mpdeal::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--moa,0deg),transparent 0 60%,var(--rc,#3b86ff) 75%,#fff 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:moBorder 5s linear infinite;pointer-events:none}
+.mpdart>*{animation:moFloat 4s ease-in-out infinite}@keyframes moFloat{50%{translate:0 -6px}}
+.mppk{animation:moSpinPk 8s linear infinite}@keyframes moSpinPk{to{filter:hue-rotate(360deg)}}
+.mppk i{animation:moFloat 2.4s ease-in-out infinite;display:inline-block}
+.mpdv>.lksw{animation:moFloat 4.5s ease-in-out infinite}
+/* Studio */
+.mo-run::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(56,225,255,.0) 30%,rgba(56,225,255,.35) 48%,rgba(255,255,255,.55) 50%,rgba(56,225,255,.35) 52%,transparent 70%);animation:moScan .75s ease-out forwards}
+@keyframes moScan{from{transform:translateX(-100%)}to{transform:translateX(100%);opacity:.2}}
+.stust.ok::before{animation:moLive 1.6s ease-in-out infinite}@keyframes moLive{50%{box-shadow:0 0 0 5px rgba(47,209,139,0),0 0 12px var(--hp-green)}}
+.mo-shake{animation:moShake .45s ease}@keyframes moShake{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.mo-pop{animation:moTick .6s var(--e-out)}
+.stupr{animation:moSwap .35s var(--e-out) both}
+.stuover .wbtn{animation:moPulse 2.4s ease-in-out infinite}@keyframes moPulse{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 8px rgba(59,134,255,.12),0 10px 30px -8px rgba(59,134,255,.9)}}
+/* trading floor */
+.tmtape{position:relative;overflow:hidden;margin:0 0 12px;height:34px;border-radius:10px;background:rgba(255,255,255,.025);box-shadow:var(--edge);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tmtrk{display:flex;gap:28px;width:max-content;height:100%;align-items:center;padding-left:20px;animation:moTape 60s linear infinite}.tmtape:hover .tmtrk{animation-play-state:paused}
+@keyframes moTape{to{transform:translateX(-50%)}}
+.tmtk{display:inline-flex;gap:8px;align-items:baseline;font:600 12.5px var(--f-mono);white-space:nowrap}.tmtk b{color:#9cc6ff}.tmtk em{font-style:normal}.tmtk i{font-style:normal;font-size:11.5px}
+.tmup{animation:moUpF 1s ease}.tmdn{animation:moDnF 1s ease}
+@keyframes moUpF{0%{color:#46e3a0;background:rgba(47,209,139,.22)}100%{background:transparent}}@keyframes moDnF{0%{color:#ff8f9a;background:rgba(255,92,108,.22)}100%{background:transparent}}
+[data-tmpx]{border-radius:4px;transition:background .3s}
+.tmside button.on{animation:moPop .35s cubic-bezier(.3,1.6,.4,1)}
+/* skeletons hand over gently */
+.wskel{animation:wSk 1.4s linear infinite,moFadeIn .4s ease both}
+/* everything above switches off for reduced motion */
+@media (prefers-reduced-motion:reduce){.mo{opacity:1!important;transform:none!important;transition:none!important}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}.mo-tilt{transform:none!important}.mo-burst,.mo-fly{display:none}}
+html.rm .mo{opacity:1!important;transform:none!important;transition:none!important}html.rm .tmtrk,html.rm .hmpick .hp3,html.rm .wph::before,html.rm .stuhero::before,html.rm .mph::before{animation:none}
+html.lite .wph::before,html.lite .stuhero::before,html.lite .mph::before,html.lite .hmpick .hp3{animation:none}
+
 </style>
 
 </head>
@@ -10099,6 +10197,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "18.1", "d": "2026-12-16", "t": "Everything moves", "b": "Hall Pass comes alive. Screens glide in from the side you're heading toward, and games, items and sections slide into place as you scroll. The home screen opens with a staged entrance, a spotlight follows your cursor, and the hero drifts as you scroll. Cards tilt and catch the light under your mouse, buttons ripple when you press them, and a highlight slides along the top bar (and the phone tab bar) to where you are. Ticket totals count up and down, items you buy fly into your Locker, and purchases, sales and published games finish with a burst of light. In the Marketplace rare items shimmer and the deal of the day glows. In the Creator Studio the preview powers on when you press Run and the error count nudges you when something breaks. The trading floor has a live ticker tape, prices flash green or red as they move, and charts draw themselves in. If your device asks for reduced motion, all of this switches off."},
  {"v": "18.0", "d": "2026-12-16", "t": "A whole new Hall Pass", "b": "Hall Pass has a new look and a new home. Everything is deep black and electric blue now, with a new opening when you arrive (skip it any time, or pick Short, Every visit or Off in Settings). The home screen is a living world you can explore: pick up where you left off, see featured games, recently added games, what other players have built, today's Marketplace and the biggest movers on the trading floor. A new bar along the top (and a tab bar on phones) takes you to Home, Play, Create, Marketplace, Trading and your Locker. New: the Creator Studio. Write your own games in real JavaScript, start from eight templates that already work (a platformer, an arcade dodger, a clicker, a puzzle, a dungeon adventure, an animation, a blank canvas or a web page), run them instantly in a safe preview, and get plain-English help with errors, including the exact line. Save your projects, publish them for everyone, share a link, and play, like or report games other players made. New: the Marketplace. Today's store, the deal of the day, limited items, search and filters, a wishlist, your purchase history, and a player market where you can sell items you own to other players for tickets (a 5% fee goes to the market). New: the Trading terminal. Your watchlist, live charts, the order ticket and your positions, orders and profits all on one screen, with tabs on phones. Hall Pass also has its own music now: the Hall Pass Score is original music that changes as you move between areas, and there are new sounds for buttons, purchases and notifications. Settings has separate Master, Music and Effects volume."},
  {"v": "17.4", "d": "2026-12-08", "t": "Baseball and Bowling, rebuilt", "b": "Baseball hitting is rebuilt. The contact circle now shows exactly where you'll connect, with a sweet spot in the middle, and every swing tells you how you timed it: Perfect, Good, Early, Late or Miss, down to the millisecond. Squared-up balls get a Barrelled flash, a crack of the bat and a moment of hit-stop, and power swings now really pay off when you time them. New Easy hitting (in Settings) aims for you so you only time the swing, and Batting Practice lets you take endless swings at fastballs, off-speed or a mix while it tracks your exit velocity and longest hit. Big hits get a slow-motion replay. Every ballpark has its own city skyline, an upper deck, tunnels, dugouts with players on the bench and bullpens with pitchers warming up, and you can play day, sunset or night games. Batters wear earflap helmets and batting gloves, runners slide into bases, the umpire calls strikes, and a Now Batting graphic and pitch box come up like on TV. Bowling got the same treatment: the Hold to Bowl button now works properly on phones, the camera no longer shakes, and you can skip the roll, the sweep or a replay. The power meter has a Smooth release zone, the aiming line shows the ball's exact path, and lighter balls leave your hand faster while heavier ones carry through the pins. Strikes slow down at the moment of impact, doubles and more get a replay, and the house bowler's Easy, Pro and Ace levels play very differently. Try eight spare challenges, from the corner pin to the 7-10, earn trophies and unlock four new balls. The bowling centers are livelier too, with ball returns, score monitors, neighbours bowling on the other lanes, pin reflections and a pinsetter that lowers the new rack. Bowling now switches to a lighter mode on slower phones to keep things smooth. In Street, rebounding is easier: a ring shows where a missed shot will come down, your player drifts toward it, and the jump timing is more forgiving, while height, rebounding and position still matter. The Supporter page has a live preview of each pass that shows every exclusive look and exactly what's included."},
  {"v": "17.3", "d": "2026-12-04", "t": "New: Baseball and Bowling, both in 3D", "b": "Two new sports. Baseball has all 30 clubs in their real cities (with original badges), a full ballpark in 3D with lights, a crowd and a live scoreboard, and every ball hit with real flight, bounces and the outfield wall. Hit by moving the aim circle to the pitch and timing your swing (Shift for a power swing); pitch by choosing from your pitcher's pitches, aiming and stopping the meter in the green. Fielders and runners play themselves, and runners take the extra base when the throw is late. Play a 30-game season with playoffs, quick games, a Home Run Derby, or a real person online. Bowling has four bowling centers to pick from: Starlite Lanes, Cosmic Bowl, Championship Center and Pinecrest Lodge, each with its own look and lane oil. Pins fly with real physics, the ball hooks when it leaves the oil, and strikes, spares, doubles and turkeys get the celebration they deserve. Bowl against the computer, practice, pass and play with up to four friends, or bowl someone online. Spend tickets on new balls in the pro shop."},
@@ -11777,7 +11876,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1797476463';
+const BUILD='1797483496';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -28856,10 +28955,10 @@ function wNavBuild(){const nav=$('.topbar .nav');if(!nav||$('#wnav'))return;
   /* the older buttons move into the Play hub and the menus; they stay in the page so their own code keeps working */
   $$('.topbar .navgrp > .nb').forEach(b=>{if(b.dataset.open==='howto'||b.id==='onlineNav'||b.dataset.open==='board')b.classList.add('wold')});
   const tools=$('.topbar .navtools');if(tools&&!$('#wSetBtn')){const g=document.createElement('button');g.className='nb nbic';g.id='wSetBtn';g.title='Settings';g.setAttribute('aria-label','Settings');g.innerHTML=icon(WI.gear,18);g.onclick=()=>wSettings();tools.appendChild(g)}
-  el.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const d=WD.find(x=>x.k===b.dataset.wd);sfx('click');d.go();wNavPaint()});
+  el.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const d=WD.find(x=>x.k===b.dataset.wd);sfx('click');try{closeAll()}catch(e){}d.go();wNavPaint()});
   /* phone tab bar */const tb=document.createElement('nav');tb.id='wtab';tb.className='wtab';tb.setAttribute('aria-label','Hall Pass');
   tb.innerHTML=[WD[0],WD[1],WD[2],WD[3],WD[4]].map(d=>`<button data-wd="${d.k}">${icon(d.ic,21)}<span>${d.s||d.n}</span></button>`).join('')+`<button data-wme="1" aria-label="You">${icon(WI.me,21)}<span>You</span></button>`;
-  document.body.appendChild(tb);tb.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const d=WD.find(x=>x.k===b.dataset.wd);sfx('click');d.go();wNavPaint()});tb.querySelector('[data-wme]').onclick=()=>wMe();
+  document.body.appendChild(tb);tb.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const d=WD.find(x=>x.k===b.dataset.wd);sfx('click');try{closeAll()}catch(e){}d.go();wNavPaint()});tb.querySelector('[data-wme]').onclick=()=>wMe();
   wNavPaint()}
 {const _g=goTo;goTo=function(){const r=_g.apply(this,arguments);try{wNavPaint();wViewIn()}catch(e){}return r}}
 {const _g=go;go=function(){const r=_g.apply(this,arguments);try{wNavPaint();wViewIn()}catch(e){}return r}}
@@ -29545,7 +29644,7 @@ function stuMenu(){const p=STU.proj;const pub=p.status==='published';
   $('#psSave').onclick=async()=>{p.title=$('#psT').value.trim().slice(0,40)||'Untitled game';p.descr=$('#psD').value.trim().slice(0,200);const t=$('#stuTitle');if(t)t.value=p.title;stuDirty();await stuSave();closeAll()};
   const pb=$('#psPub');if(pb)pb.onclick=async()=>{if(!pub){if(STU.dirty){await stuSave();if(STU.dirty)return}const errs=STU.probs.filter(q=>q.lv==='error');if(errs.length&&!await wConfirm({title:'Publish with errors?',body:'Your game has '+errs.length+' error'+(errs.length>1?'s':'')+'. Players may see a broken game.',yes:'Publish anyway'}))return;
       if(!await wConfirm({title:'Publish "'+p.title+'"?',body:'Anyone on Hall Pass can find it in Discover, play it, and open a copy of the code. Your player name is shown as the creator. Keep it kind: games that break the community rules are removed.',yes:'Publish'}))return}
-    try{const r=await stuRpc('studio_publish',{p_id:p.id,p_on:!pub});p.status=r.status;STU.feed={};stuBackup();sfx(pub?'click':'win');closeAll();toastLite(pub?'Unpublished. Only you can see it now.':'Published! It is live in Discover.');if(!pub)setTimeout(()=>stuShare(p.id),300)}catch(e){wNote('#psMsg',e.message,'bad');sfx('err')}};
+    try{const r=await stuRpc('studio_publish',{p_id:p.id,p_on:!pub});p.status=r.status;STU.feed={};stuBackup();sfx(pub?'click':'win');closeAll();toastLite(pub?'Unpublished. Only you can see it now.':'Published! It is live in Discover.');if(!pub&&typeof moBurst==='function')moBurst(innerWidth/2,innerHeight*.45,{n:90,power:1.3});if(!pub)setTimeout(()=>stuShare(p.id),300)}catch(e){wNote('#psMsg',e.message,'bad');sfx('err')}};
   const sh=$('#psShare');if(sh)sh.onclick=()=>stuShare(p.id);
   $('#psDup').onclick=()=>{closeAll();stuOpenProject(Object.assign({},JSON.parse(JSON.stringify(p)),{id:null,lid:'l'+Date.now().toString(36),title:(p.title+' copy').slice(0,40),status:'draft'}))};
   $('#psNew').onclick=async()=>{if(STU.dirty&&!await wConfirm({title:'Start a new project?',body:'Unsaved changes are kept on this device only.',yes:'Continue'}))return;closeAll();STU.tab='home';STU.proj=null;stuRender()};
@@ -29789,10 +29888,10 @@ function mpPLPaint(){const g=$('#mpPL');if(!g||!MPK.listings)return;const s=MPK.
    :`<div class="wempty"><b>${MPK.listings.length?'No listings match':'Nothing for sale yet'}</b><span>${MPK.listings.length?'Try another search.':'Be the first: sell something you own with "Sell an item".'}</span></div>`;
   g.querySelectorAll('[data-mpi]').forEach(x=>x.onclick=e=>{if(e.target.closest('[data-mpb]'))return;mpItem(x.dataset.mpi)});g.querySelectorAll('[data-mpb]').forEach(b=>b.onclick=e=>{e.stopPropagation();mpBuyListing(MPK.listings.find(x=>x.id==b.dataset.mpb),b)})}
 async function mpNeedAcct(){if(P.signed)return true;await wConfirm({title:'Make a free account to trade',body:'Trading with other players needs an account, so your items and tickets are safe on every device.',yes:'Create account',no:'Not now'})&&openSignIn();return false}
-async function mpBuyListing(x,btn){if(!x||MPK.busy)return;if(!await mpNeedAcct())return;const i=ITEM[x.item];if(owns(i.id)){toastLite('You already own this');return}
+async function mpBuyListing(x,btn){if(!x||MPK.busy)return;const flySrc=typeof moFromSwatch==='function'?moFromSwatch():null;if(!await mpNeedAcct())return;const i=ITEM[x.item];if(owns(i.id)){toastLite('You already own this');return}
   if(!await wConfirm({title:'Buy '+i.n+' from '+x.seller+'?',art:`<span class="lksw mpcfart">${mpSw(i)}</span>`,rows:[['Price','🎟 '+fmtN(x.price)],['Your tickets','🎟 '+fmtN(tix())],['After','🎟 '+fmtN(tix()-x.price),'tot']],body:'The item moves to your Locker as soon as the sale goes through. Player sales are final.',yes:'Buy now'}))return;
   MPK.busy=true;if(btn){btn.disabled=true;btn.textContent='Buying…'}
-  try{await mpSync(true);const r=await mpRpc('market_buy',{p_id:x.id});await mpSync(false);mpLog().unshift({t:Date.now(),item:i.id,price:x.price,kind:'player'});saveP();MPK.listings=null;MPK.mine=null;sfx('buy');closeAll();
+  try{await mpSync(true);const r=await mpRpc('market_buy',{p_id:x.id});await mpSync(false);mpLog().unshift({t:Date.now(),item:i.id,price:x.price,kind:'player'});saveP();MPK.listings=null;MPK.mine=null;sfx('buy');closeAll();if(flySrc&&typeof moFly==='function')setTimeout(()=>moFly(flySrc.rect,flySrc.html),60);
     toast('Purchase complete',i.n+' is in your Locker. You have 🎟 '+fmtN(tix())+' left.','M20 6L9 17l-5-5');if(CURV==='mp')mpRender()}
   catch(e){sfx('err');MPK.listings=null;await mpSync(false);await wConfirm({title:'That purchase didn\'t go through',body:esc(e.message)+'. No tickets were taken.',yes:'OK',no:'Close'});if(CURV==='mp')mpRender()}
   finally{MPK.busy=false}}
@@ -29911,9 +30010,9 @@ function termTicket(){const el=$('#tmTicket');if(!el)return;const s=mkStk(TM.sel
   const ni=$('#tmN');ni.onchange=()=>{TM.n=Math.max(1,Math.floor(+ni.value||1));termTicket()};$$('[data-tmn2]').forEach(b=>b.onclick=()=>{TM.n=Math.max(1,n+(+b.dataset.tmn2));termTicket()});
   $$('[data-tmq]').forEach(b=>b.onclick=()=>{const v=b.dataset.tmq;TM.n=v==='Max'?Math.max(1,maxBuy):v==='All'?Math.max(1,h.n):v==='Half'?Math.max(1,Math.floor(h.n/2)):+v;termTicket()});
   const li=$('#tmLim');if(li)li.onchange=()=>{TM.lim=Math.max(.01,+li.value||px);termTicket()};
-  $('#tmGo').onclick=async()=>{const now=termPx(s.id);if(isMkt){const g2=n*now,f2=g2*fee;
+  $('#tmGo').onclick=async()=>{const now=termPx(s.id);const gr=$('#tmGo').getBoundingClientRect();const boom=()=>{if(typeof moBurst==='function')moBurst(gr.left+gr.width/2,gr.top+gr.height/2,{n:34,power:.8,colors:TM.side==='buy'?['#3b86ff','#38e1ff','#fff']:['#ff5c6c','#ffb547','#fff']})};if(isMkt){const g2=n*now,f2=g2*fee;
       if(!await wConfirm({title:(TM.side==='buy'?'Buy ':'Sell ')+n+' '+s.sym+'?',rows:[['Price now',mk$(now)],['Shares',String(n)],['Fee',mk$(f2)],[TM.side==='buy'?'Total':'You receive',mk$(TM.side==='buy'?g2+f2:g2-f2),'tot']],body:'Market orders fill right away at the current simulated price.',yes:TM.side==='buy'?'Buy':'Sell'}))return;
-      const e=mk2Trade(s.id,TM.side,n);if(e){sfx('err');wNote('#tmMsg',e,'bad');return}sfx(TM.side==='buy'?'buy':'chime');toastLite(`${TM.side==='buy'?'Bought':'Sold'} ${n} ${s.sym} at ${mk$(now)}`)}
+      const e=mk2Trade(s.id,TM.side,n);if(e){sfx('err');wNote('#tmMsg',e,'bad');return}boom();sfx(TM.side==='buy'?'buy':'chime');toastLite(`${TM.side==='buy'?'Bought':'Sold'} ${n} ${s.sym} at ${mk$(now)}`)}
     else{const e=mkPlace(s.id,TM.type==='lim'?TM.side:'sell',TM.type,n,+TM.lim);if(e){sfx('err');wNote('#tmMsg',e,'bad');return}sfx('chime');toastLite('Order placed: it fills automatically when the price gets there');TM.bot='ord'}
     TM.n=1;termSum();termTicket();termChart();termList();termBook();$$('[data-tmb]').forEach(x=>x.classList.toggle('on',x.dataset.tmb===TM.bot))}}
 function termBook(){const el=$('#tmBook');if(!el)return;const m=MK2();const H=mkHoldList();const set=(k,n)=>{const e=$('#tmBc_'+k);if(e)e.textContent=n||''};set('pos',H.length);set('ord',m.orders.length);
@@ -29928,6 +30027,97 @@ function termTick(){const seen={};$$('[data-tmpx]').forEach(el=>{const id=el.dat
   const a=document.activeElement;if(!a||!a.closest||!a.closest('#tmTicket'))termTicket();if(TM.rk==='1h'||TM.rk==='1d')termChart()}
 /* prices move continuously; reading them on whole seconds means every panel, the confirm dialog and the fill agree exactly */
 {const _p=mkPrice;mkPrice=function(id,t){return _p.call(this,id,t||Math.floor(Date.now()/1000)*1000)}}
+
+/* ===== Hall Pass 18.1: motion =====
+   Content glides in as it appears, cards tilt and catch the light under the pointer, the nav highlight slides between
+   destinations, numbers count up, purchases fly into your Locker, successes burst, charts draw themselves and the trading
+   floor gets a live ticker. Everything uses transform and opacity, pauses off-screen, and switches off for reduced motion. */
+const MO={io:null,mo:null,pend:new Set(),lastHero:0,dir:'',lastDown:null,tilt:null,raf:0};
+function moOff(){return !!(typeof RM!=='undefined'&&RM)||document.documentElement.classList.contains('rm')||(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})()}
+MO.fine=(()=>{try{return matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){return false}})();
+/* ---------- reveal: things glide in, in order, as they come into view ---------- */
+const MO_SEL='.wph,.stuhero,.mph,.wsec>.wsech,.wtile,.hmpick,.hmitem,.hmtk,.hmcr,.hmcont,.stut,.stup,.stuc,.mpc,.mpm,.mpwr,.mphist>div,.mpdeal,.mppack,.mpinfo,.tmlist,.tmmain,.tmticket,.tmbook,.tmsum,.wempty,.hmmore,.stuph,.stustage.big';
+function moScan(root){if(moOff())return;const L=(root||document).querySelectorAll(MO_SEL);const groups=new Map();
+  L.forEach(el=>{if(el.classList.contains('mo')||el.closest('.in18,#wcf'))return;const p=el.parentElement;const n=groups.get(p)||0;groups.set(p,n+1);el.classList.add('mo');el.style.setProperty('--moi',Math.min(n,14));MO.pend.add(el);if(MO.io)MO.io.observe(el)});
+  /* a safety net: nothing stays hidden, even in a background tab */clearTimeout(MO.safe);MO.safe=setTimeout(moSafe,2600)}
+function moSafe(){MO.pend.forEach(el=>{const r=el.getBoundingClientRect();if(document.hidden||!MO.io||(r.top<innerHeight*1.05&&r.bottom>-20&&r.left<innerWidth&&r.right>0)){moShow(el)}})}
+function moShow(el){el.classList.add('mo-in');MO.pend.delete(el);if(MO.io)MO.io.unobserve(el);setTimeout(()=>el.classList.add('mo-done'),1400);moCountIn(el)}
+function moInit(){if(!('IntersectionObserver' in window))return;MO.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)moShow(e.target)}),{rootMargin:'0px 0px -6% 0px',threshold:.02});
+  const app=$('#app');if(!app)return;let t=0;MO.mo=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{moScan(app);moHero();moSwaps()},16)});MO.mo.observe(app,{childList:true,subtree:true});
+  const mb=$('#modalBox');if(mb)new MutationObserver(()=>setTimeout(()=>moScan(mb),16)).observe(mb,{childList:true});moScan(app);moHero()}
+/* ---------- counting numbers ---------- */
+function moParse(t){const m=String(t).match(/-?[\d,]*\.?\d+/);if(!m)return null;const raw=m[0];const dec=(raw.split('.')[1]||'').length;return{v:parseFloat(raw.replace(/,/g,'')),pre:t.slice(0,m.index),post:t.slice(m.index+raw.length),dec,comma:raw.includes(',')||Math.abs(parseFloat(raw.replace(/,/g,'')))>=1000&&/,/.test(t)}}
+function moFmt(v,p){const s=v.toFixed(p.dec);return p.comma?Number(s).toLocaleString('en-US',{minimumFractionDigits:p.dec,maximumFractionDigits:p.dec}):s}
+function moCount(el,from,to,ms,p){if(!el)return;p=p||moParse(el.textContent);if(!p)return;if(moOff()||from===to){el.textContent=p.pre+moFmt(to,p)+p.post;return}
+  const t0=performance.now();ms=ms||900;cancelAnimationFrame(el._moc);const f=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));const e=1-Math.pow(1-u,3);el.textContent=p.pre+moFmt(from+(to-from)*e,p)+p.post;if(u<1)el._moc=requestAnimationFrame(f)};el._moc=requestAnimationFrame(f)}
+function moCountIn(root){if(moOff()||!root.querySelectorAll)return;root.querySelectorAll('.hmstats b,.tmsum b,.mpbal b').forEach(b=>{if(b._mocd)return;b._mocd=1;const tgt=b.querySelector('[data-mptix]')||(b.children.length===0?b:null);if(!tgt)return;const p=moParse(tgt.textContent);if(p&&isFinite(p.v))moCount(tgt,0,p.v,1100,p)})}
+/* ticket totals roll between old and new values */
+if(typeof mpTixPaint==='function'){const _t=mpTixPaint;mpTixPaint=function(){const old=$$('[data-mptix]').map(e=>moParse(e.textContent));_t.apply(this,arguments);$$('[data-mptix]').forEach((e,i)=>{const o=old[i],n=moParse(e.textContent);if(o&&n&&o.v!==n.v){moCount(e,o.v,n.v,800,n);e.classList.remove('mo-tick');void e.offsetWidth;e.classList.add('mo-tick',n.v>o.v?'up':'dn')}})}}
+/* ---------- the home hero: a staged entrance, a pointer spotlight, a magnetic button and depth on scroll ---------- */
+function moHero(){const h=$('.hm18');if(!h||h._mo)return;h._mo=1;if(moOff())return;if(Date.now()-MO.lastHero>5000){h.classList.add('mo-hero');MO.lastHero=Date.now()}
+  if(!h.querySelector('.hmspot')){const s=document.createElement('i');s.className='hmspot';s.setAttribute('aria-hidden','true');h.insertBefore(s,h.firstChild.nextSibling)}
+  h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');h.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
+  const go=h.querySelector('.hmgo');if(go&&MO.fine){h.addEventListener('pointermove',e=>{const r=go.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const d=Math.hypot(dx,dy);if(d<140){go.style.transform=`translate(${(dx/140*7).toFixed(1)}px,${(dy/140*6).toFixed(1)}px)`}else go.style.transform=''});h.addEventListener('pointerleave',()=>go.style.transform='')}}
+addEventListener('scroll',()=>{if(MO.raf||moOff())return;MO.raf=requestAnimationFrame(()=>{MO.raf=0;const h=$('.hm18');if(!h)return;const y=scrollY,H=h.offsetHeight;if(y>H*1.2)return;const u=Math.min(1,y/H);const tx=h.querySelector('.hmin');const cv=h.querySelector('.hmcv');
+  if(tx){tx.style.transform=`translate3d(0,${(y*.22).toFixed(1)}px,0)`;tx.style.opacity=(1-u*.9).toFixed(3)}if(cv)cv.style.transform=`translate3d(0,${(y*.4).toFixed(1)}px,0) scale(${(1+u*.06).toFixed(3)})`})},{passive:true});
+/* ---------- tilt and light on cards (mouse and trackpad only) ---------- */
+const MO_TILT='.wtile,.hmpick,.mpc,.stuc,.stut,.mpdeal,.hmitem,.stupo';
+{addEventListener('pointermove',e=>{if(!MO.fine||moOff()||document.documentElement.classList.contains('lite'))return;const el=e.target.closest&&e.target.closest(MO_TILT);if(MO.tilt&&MO.tilt!==el)moUntilt(MO.tilt);if(!el)return;MO.tilt=el;
+  const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;const k=el.matches('.hmpick')?4:el.matches('.hmitem,.stupo')?2.5:6;
+  el.classList.add('mo-tilt');el.style.setProperty('--rx',((.5-y)*k).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*k).toFixed(2)+'deg');el.style.setProperty('--gx',(x*100).toFixed(1)+'%');el.style.setProperty('--gy',(y*100).toFixed(1)+'%')},{passive:true});
+  document.addEventListener('pointerleave',()=>{if(MO.tilt)moUntilt(MO.tilt)})}
+function moUntilt(el){el.classList.remove('mo-tilt');el.style.removeProperty('--rx');el.style.removeProperty('--ry');if(MO.tilt===el)MO.tilt=null}
+/* ---------- press ripples ---------- */
+addEventListener('pointerdown',e=>{MO.lastDown=e.target;if(moOff())return;const b=e.target.closest&&e.target.closest('.wbtn,.wnb,.wtab button,.mptabs button,.stutabs button,.tmside button,.hmdest button,.stumt button,.tmmt button,.wmeg button');if(!b||b.disabled)return;
+  const r=b.getBoundingClientRect();const s=document.createElement('span');s.className='mo-rip';const d=Math.max(r.width,r.height)*2.2;s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),620)},{passive:true,capture:true});
+/* ---------- the sliding nav highlight ---------- */
+function moNavInd(){const nav=$('#wnav');if(!nav)return;let ind=nav.querySelector('.wnind');if(!ind){ind=document.createElement('i');ind.className='wnind';ind.setAttribute('aria-hidden','true');nav.appendChild(ind)}const on=nav.querySelector('.wnb.on');
+  if(!on){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=on.offsetWidth+'px';ind.style.transform=`translateX(${on.offsetLeft}px)`;nav.classList.add('mo-nav')
+  const tb=$('#wtab');if(tb){let ti=tb.querySelector('.wtind');if(!ti){ti=document.createElement('i');ti.className='wtind';ti.setAttribute('aria-hidden','true');tb.appendChild(ti)}const o=tb.querySelector('button.on');if(o){ti.style.opacity=1;ti.style.width=(o.offsetWidth*.46)+'px';ti.style.transform=`translateX(${o.offsetLeft+o.offsetWidth*.27}px)`}else ti.style.opacity=0}}
+{const _p=wNavPaint;wNavPaint=function(){const r=_p.apply(this,arguments);requestAnimationFrame(moNavInd);return r}}
+addEventListener('resize',()=>requestAnimationFrame(moNavInd));
+/* screens slide in from the side you're heading toward */
+const MO_ORD=['home','play','create','mkt','trade','locker'];
+{const _g=goTo;goTo=function(){const a=wCur();const r=_g.apply(this,arguments);const b=wCur();const app=$('#app');if(app){const d=MO_ORD.indexOf(b)-MO_ORD.indexOf(a);app.dataset.dir=d>0?'r':d<0?'l':'u'}return r}}
+{const _g=go;go=function(){const a=wCur();const r=_g.apply(this,arguments);const b=wCur();const app=$('#app');if(app){const d=MO_ORD.indexOf(b)-MO_ORD.indexOf(a);app.dataset.dir=d>0?'r':d<0?'l':'u'}return r}}
+/* sub-pages (Marketplace tabs, Studio tabs, the trading book) cross-fade when they change */
+function moSwaps(){['#mpBody','#stuBody','#tmBook','#stuPb'].forEach(s=>{const el=$(s);if(!el||el._mosw)return;el._mosw=1;new MutationObserver(()=>{if(moOff()||s==='#tmBook'&&el._mot&&Date.now()-el._mot<2500)return;el._mot=Date.now();el.classList.remove('mo-swap');void el.offsetWidth;el.classList.add('mo-swap')}).observe(el,{childList:true})})}
+/* ---------- bursts of light for big moments ---------- */
+function moBurst(x,y,o){if(moOff())return;o=o||{};const cv=document.createElement('canvas');cv.className='mo-burst';const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;document.body.appendChild(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);
+  const cols=o.colors||['#3b86ff','#38e1ff','#ffffff','#ffb547'];const P=[];const n=o.n||46;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(o.power||1)*(2+Math.random()*6);P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,r:1.5+Math.random()*2.5,c:cols[i%cols.length],l:1,rot:Math.random()*6,sq:Math.random()<.4})}
+  const t0=performance.now();const ring={r:0};const f=now=>{const t=Math.max(0,(now-t0)/1000);c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
+    if(t<.5){c.strokeStyle=`rgba(120,190,255,${.6*(1-t/.5)})`;c.lineWidth=2;c.beginPath();c.arc(x,y,10+t*240,0,Math.PI*2);c.stroke()}
+    let alive=0;for(const p of P){p.vy+=.18;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.l-=.016;p.rot+=.2;if(p.l<=0)continue;alive++;c.globalAlpha=Math.max(0,p.l);c.fillStyle=p.c;if(p.sq){c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillRect(-p.r,-p.r*.5,p.r*2,p.r);c.restore()}else{c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.fill()}}
+    c.globalAlpha=1;if(alive&&t<2)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
+function moBurstAt(el,o){if(!el)return;const r=el.getBoundingClientRect();moBurst(r.left+r.width/2,r.top+r.height/2,o)}
+/* ---------- a bought item flies into your Locker ---------- */
+function moFlyTarget(){const c=[$('[data-wd="locker"]'),$('#wtab [data-wme]'),$('#acctBtn')];for(const e of c){if(e&&e.offsetParent!==null){const r=e.getBoundingClientRect();if(r.width>0)return e}}return null}
+function moFly(fromRect,html){if(moOff()||!fromRect)return;const to=moFlyTarget();if(!to)return;const tr=to.getBoundingClientRect();const el=document.createElement('div');el.className='mo-fly';el.innerHTML=html;document.body.appendChild(el);
+  const sx=fromRect.left+fromRect.width/2,sy=fromRect.top+fromRect.height/2,ex=tr.left+tr.width/2,ey=tr.top+tr.height/2;const mx=(sx+ex)/2,my=Math.min(sy,ey)-140;
+  const kf=[];for(let i=0;i<=12;i++){const u=i/12;const x=(1-u)*(1-u)*sx+2*(1-u)*u*mx+u*u*ex,y=(1-u)*(1-u)*sy+2*(1-u)*u*my+u*u*ey;kf.push({transform:`translate(${x-40}px,${y-40}px) scale(${1-u*.72}) rotate(${u*18}deg)`,opacity:u<.85?1:1-(u-.85)/.15})}
+  const a=el.animate(kf,{duration:820,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});a.onfinish=()=>{el.remove();to.classList.remove('mo-bump');void to.offsetWidth;to.classList.add('mo-bump');const r2=to.getBoundingClientRect();const pl=document.createElement('span');pl.className='mo-plus';pl.textContent='+1';pl.style.left=(r2.left+r2.width/2)+'px';pl.style.top=(r2.top)+'px';document.body.appendChild(pl);setTimeout(()=>pl.remove(),1000);moBurst(r2.left+r2.width/2,r2.top+r2.height/2,{n:22,power:.6})}}
+function moFromSwatch(){const d=MO.lastDown;const host=d&&d.closest?d.closest('.mpd,.mpc,.mpm,.hmitem,.wcfb,.lk4,.lkcard,.lkc,[data-lkb]'):null;const sw=(host&&host.querySelector('.lksw'))||$('.mpdv .lksw')||$('.wcfb .lksw');return sw?{rect:sw.getBoundingClientRect(),html:sw.outerHTML}:null}
+{const _b=buyItem;buyItem=function(id){const src=moFromSwatch();const ok=_b.apply(this,arguments);if(ok&&src){const r=src.rect;setTimeout(()=>moFly(r,src.html),40)}return ok}}
+/* ---------- the trading floor: a live ticker, flashing prices and charts that draw in ---------- */
+function moTape(){const tm=$('#term');if(!tm||tm.querySelector('.tmtape'))return;let L=[];try{L=mkMovers().slice().sort((a,b)=>Math.abs(b.ch)-Math.abs(a.ch)).slice(0,18)}catch(e){}if(!L.length)return;
+  const item=x=>`<span class="tmtk"><b>${esc(x.s.sym)}</b><em data-tmpx="${x.s.id}">${mk$(x.px)}</em><i class="${x.ch>=0?'up':'dn'}">${x.ch>=0?'▲':'▼'} ${mkPct(x.ch)}</i></span>`;
+  const tape=document.createElement('div');tape.className='tmtape';tape.setAttribute('aria-hidden','true');tape.innerHTML=`<div class="tmtrk">${L.map(item).join('')}${L.map(item).join('')}</div>`;const h=tm.querySelector('.tmh');if(h)h.after(tape)}
+if(typeof termRender==='function'){const _r=termRender;termRender=function(){const r=_r.apply(this,arguments);moTape();MO.ck='';moChartDraw();return r}}
+if(typeof termChart==='function'){const _c=termChart;termChart=function(){const r=_c.apply(this,arguments);moChartDraw();return r}}
+function moChartDraw(){const key=TM.sel+'|'+TM.rk;if(MO.ck===key||moOff()){MO.ck=key;return}MO.ck=key;const svg=$('#tmChart svg');if(!svg)return;
+  svg.querySelectorAll('path,polyline').forEach(p=>{const st=getComputedStyle(p);if(st.stroke==='none'||!p.getTotalLength)return;let L=0;try{L=p.getTotalLength()}catch(e){}if(L<20)return;p.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:1100,easing:'cubic-bezier(.3,.8,.2,1)'})});
+  svg.querySelectorAll('path').forEach(p=>{const st=getComputedStyle(p);if(st.fill!=='none'&&st.stroke==='none')p.animate([{opacity:0},{opacity:1}],{duration:900,delay:300,fill:'backwards'})})}
+if(typeof termTick==='function'){const _t=termTick;termTick=function(){const before=new Map();$$('[data-tmpx]').forEach(e=>before.set(e,parseFloat(e.textContent.replace(/[^\d.-]/g,''))));const r=_t.apply(this,arguments);
+  $$('[data-tmpx]').forEach(e=>{const o=before.get(e);const n=parseFloat(e.textContent.replace(/[^\d.-]/g,''));if(o==null||!isFinite(o)||o===n)return;e.classList.remove('tmup','tmdn');void e.offsetWidth;e.classList.add(n>o?'tmup':'tmdn')});return r}}
+/* ---------- success moments ---------- */
+{const _t=toast;toast=function(title){const r=_t.apply(this,arguments);try{if(/Purchase complete|Tickets collected|Published|Listed for sale|Added to your Locker/.test(String(title))){const t=document.querySelector('#toasts .toast:last-child,.toasts .toast:last-child');if(t)moBurstAt(t,{n:30,power:.7})}}catch(e){}return r}}
+/* Studio: the preview powers on when you press Run, the error badge nudges you, saving pops */
+if(typeof stuRunNow==='function'){const _r=stuRunNow;stuRunNow=function(){const r=_r.apply(this,arguments);const s=$('.stuprev .stustage');if(s&&!moOff()){s.classList.remove('mo-run');void s.offsetWidth;s.classList.add('mo-run')}return r}}
+if(typeof stuPanelPaint==='function'){let lastE=0;const _p=stuPanelPaint;stuPanelPaint=function(){const r=_p.apply(this,arguments);const n=(STU.probs||[]).filter(q=>q.lv==='error').length;if(n>lastE&&!moOff())['#stuPc','#stuMt_console'].forEach(s=>{const e=$(s);if(e){e.classList.remove('mo-shake');void e.offsetWidth;e.classList.add('mo-shake')}});lastE=n;return r}}
+if(typeof stuSaveStPaint==='function'){let was='';const _s=stuSaveStPaint;stuSaveStPaint=function(){const r=_s.apply(this,arguments);const e=$('#stuSaveSt');if(e){const now=e.className;if(was.includes('busy')&&now.includes('ok')&&!moOff()){e.classList.remove('mo-pop');void e.offsetWidth;e.classList.add('mo-pop')}was=now}return r}}
+/* wishlist hearts pop */
+addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('[data-mpw],#mpdWish');if(!h||moOff())return;setTimeout(()=>{const on=h.classList.contains('on')||/♥/.test(h.textContent);if(on){h.classList.remove('mo-heart');void h.offsetWidth;h.classList.add('mo-heart');moBurstAt(h,{n:14,power:.45,colors:['#ff6b9a','#ff9ad5','#ffffff']})}},10)},true);
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(moInit,0));else setTimeout(moInit,0);
 
 /* ============ ROUTING ============ */
 function go(v){SIM=null;RUN++;leaveOnline();CURV=v;if(v==='home')renderHome();window.scrollTo({top:0})}
