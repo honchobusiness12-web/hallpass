@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="hp-build" content="1797483496">
+<meta name="hp-build" content="1797530860">
 <title>Hall Pass · Draft basketball legends. Win the season.</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall Pass">
@@ -6727,12 +6727,19 @@ html.inlock,html.inlock body{overflow:hidden}
 /* headings in the new screens use the world type, sentence case */
 [data-world="18"] :is(.hm18,.hmdisc,.wplay,.stu,.stued,.mp,.term,.wcf,.wset,.wme,.mpd) :is(h1,h2,h3){text-transform:none;font-family:var(--f-world);letter-spacing:-.01em}
 /* a calmer top bar so everything fits: the labels that matter stay, the rest become icons */
-@media (max-width:1500px){[data-world="18"] .topbar #socBtn span,[data-world="18"] .topbar #chatBtn span,[data-world="18"] .topbar #musBtn span:not(.mueq){display:none}}
-@media (max-width:1360px){[data-world="18"] .topbar #supNav span,[data-world="18"] .topbar #navName{display:none}.wnb span{display:inline}.wnb{padding:0 11px}}
-@media (max-width:1180px){.wnb span{display:none}.wnb.on span{display:inline}}
 [data-world="18"] .mtitle{font-family:var(--f-world);text-transform:none;letter-spacing:-.015em}
 @media (max-width:860px){.wtab{background:rgba(6,8,14,.97)}}
 [data-world="18"]{overflow-x:clip}
+/* the top bar fits itself: on wide screens it uses more of the width; when space runs short, labels fold into icons step by step */
+[data-world="18"] .topbar .wrap{max-width:min(1720px,100%)}
+[data-world="18"] .topbar .nav{min-width:0}
+[data-world="18"] .topbar .nb,[data-world="18"] .topbar .wnb,[data-world="18"] .topbar .acct-btn{flex-shrink:0}
+.topbar.tf1 .navgrp .nb>span,.topbar.tf1 #musBtn>span:not(.mueq){display:none}
+.topbar.tf2 #supNav>span,.topbar.tf2 #navName{display:none}
+.topbar.tf3 .wnb:not(.on) span{display:none}.topbar.tf3 .wnb{padding:0 10px}
+.topbar.tf4 .wnb span,.topbar.tf4 #themeTag{display:none}
+.topbar.tf5 #sndBtn,.topbar.tf5 #musBtn{display:none!important}
+.topbar.tf6 .navgrp{display:none!important}
 
 /* ===== Hall Pass 18: home ===== */
 .hm18{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:min(86vh,760px);display:flex;align-items:center;overflow:hidden;isolation:isolate;margin-top:-1px}
@@ -10197,6 +10204,7 @@ function mgBD(){const picks=[];const used=new Set();let left=60;const slots=SLOT
 /* ======================= ADMIN: signed live updates, events, players online, dev tools ======================= */
 const ADMIN_PUB={kty:'EC',crv:'P-256',x:'tVG6d5akcnAHILCjxiwmBvx2tFc72--kp5gIzrvEbHE',y:'DF84uVyfX4e_3Wdr1Yk8U9RCv4qLHEFGlPn4bFV9M9o'};
 const CHANGELOG=[
+ {"v": "18.2", "d": "2026-12-17", "t": "A top bar that always fits", "b": "The top bar no longer runs off the edge of the screen. On big screens it uses more of the width so every label fits, and on smaller ones the extra labels fold neatly into icons (hover any icon to see what it is), so your profile button and every menu are always visible."},
  {"v": "18.1", "d": "2026-12-16", "t": "Everything moves", "b": "Hall Pass comes alive. Screens glide in from the side you're heading toward, and games, items and sections slide into place as you scroll. The home screen opens with a staged entrance, a spotlight follows your cursor, and the hero drifts as you scroll. Cards tilt and catch the light under your mouse, buttons ripple when you press them, and a highlight slides along the top bar (and the phone tab bar) to where you are. Ticket totals count up and down, items you buy fly into your Locker, and purchases, sales and published games finish with a burst of light. In the Marketplace rare items shimmer and the deal of the day glows. In the Creator Studio the preview powers on when you press Run and the error count nudges you when something breaks. The trading floor has a live ticker tape, prices flash green or red as they move, and charts draw themselves in. If your device asks for reduced motion, all of this switches off."},
  {"v": "18.0", "d": "2026-12-16", "t": "A whole new Hall Pass", "b": "Hall Pass has a new look and a new home. Everything is deep black and electric blue now, with a new opening when you arrive (skip it any time, or pick Short, Every visit or Off in Settings). The home screen is a living world you can explore: pick up where you left off, see featured games, recently added games, what other players have built, today's Marketplace and the biggest movers on the trading floor. A new bar along the top (and a tab bar on phones) takes you to Home, Play, Create, Marketplace, Trading and your Locker. New: the Creator Studio. Write your own games in real JavaScript, start from eight templates that already work (a platformer, an arcade dodger, a clicker, a puzzle, a dungeon adventure, an animation, a blank canvas or a web page), run them instantly in a safe preview, and get plain-English help with errors, including the exact line. Save your projects, publish them for everyone, share a link, and play, like or report games other players made. New: the Marketplace. Today's store, the deal of the day, limited items, search and filters, a wishlist, your purchase history, and a player market where you can sell items you own to other players for tickets (a 5% fee goes to the market). New: the Trading terminal. Your watchlist, live charts, the order ticket and your positions, orders and profits all on one screen, with tabs on phones. Hall Pass also has its own music now: the Hall Pass Score is original music that changes as you move between areas, and there are new sounds for buttons, purchases and notifications. Settings has separate Master, Music and Effects volume."},
  {"v": "17.4", "d": "2026-12-08", "t": "Baseball and Bowling, rebuilt", "b": "Baseball hitting is rebuilt. The contact circle now shows exactly where you'll connect, with a sweet spot in the middle, and every swing tells you how you timed it: Perfect, Good, Early, Late or Miss, down to the millisecond. Squared-up balls get a Barrelled flash, a crack of the bat and a moment of hit-stop, and power swings now really pay off when you time them. New Easy hitting (in Settings) aims for you so you only time the swing, and Batting Practice lets you take endless swings at fastballs, off-speed or a mix while it tracks your exit velocity and longest hit. Big hits get a slow-motion replay. Every ballpark has its own city skyline, an upper deck, tunnels, dugouts with players on the bench and bullpens with pitchers warming up, and you can play day, sunset or night games. Batters wear earflap helmets and batting gloves, runners slide into bases, the umpire calls strikes, and a Now Batting graphic and pitch box come up like on TV. Bowling got the same treatment: the Hold to Bowl button now works properly on phones, the camera no longer shakes, and you can skip the roll, the sweep or a replay. The power meter has a Smooth release zone, the aiming line shows the ball's exact path, and lighter balls leave your hand faster while heavier ones carry through the pins. Strikes slow down at the moment of impact, doubles and more get a replay, and the house bowler's Easy, Pro and Ace levels play very differently. Try eight spare challenges, from the corner pin to the 7-10, earn trophies and unlock four new balls. The bowling centers are livelier too, with ball returns, score monitors, neighbours bowling on the other lanes, pin reflections and a pinsetter that lowers the new rack. Bowling now switches to a lighter mode on slower phones to keep things smooth. In Street, rebounding is easier: a ring shows where a missed shot will come down, your player drifts toward it, and the jump timing is more forgiving, while height, rebounding and position still matter. The Supporter page has a live preview of each pass that shows every exclusive look and exactly what's included."},
@@ -11876,7 +11884,7 @@ async function supAdminLoad(){const el=$('#supList');if(!el||!DB.ok){if(el)el.in
   $$('[data-srv]').forEach(b=>b.onclick=async()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure?';return}await admRpc('admin_revoke_membership',{p_pid:b.dataset.srv});supAdminLoad()})}
 
 /* ======================= UPDATES: when a new version goes live (or the developer resets), every open game is told and refreshes ======================= */
-const BUILD='1797483496';
+const BUILD='1797530860';
 const UPD={shown:false,t:0};
 async function updCheck(manual){if(UPD.shown||BUILD.indexOf('__')===0||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});if(!r.ok)throw 0;const t=await r.text();const m=t.match(/hp-build" content="(\d+)"/)||t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){UPD.want=m[1];
@@ -29032,6 +29040,21 @@ function wNote(el,msg,kind){if(typeof el==='string')el=$(el);if(!el)return;el.cl
 /* boot */
 function w18Boot(){try{wNavBuild()}catch(e){console.error(e)}try{liveTheme()}catch(e){}wRoute()}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(w18Boot,0));else setTimeout(w18Boot,0);
+
+/* ---------- the top bar never runs off the screen: fold labels into icons only as far as needed ---------- */
+const WF=['tf1','tf2','tf3','tf4','tf5','tf6'];
+function wFit(){const tb=$('.topbar');const w=tb&&tb.querySelector('.wrap');const nav=w&&w.querySelector('.nav');if(!nav)return;
+  if(innerWidth<=860){tb.classList.remove(...WF);return}
+  /* icon-only buttons still say what they are */tb.querySelectorAll('.nb,.wnb').forEach(b=>{if(!b.title){const t=(b.querySelector('span')||{}).textContent;if(t&&t.trim())b.title=t.trim()}});
+  tb.classList.remove(...WF);const edge=()=>{const r=w.getBoundingClientRect();const pr=parseFloat(getComputedStyle(w).paddingRight)||0;let right=0;for(const c of nav.children){const cr=c.getBoundingClientRect();if(cr.width)right=Math.max(right,cr.right)}return right>r.right-pr+.5||w.scrollWidth>w.clientWidth+1};
+  for(let i=0;i<WF.length&&edge();i++)tb.classList.add(WF[i]);
+  if(typeof moNavInd==='function')requestAnimationFrame(moNavInd)}
+let wFitQ=0;function wFitSoon(){if(wFitQ)return;wFitQ=requestAnimationFrame(()=>{wFitQ=0;try{wFit()}catch(e){}})}
+addEventListener('resize',wFitSoon);
+{const _p=wNavPaint;wNavPaint=function(){const r=_p.apply(this,arguments);wFitSoon();return r}}
+function wFitWatch(){const nav=$('.topbar .nav');if(!nav||nav._wf)return;nav._wf=1;try{new MutationObserver(wFitSoon).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']})}catch(e){}
+  try{document.fonts&&document.fonts.ready.then(wFitSoon)}catch(e){}wFitSoon();setTimeout(wFitSoon,1500)}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(wFitWatch,50));else setTimeout(wFitWatch,50);
 
 /* ===== Hall Pass 18: the home screen =====
    A living hero (a world of light that reacts to the pointer), the player's hub, then discovery rails filled from real data:
